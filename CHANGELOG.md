@@ -16,6 +16,22 @@ version and complete [release preparation](docs/RELEASING.md) before publication
   installed; a fresh npm install audits clean. The starter screen uses Card,
   Badge and Button, and the `.dark` class follows the OS color scheme.
 
+### Security
+
+- npm, pnpm and Yarn starters and retrofits now also move electron-builder's
+  `tar` 7.x to `^8.1.8` (node-tar advisories of 2026-12, high) and
+  `@electron/rebuild`'s `node-gyp` 12.x to `^13.2.0`, whose tar 8 matches. Each
+  package is skipped when the project already overrides it. A real npm
+  retrofit build produced NSIS, zip and tar.gz targets with tar 8.
+- `release.mjs verify` and the consumer smoke runs judge `npm audit` through
+  `scripts/audit-policy.mjs`: moderate and above fail unless
+  `security/audit-exceptions.json` lists the advisory with its scope,
+  reachability analysis and expiry. The only entry is glob GHSA-c6wh-w8c3-cv3g
+  in generated apps, which has no compatible fix and no reachable caller.
+- The frontron and create-frontron build toolchains override `svgo`'s
+  `css-select`/`css-what` to the fixed 7.x/8.1 lines (css-what advisories of
+  2026-12-10); both packages audit clean again.
+
 ### Fixed
 
 - `frontron doctor` reports whether the managed electron-builder minimatch
@@ -46,7 +62,7 @@ version and complete [release preparation](docs/RELEASING.md) before publication
   parent-scoped `pnpm-workspace.yaml` overrides and Yarn `resolutions`, both
   recorded as ownership claims and restored by clean. Starters keep the npm
   `overrides` field only for npm. Bun has no safe equivalent and gets none;
-  see the [support matrix](docs/SUPPORT.md#electron-builder-minimatch-advisory).
+  see the [support matrix](docs/SUPPORT.md#electron-builder-dependency-advisories).
 - Iconless retrofits receive the managed canonical SVG packaging default.
   Custom icons/settings and edits to managed icons remain subject to ownership
   checks during update and clean.

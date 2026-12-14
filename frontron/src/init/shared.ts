@@ -2,6 +2,7 @@ import { existsSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 
 import type { CliOutput } from '../cli-output'
+import type { BuilderOverrideVersions } from './npm-builder-override'
 
 export type PackageJson = {
   name?: string
@@ -78,7 +79,7 @@ export type InitTemplateInfo = {
 export type InitTemplateDependencies = {
   electron: string
   electronBuilder: string
-  electronBuilderMinimatch?: string
+  electronBuilderOverrides?: BuilderOverrideVersions
   typescript: string
   nodeTypes: string
 }

@@ -1,0 +1,13 @@
+{
+  "$comment": "Advisories that scripts/audit-policy.mjs accepts. Add an entry only when no upstream fix exists and the vulnerable code is unreachable from Frontron's use; every entry expires so it is reviewed again. See docs/SUPPORT.md#electron-builder-dependency-advisories.",
+  "exceptions": [
+    {
+      "id": "GHSA-c6wh-w8c3-cv3g",
+      "package": "glob",
+      "scopes": ["generated-app"],
+      "expires": "2027-01-31",
+      "reason": "electron-builder 26.18.0 pulls glob 7.2.3 through @electron/asar 3.4.1 and through electron-winstaller > temp > rimraf 2. The fix exists only in glob 14.0.6+, whose promise API breaks the callback calls in asar 3 and rimraf 2, so no override can replace it.",
+      "reachability": "The advisory needs an absolute `ignore` pattern with braces in `root`/`cwd`. app-builder-lib packs with createPackageFromStreams, which does not glob; @electron/universal calls createPackage with no `ignore`; rimraf 2 and temp pass no `ignore`. Checked on 2026-12-14 against electron-builder 26.18.0."
+    }
+  ]
+}

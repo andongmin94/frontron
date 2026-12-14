@@ -58,30 +58,64 @@ to those managers or every version. Any additional package-manager run must be
 reported with its own command, resolved version and platform before expanding
 this table.
 
-### electron-builder minimatch advisory
+### electron-builder dependency advisories
 
-electron-builder 26 resolves `minimatch` 9.x/10.x through `app-builder-lib` and
-`@electron/universal`, which falls in GHSA-g3hv-75wg-m249 (`>=7.0.0 <11.0.1`).
-The same tree also uses minimatch 3.x/5.x through glob 7, `@electron/asar`,
-dir-compare and filelist; those callers break if they receive minimatch 11.
-Frontron therefore only replaces the affected majors, using each manager's
-narrowest syntax. It adds nothing when the project already overrides
-`minimatch` in any form.
+electron-builder 26.18.0, the newest release on 2026-12-14, still pulls
+dependencies with published advisories and no upstream fix. Frontron replaces
+only the affected majors, using each manager's narrowest syntax, and adds
+nothing for a package that the project already overrides in any form.
+
+| Package | Advisory | Why Frontron replaces it this way |
+| --- | --- | --- |
+| `minimatch` 9.x/10.x via `app-builder-lib`, `@electron/universal` | GHSA-g3hv-75wg-m249 (moderate, `>=7.0.0 <11.0.1`) | glob 7, `@electron/asar`, dir-compare and filelist in the same tree call minimatch 3.x/5.x and break on 11, so only `>=9 <12` moves to `^11.0.8` |
+| `tar` 7.x via `app-builder-lib` | node-tar advisories of 2026-12-01/02, e.g. GHSA-mhqm-9wj8-w7r4 (high, symlink extraction escape); every 7.x is affected | The fix exists only in 8.x. `app-builder-lib` calls `create()`/`extract()` with a `file` option and awaits them, which tar 8 keeps, so `tar@7` moves to `^8.1.8` |
+| `node-gyp` 12.x via `@electron/rebuild` | none itself | node-gyp 12 extracts Node headers through tar 7's stream API, which tar 8 removed; node-gyp 13 depends on tar `^8.0.2`, so `node-gyp@12` moves to `^13.2.0` |
 
 | Manager | Written setting | Lockfile check |
 | --- | --- | --- |
-| npm 12.2.1 | `package.json` `overrides.electron-builder["minimatch@>=9 <12"]` | audit 6 moderate → 0; 3.x/5.x kept |
-| pnpm 12.21.0 | `pnpm-workspace.yaml` `overrides["app-builder-lib>minimatch@>=9 <12"]` and `["@electron/universal>minimatch@>=9 <12"]` | audit 1 moderate → 0; 3.x/5.x kept |
-| Yarn 4.9.2 | `package.json` `resolutions["app-builder-lib/minimatch"]` and `["@electron/universal/minimatch"]` | `yarn npm audit` 1 → 0; 3.x/5.x kept |
-| Bun 1.3.14 | Nothing | Not mitigated: Bun ignores nested and version-scoped overrides, and a top-level `minimatch` override breaks the 3.x/5.x callers. `frontron init`, `frontron doctor` and Bun starters say so |
+| npm 12.2.1 | `package.json` `overrides.electron-builder` keys `"minimatch@>=9 <12"`, `"tar@7"`, `"node-gyp@12"` | audit: tar high gone, minimatch 3.x/5.x kept, only the glob exception below remains |
+| pnpm 12.29.0 | `pnpm-workspace.yaml` `overrides` keys `"app-builder-lib>minimatch@>=9 <12"`, `"@electron/universal>minimatch@>=9 <12"`, `"app-builder-lib>tar@7"`, `"@electron/rebuild>node-gyp@12"` | only tar 8.1.8 and node-gyp 13.2.0 resolve; `pnpm audit` shows only glob |
+| Yarn 4.19.0 | `package.json` `resolutions` keys `app-builder-lib/minimatch`, `@electron/universal/minimatch`, `app-builder-lib/tar`, `@electron/rebuild/node-gyp` | only tar 8.x and node-gyp 13.2.0 resolve; `yarn npm audit` shows only glob and deprecations |
+| Bun 1.3.14 | Nothing | Not mitigated: Bun ignores nested and version-scoped overrides, and a top-level `minimatch` or `tar` override would reach unrelated callers. `frontron init`, `frontron doctor` and Bun starters say so |
 
-These are lockfile resolutions checked on Windows x64 with Node 26, not native
-packaging runs. pnpm 11.11.0 did not run under Node 26, so pnpm 12.21.0 was used
-for the resolution check. `frontron doctor` reads the minimatch ranges that the
-installed `app-builder-lib` and `@electron/universal` request and reports whether
-the managed override still applies or has become redundant. A pnpm `electron-builder>minimatch` override has no
-effect because pnpm only matches direct dependencies.
+The npm row was also packaged for real on Windows x64 with Node 26 on
+2026-12-14: an npm retrofit with the three overrides built its NSIS, zip and
+`tar.gz` targets through `frontron:build`, and the `tar.gz` written by tar 8
+lists the same 77 entries in system `tar` and node-tar. Generated builds set
+`build.npmRebuild: false`, so node-gyp only runs when a project turns native
+rebuilds back on; node-gyp 13's programmatic API that `@electron/rebuild`
+calls (`parseArgv`, `todo`, `commands`) was checked, not a native compile.
+node-gyp 13 declares Node `^22.22.2 || ^24.15.0 || >=26`, narrower than
+Frontron's `>=22.15.0`; npm only warns about that unless `engine-strict` is on.
+pnpm 11.11.0 did not run under Node 26, so pnpm 12 was used for resolution.
 
+`frontron doctor` reads the minimatch ranges that the installed
+`app-builder-lib` and `@electron/universal` request and reports whether the
+managed override still applies or has become redundant. A pnpm
+`electron-builder>minimatch` override has no effect because pnpm only matches
+direct dependencies.
+
+### Audit exceptions
+
+`node release.mjs verify` and every consumer smoke run judge `npm audit` with
+[`scripts/audit-policy.mjs`](../scripts/audit-policy.mjs) instead of a bare
+`--audit-level=moderate`. Any advisory at moderate or above fails unless
+[`security/audit-exceptions.json`](../security/audit-exceptions.json) lists it
+for that scope (`package` for Frontron's own dependency trees,
+`generated-app` for starters and retrofits), with the reason, the
+reachability analysis and an expiry date. An expired exception fails, and an
+exception that is no longer reported is printed as `UNUSED` so it can be
+removed.
+
+| Advisory | Scope | Expires | Decision |
+| --- | --- | --- | --- |
+| GHSA-c6wh-w8c3-cv3g, glob ≤14.0.5 (moderate) | generated-app | 2027-01-31 | Accepted. glob 7.2.3 comes from `@electron/asar` 3.4.1 and electron-winstaller → temp → rimraf 2; the fix is only in glob 14.0.6+, whose promise API those callbacks cannot use. The bug needs an absolute `ignore` pattern with braces in `root`/`cwd`, and no caller in this tree passes `ignore` |
+
+Frontron's own build toolchain had the css-what advisories of 2026-12-10
+(GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff) through
+unbuild → mkdist → cssnano → svgo. Both package manifests now override
+`svgo` → `css-select ^7.0.0` and `css-what ^8.1.0`, so no exception is needed;
+svgo 4.1.0 still matched selectors correctly with them.
 ## Evidence
 
 The completed baseline is commit

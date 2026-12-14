@@ -5,10 +5,10 @@ import { describe, expect, test } from 'vitest'
 
 import { runCli } from '../src/cli'
 import {
+  BUILDER_OVERRIDE_RULES,
   NPM_BUILDER_MINIMATCH_OVERRIDE_KEY,
-  NPM_BUILDER_MINIMATCH_OVERRIDE_PATH,
-  PNPM_BUILDER_MINIMATCH_OVERRIDE_KEYS,
-  YARN_BUILDER_MINIMATCH_RESOLUTION_KEYS,
+  npmBuilderOverridePath,
+  PNPM_BUILDER_OVERRIDE_KEYS,
 } from '../src/init/npm-builder-override'
 import { loadCreateFrontronTemplate } from '../src/init/runtime/create-frontron-template'
 import * as fixtures from './helpers/frontron-cli-fixtures'
@@ -89,19 +89,22 @@ describe('frontron clean', () => {
     )
   })
 
+  // 사용자가 직접 정한 패키지 override만 건너뛰고, 나머지 electron-builder 하위 교체는 추가한다.
   test.each([
-    { overrides: undefined, addsOverride: true },
-    { overrides: { unrelated: '1.0.0' }, addsOverride: true },
-    { overrides: { 'electron-builder': { unrelated: '1.0.0' } }, addsOverride: true },
-    { overrides: { 'electron-builder': { minimatch: '^11.0.7' } }, addsOverride: false },
+    { overrides: undefined, skipped: [] },
+    { overrides: { unrelated: '1.0.0' }, skipped: [] },
+    { overrides: { 'electron-builder': { unrelated: '1.0.0' } }, skipped: [] },
+    { overrides: { 'electron-builder': { minimatch: '^11.0.7' } }, skipped: ['minimatch'] },
     {
       overrides: { 'electron-builder': { 'minimatch@>=10 <12': '^11.0.7' } },
-      addsOverride: false,
+      skipped: ['minimatch'],
     },
-    { overrides: { 'electron-builder': '^26.0.12' }, addsOverride: false },
-    { overrides: { minimatch: '^11.0.7' }, addsOverride: false },
-    { overrides: { 'minimatch@^10': '^11.0.7' }, addsOverride: false },
-  ])('init and clean preserve npm overrides: $overrides', async ({ overrides, addsOverride }) => {
+    { overrides: { 'electron-builder': '^26.0.12' }, skipped: ['minimatch', 'tar', 'node-gyp'] },
+    { overrides: { minimatch: '^11.0.7' }, skipped: ['minimatch'] },
+    { overrides: { 'minimatch@^10': '^11.0.7' }, skipped: ['minimatch'] },
+    { overrides: { tar: '^8.1.8' }, skipped: ['tar'] },
+    { overrides: { 'electron-builder': { 'node-gyp': '^13.0.0' } }, skipped: ['node-gyp'] },
+  ])('init and clean preserve npm overrides: $overrides', async ({ overrides, skipped }) => {
     const projectRoot = fixtures.createTempProject()
     fixtures.tempDirs.push(projectRoot)
     const packageJsonPath = join(projectRoot, 'package.json')
@@ -112,29 +115,35 @@ describe('frontron clean', () => {
     const output = fixtures.createOutput()
     expect(await runCli(['init', '--yes'], output, { cwd: projectRoot })).toBe(0)
     const initialized = JSON.parse(readFileSync(packageJsonPath, 'utf8'))
-    if (addsOverride) {
-      expect(initialized.overrides['electron-builder']).toMatchObject({
-        [NPM_BUILDER_MINIMATCH_OVERRIDE_KEY]:
-          loadCreateFrontronTemplate().dependencies.electronBuilderMinimatch,
-      })
-      expect(initialized.overrides['electron-builder']).not.toHaveProperty('minimatch')
-      const manifest = JSON.parse(
-        readFileSync(join(projectRoot, '.frontron/manifest.json'), 'utf8'),
-      )
-      expect(manifest.packageJsonClaims).toContainEqual(
-        expect.objectContaining({
-          path: NPM_BUILDER_MINIMATCH_OVERRIDE_PATH,
-          previous: { state: 'missing' },
-        }),
-      )
-    } else {
+    const versions = loadCreateFrontronTemplate().dependencies.electronBuilderOverrides ?? {}
+    const added = BUILDER_OVERRIDE_RULES.filter(
+      (rule) => !(skipped as string[]).includes(rule.packageName),
+    )
+    const manifest = JSON.parse(readFileSync(join(projectRoot, '.frontron/manifest.json'), 'utf8'))
+
+    if (added.length === 0) {
       expect(initialized.overrides).toEqual(overrides)
+    } else {
+      expect(initialized.overrides).toEqual({
+        ...overrides,
+        'electron-builder': {
+          ...(overrides?.['electron-builder'] as Record<string, string> | undefined),
+          ...Object.fromEntries(added.map((rule) => [rule.npmKey, versions[rule.packageName]])),
+        },
+      })
+    }
+    for (const rule of BUILDER_OVERRIDE_RULES) {
+      const claim = expect.objectContaining({
+        path: npmBuilderOverridePath(rule),
+        previous: { state: 'missing' },
+      })
+      if (added.includes(rule)) expect(manifest.packageJsonClaims).toContainEqual(claim)
+      else expect(manifest.packageJsonClaims).not.toContainEqual(claim)
     }
 
     expect(await runCli(['clean', '--yes'], fixtures.createOutput(), { cwd: projectRoot })).toBe(0)
     expect(JSON.parse(readFileSync(packageJsonPath, 'utf8')).overrides).toEqual(overrides)
   })
-
   test('clean preserves a user-edited npm packaging override', async () => {
     const projectRoot = fixtures.createTempProject()
     fixtures.tempDirs.push(projectRoot)
@@ -145,6 +154,7 @@ describe('frontron clean', () => {
     writeFileSync(packageJsonPath, `${JSON.stringify(packageJson, null, 2)}\n`)
 
     expect(await runCli(['clean', '--yes'], fixtures.createOutput(), { cwd: projectRoot })).toBe(0)
+    // 사용자가 고친 값만 남고, 그대로인 나머지 Frontron 소유 override는 제거된다.
     expect(JSON.parse(readFileSync(packageJsonPath, 'utf8')).overrides).toEqual({
       'electron-builder': { [NPM_BUILDER_MINIMATCH_OVERRIDE_KEY]: '^11.0.7' },
     })
@@ -219,7 +229,7 @@ allowBuilds:
 
     expect(await runCli(['init', '--yes'], fixtures.createOutput(), { cwd: projectRoot })).toBe(0)
     const initialized = readFileSync(join(projectRoot, 'pnpm-workspace.yaml'), 'utf8')
-    for (const key of PNPM_BUILDER_MINIMATCH_OVERRIDE_KEYS) expect(initialized).toContain(key)
+    for (const key of PNPM_BUILDER_OVERRIDE_KEYS) expect(initialized).toContain(key)
     expect(JSON.parse(readFileSync(packageJsonPath, 'utf8')).overrides).toBeUndefined()
 
     expect(await runCli(['clean', '--yes'], fixtures.createOutput(), { cwd: projectRoot })).toBe(0)
@@ -231,7 +241,7 @@ allowBuilds:
     expect(source).not.toContain('overrides')
   })
 
-  test('init and clean manage scoped Yarn minimatch resolutions', async () => {
+  test('init and clean manage scoped Yarn electron-builder resolutions', async () => {
     const projectRoot = fixtures.createTempProject()
     fixtures.tempDirs.push(projectRoot)
     const packageJsonPath = join(projectRoot, 'package.json')
@@ -242,11 +252,15 @@ allowBuilds:
 
     expect(await runCli(['init', '--yes'], fixtures.createOutput(), { cwd: projectRoot })).toBe(0)
     const initialized = JSON.parse(readFileSync(packageJsonPath, 'utf8'))
-    const minimatch = loadCreateFrontronTemplate().dependencies.electronBuilderMinimatch
+    const versions = loadCreateFrontronTemplate().dependencies.electronBuilderOverrides ?? {}
     expect(initialized.overrides).toBeUndefined()
     expect(initialized.resolutions).toEqual({
       lodash: '^4.17.21',
-      ...Object.fromEntries(YARN_BUILDER_MINIMATCH_RESOLUTION_KEYS.map((key) => [key, minimatch])),
+      ...Object.fromEntries(
+        BUILDER_OVERRIDE_RULES.flatMap((rule) =>
+          rule.yarnKeys.map((key) => [key, versions[rule.packageName]]),
+        ),
+      ),
     })
 
     expect(await runCli(['clean', '--yes'], fixtures.createOutput(), { cwd: projectRoot })).toBe(0)
@@ -255,7 +269,7 @@ allowBuilds:
     })
   })
 
-  test('init leaves an existing Yarn minimatch resolution alone', async () => {
+  test('init leaves an existing Yarn minimatch resolution alone and adds the others', async () => {
     const projectRoot = fixtures.createTempProject()
     fixtures.tempDirs.push(projectRoot)
     const packageJsonPath = join(projectRoot, 'package.json')
@@ -265,8 +279,11 @@ allowBuilds:
     writeFileSync(packageJsonPath, `${JSON.stringify(original, null, 2)}\n`)
 
     expect(await runCli(['init', '--yes'], fixtures.createOutput(), { cwd: projectRoot })).toBe(0)
+    const versions = loadCreateFrontronTemplate().dependencies.electronBuilderOverrides ?? {}
     expect(JSON.parse(readFileSync(packageJsonPath, 'utf8')).resolutions).toEqual({
       '**/minimatch': '^11.0.7',
+      'app-builder-lib/tar': versions.tar,
+      '@electron/rebuild/node-gyp': versions['node-gyp'],
     })
   })
 

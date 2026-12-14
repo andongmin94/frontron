@@ -29,6 +29,22 @@ function runNpm(args: string[], cwd: string) {
   return result.stdout
 }
 
+// 생성된 앱의 npm audit을 저장소의 security/audit-exceptions.json 정책으로 판정한다.
+function runGeneratedAppAuditPolicy(appRoot: string) {
+  const script = join(createPackageRoot, '..', 'scripts', 'audit-policy.mjs')
+  const result = spawnSync(process.execPath, [script, '--scope', 'generated-app'], {
+    cwd: appRoot,
+    encoding: 'utf8',
+    timeout: 240_000,
+    maxBuffer: 16 * 1024 * 1024,
+  })
+  if (result.error || result.status !== 0) {
+    throw new Error(
+      `audit policy failed: ${result.error ?? ''}\n${result.stdout}\n${result.stderr}`,
+    )
+  }
+}
+
 function packPackageForReal(packageRoot: string, prefix: string) {
   runNpm(['run', 'build'], packageRoot)
   const outputDir = mkdtempSync(join(tmpdir(), prefix))
@@ -317,7 +333,7 @@ test('packed create-frontron builds and runs its real Electron starter', async (
   }
   installRendererProbe(appRoot)
   runNpm(['install', '--fund=false'], appRoot)
-  runNpm(['audit', '--audit-level=moderate'], appRoot)
+  runGeneratedAppAuditPolicy(appRoot)
   runNpm(['run', 'typecheck'], appRoot)
   if (testElectronRuntime) await runDevelopmentAppProbe(appRoot, join(rehearsalRoot, 'dev.json'))
   runNpm(['run', 'build', '--', '--dir'], appRoot)
@@ -372,7 +388,7 @@ createRoot(document.getElementById('root')).render(h(App));
   runNpm(['run', 'build'], appRoot)
   runNpm(['exec', '--', 'frontron', 'init', '--yes'], appRoot)
   runNpm(['install', '--fund=false'], appRoot)
-  runNpm(['audit', '--audit-level=moderate'], appRoot)
+  runGeneratedAppAuditPolicy(appRoot)
   expect(runNpm(['exec', '--', 'frontron', 'doctor'], appRoot)).toContain('No blockers found.')
   const manifestPath = join(appRoot, '.frontron/manifest.json')
   const manifestBefore = readFileSync(manifestPath)

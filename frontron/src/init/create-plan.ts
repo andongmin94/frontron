@@ -43,7 +43,7 @@ function createPatchPlans(config: InitConfig, manifest: FrontronManifest | null)
       config.packageManager,
       config.packageManager === 'pnpm'
         ? (config.templateDependencies ?? loadCreateFrontronTemplate().dependencies)
-            .electronBuilderMinimatch
+            .electronBuilderOverrides
         : undefined,
     ),
     yarnRc: previewYarnRcYamlPatch(config.cwd, config.packageManager),

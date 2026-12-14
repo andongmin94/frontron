@@ -111,7 +111,7 @@ try {
   await npm(['run', 'build'], appRoot)
   await npm(['exec', '--', 'frontron', 'init', '--yes', '--adapter', 'next-standalone'], appRoot)
   await npm(['install', '--fund=false'], appRoot)
-  await npm(['audit', '--audit-level=moderate'], appRoot)
+  await harness.auditGeneratedApp(appRoot)
   await npm(['exec', '--', 'frontron', 'update', '--yes'], appRoot)
   const restoreProbe = installProbe(appRoot, 'electron', rendererProbe)
   try {

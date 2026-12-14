@@ -104,11 +104,16 @@ export function createHarness(label) {
     return join(root, packed[0].filename)
   }
 
+  // 생성된 앱의 npm audit을 security/audit-exceptions.json 정책으로 판정한다.
+  function auditGeneratedApp(cwd) {
+    return run(process.execPath, [join(repoRoot, 'scripts', 'audit-policy.mjs'), '--scope', 'generated-app'], cwd)
+  }
+
   function cleanup() {
     rmSync(root, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 })
   }
 
-  return { root, reports, run, npm, pack, cleanup }
+  return { root, reports, run, npm, pack, auditGeneratedApp, cleanup }
 }
 
 export const reactProbe = `(async () => {

@@ -121,7 +121,7 @@ try {
   await npm(['exec', '--yes', '--package', createTarball, '--', 'create-frontron', starterName])
   const starter = join(root, starterName)
   await npm(['install', '--fund=false'], starter)
-  await npm(['audit', '--audit-level=moderate'], starter)
+  await harness.auditGeneratedApp(starter)
   await checkDistribution(starter, 'build', 'src/electron', false)
 
   const retrofit = join(root, 'frontron-distribution-retrofit')
@@ -147,7 +147,7 @@ createRoot(document.getElementById('root')).render(h(App));\n`,
   await npm(['install', '-D', createTarball, frontronTarball, '--fund=false'], retrofit)
   await npm(['exec', '--', 'frontron', 'init', '--yes'], retrofit)
   await npm(['install', '--fund=false'], retrofit)
-  await npm(['audit', '--audit-level=moderate'], retrofit)
+  await harness.auditGeneratedApp(retrofit)
   await checkDistribution(retrofit, 'frontron:build', 'electron', true)
   await npm(['exec', '--', 'frontron', 'clean', '--yes'], retrofit)
   assert.deepEqual(readJson(join(retrofit, 'package.json')).scripts, pkg.scripts)

@@ -3,7 +3,11 @@ import { createRequire } from 'node:module'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { NPM_BUILDER_MINIMATCH_OVERRIDE_PATH } from '../npm-builder-override'
+import {
+  BUILDER_OVERRIDE_RULES,
+  type BuilderOverrideVersions,
+  npmBuilderOverridePath,
+} from '../npm-builder-override'
 import { readPackageJsonPath } from '../package-json-path'
 
 import type {
@@ -278,12 +282,17 @@ function readTemplateDependencies(templateDir: string): InitTemplateDependencies
     return value
   }
 
-  const minimatch = readPackageJsonPath(packageJson, NPM_BUILDER_MINIMATCH_OVERRIDE_PATH).value
+  // 템플릿의 npm override가 electron-builder 하위 교체 버전의 단일 기준이다.
+  const electronBuilderOverrides: BuilderOverrideVersions = {}
+  for (const rule of BUILDER_OVERRIDE_RULES) {
+    const value = readPackageJsonPath(packageJson, npmBuilderOverridePath(rule)).value
+    if (typeof value === 'string') electronBuilderOverrides[rule.packageName] = value
+  }
 
   return {
     electron: version('electron'),
     electronBuilder: version('electron-builder'),
-    electronBuilderMinimatch: typeof minimatch === 'string' ? minimatch : undefined,
+    electronBuilderOverrides,
     typescript: version('typescript'),
     nodeTypes: version('@types/node'),
   }

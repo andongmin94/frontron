@@ -49,7 +49,9 @@
   },
   "overrides": {
     "electron-builder": {
-      "minimatch@>=9 <12": "^11.0.8"
+      "minimatch@>=9 <12": "^11.0.8",
+      "tar@7": "^8.1.8",
+      "node-gyp@12": "^13.2.0"
     }
   },
   "main": "dist/electron/main.js",

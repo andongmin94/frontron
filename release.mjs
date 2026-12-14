@@ -93,7 +93,12 @@ function assertMetadata() {
 
 function verifyPackage(spec) {
   runNpm(['ls', '--all'], spec.root)
-  runNpm(['audit', '--audit-level=moderate'], spec.root)
+  // moderate 이상 권고는 security/audit-exceptions.json의 근거 있는 예외만 통과시킨다.
+  run(
+    process.execPath,
+    [join(repoRoot, 'scripts', 'audit-policy.mjs'), '--scope', 'package'],
+    spec.root,
+  )
   runNpm(['run', 'check'], spec.root)
   runNpm(['run', 'typecheck'], spec.root)
   runNpm(['run', 'coverage'], spec.root)
@@ -103,6 +108,9 @@ function verifyPackage(spec) {
 
 function verifyRelease() {
   assertMetadata()
+
+  log('testing the audit exception policy')
+  run(process.execPath, ['--test', join(repoRoot, 'scripts', 'audit-policy.test.mjs')], repoRoot)
 
   // Cross-package release tests build both packages; prepare both dependency
   // trees before verification so this also works from a clean checkout.

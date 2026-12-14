@@ -107,27 +107,38 @@ function packageManagerFromUserAgent(userAgent: string | undefined): PackageMana
   return name === 'pnpm' || name === 'yarn' || name === 'bun' ? name : 'npm'
 }
 
-// 템플릿 package.json의 npm override가 electron-builder 하위 취약 minimatch를 교체한다.
-// pnpm·Yarn은 같은 범위를 각자의 문법으로 표현하고, 중첩·범위 override를 지원하지 않는
-// Bun에는 minimatch 3.x·5.x 소비자를 깨뜨리지 않도록 아무 override도 넣지 않는다.
-// frontron/src/init/npm-builder-override.ts의 키와 같은 값을 유지해야 한다.
-const NPM_MINIMATCH_OVERRIDE_KEY = 'minimatch@>=9 <12'
-const PNPM_MINIMATCH_OVERRIDE_KEYS = [
-  'app-builder-lib>minimatch@>=9 <12',
-  '@electron/universal>minimatch@>=9 <12',
-]
-const YARN_MINIMATCH_RESOLUTION_KEYS = [
-  'app-builder-lib/minimatch',
-  '@electron/universal/minimatch',
-]
+// 템플릿 package.json의 npm override가 electron-builder 하위의 취약한 minimatch·tar와,
+// tar 8과 맞물리는 node-gyp를 교체한다. pnpm·Yarn은 같은 범위를 각자의 문법으로 표현하고,
+// 중첩·범위 override를 지원하지 않는 Bun에는 다른 소비자를 깨뜨리지 않도록 아무 override도 넣지 않는다.
+// frontron/src/init/npm-builder-override.ts의 BUILDER_OVERRIDE_RULES와 같은 값을 유지해야 한다.
+const BUILDER_OVERRIDE_RULES = [
+  {
+    npmKey: 'minimatch@>=9 <12',
+    pnpmKeys: ['app-builder-lib>minimatch@>=9 <12', '@electron/universal>minimatch@>=9 <12'],
+    yarnKeys: ['app-builder-lib/minimatch', '@electron/universal/minimatch'],
+  },
+  {
+    npmKey: 'tar@7',
+    pnpmKeys: ['app-builder-lib>tar@7'],
+    yarnKeys: ['app-builder-lib/tar'],
+  },
+  {
+    npmKey: 'node-gyp@12',
+    pnpmKeys: ['@electron/rebuild>node-gyp@12'],
+    yarnKeys: ['@electron/rebuild/node-gyp'],
+  },
+] as const
 
-function readTemplateMinimatchOverride(packageJson: TemplatePackage) {
+type BuilderOverride = { version: string; pnpmKeys: readonly string[]; yarnKeys: readonly string[] }
+
+function readTemplateBuilderOverrides(packageJson: TemplatePackage): BuilderOverride[] {
   const builder = packageJson.overrides?.['electron-builder']
-  const value =
-    builder && typeof builder === 'object'
-      ? (builder as Record<string, unknown>)[NPM_MINIMATCH_OVERRIDE_KEY]
-      : undefined
-  return typeof value === 'string' ? value : undefined
+  if (!builder || typeof builder !== 'object') return []
+
+  return BUILDER_OVERRIDE_RULES.flatMap((rule) => {
+    const version = (builder as Record<string, unknown>)[rule.npmKey]
+    return typeof version === 'string' ? [{ ...rule, version }] : []
+  })
 }
 
 // applyPackageManagerOverrides 함수는 npm 전용 overrides를 패키지 매니저별 형식으로 바꾼다.
@@ -135,23 +146,27 @@ function applyPackageManagerOverrides(
   packageJson: TemplatePackage,
   packageManager: PackageManager,
 ) {
-  const minimatch = readTemplateMinimatchOverride(packageJson)
-  if (packageManager === 'npm') return minimatch
+  const builderOverrides = readTemplateBuilderOverrides(packageJson)
+  if (packageManager === 'npm') return builderOverrides
 
   delete packageJson.overrides
-  if (packageManager === 'yarn' && minimatch) {
+  if (packageManager === 'yarn' && builderOverrides.length > 0) {
     packageJson.resolutions = Object.fromEntries(
-      YARN_MINIMATCH_RESOLUTION_KEYS.map((key) => [key, minimatch]),
+      builderOverrides.flatMap(({ yarnKeys, version }) => yarnKeys.map((key) => [key, version])),
     )
   }
-  return minimatch
+  return builderOverrides
 }
 
-function createPackageManagerFiles(packageManager: PackageManager, minimatch: string | undefined) {
+function createPackageManagerFiles(
+  packageManager: PackageManager,
+  builderOverrides: readonly BuilderOverride[],
+) {
   if (packageManager === 'pnpm') {
-    const overrides = minimatch
-      ? `overrides:\n${PNPM_MINIMATCH_OVERRIDE_KEYS.map((key) => `  "${key}": "${minimatch}"\n`).join('')}`
-      : ''
+    const entries = builderOverrides.flatMap(({ pnpmKeys, version }) =>
+      pnpmKeys.map((key) => `  "${key}": "${version}"\n`),
+    )
+    const overrides = entries.length > 0 ? `overrides:\n${entries.join('')}` : ''
     return new Map([
       [
         'pnpm-workspace.yaml',
@@ -159,7 +174,6 @@ function createPackageManagerFiles(packageManager: PackageManager, minimatch: st
       ],
     ])
   }
-
   if (packageManager === 'yarn') {
     return new Map([['.yarnrc.yml', 'nodeLinker: node-modules\n']])
   }
@@ -232,22 +246,23 @@ export async function runCreateFrontron(args = process.argv.slice(2)) {
     delete packageJson.trustedDependencies
   }
 
-  const minimatchOverride = applyPackageManagerOverrides(packageJson, packageManager)
+  const builderOverrides = applyPackageManagerOverrides(packageJson, packageManager)
 
   console.log(`\nScaffolding project in ${root}...`)
   scaffoldProject(
     templateDir,
     root,
     packageJson,
-    createPackageManagerFiles(packageManager, minimatchOverride),
+    createPackageManagerFiles(packageManager, builderOverrides),
   )
   printNextSteps(cwd, root, packageManager)
 
-  if (packageManager === 'bun' && minimatchOverride) {
+  if (packageManager === 'bun' && builderOverrides.length > 0) {
     console.log(
-      'Note: Bun cannot scope dependency overrides, so electron-builder keeps a minimatch\n' +
-        'version affected by GHSA-g3hv-75wg-m249 (moderate). npm, pnpm and Yarn starters\n' +
-        'replace it automatically. See docs/SUPPORT.md in the Frontron repository.\n',
+      'Note: Bun cannot scope dependency overrides, so electron-builder keeps minimatch\n' +
+        '(GHSA-g3hv-75wg-m249, moderate) and tar 7.x (node-tar advisories, high) versions.\n' +
+        'npm, pnpm and Yarn starters replace them automatically. See docs/SUPPORT.md in\n' +
+        'the Frontron repository.\n',
     )
   }
 }

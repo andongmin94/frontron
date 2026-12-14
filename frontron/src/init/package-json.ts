@@ -6,12 +6,11 @@ import { loadCreateFrontronTemplate } from './runtime/create-frontron-template'
 import { inspectToolDependencyDeclarations } from './dependency-compatibility'
 import type { PackageJsonOwnershipClaim } from './manifest'
 import {
+  BUILDER_OVERRIDE_RULES,
   BUN_MINIMATCH_ADVISORY_WARNING,
-  isMinimatchOverrideKey,
-  NPM_BUILDER_MINIMATCH_OVERRIDE_KEY,
-  NPM_BUILDER_MINIMATCH_OVERRIDE_PATH,
-  YARN_BUILDER_MINIMATCH_RESOLUTION_KEYS,
-  YARN_BUILDER_MINIMATCH_RESOLUTION_PATHS,
+  hasUserOverrideFor,
+  NPM_BUILDER_OVERRIDE_PATHS,
+  YARN_BUILDER_RESOLUTION_PATHS,
 } from './npm-builder-override'
 import {
   cloneJsonValue,
@@ -21,11 +20,8 @@ import {
   writePackageJsonPath,
 } from './package-json-path'
 
-// 패키지 매니저별로 Frontron이 package.json에 추가할 수 있는 minimatch 교체 경로다.
-const BUILDER_MINIMATCH_OVERRIDE_PATHS = [
-  NPM_BUILDER_MINIMATCH_OVERRIDE_PATH,
-  ...YARN_BUILDER_MINIMATCH_RESOLUTION_PATHS,
-]
+// 패키지 매니저별로 Frontron이 package.json에 추가할 수 있는 electron-builder 하위 교체 경로다.
+const BUILDER_OVERRIDE_PATHS = [...NPM_BUILDER_OVERRIDE_PATHS, ...YARN_BUILDER_RESOLUTION_PATHS]
 
 const SEMVER_PATTERN =
   /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-((?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\.(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\+([0-9a-zA-Z-]+(?:\.[0-9a-zA-Z-]+)*))?$/
@@ -215,7 +211,7 @@ function createPackageJsonPatchChanges(before: PackageJson, after: PackageJson) 
     'trustedDependencies',
   )
   addScalarChange(changes, before.version, after.version, 'version')
-  for (const path of BUILDER_MINIMATCH_OVERRIDE_PATHS) {
+  for (const path of BUILDER_OVERRIDE_PATHS) {
     addScalarChange(
       changes,
       readPackageJsonPath(before, path).value,
@@ -297,7 +293,7 @@ function createPackageJsonOwnershipClaims(before: PackageJson, after: PackageJso
 
   for (const path of [
     'version',
-    ...BUILDER_MINIMATCH_OVERRIDE_PATHS,
+    ...BUILDER_OVERRIDE_PATHS,
     'build.icon',
     'build.win.icon',
     'build.appId',
@@ -456,18 +452,17 @@ function applyToolDependencies(
 }
 
 // npm 패키징 도구의 취약한 하위 의존성만 교체하고 사용자 override는 보존한다.
-// 사용자가 minimatch를 어떤 형태로든 이미 override했다면 그 판단을 존중하고 아무것도 추가하지 않는다.
+// 사용자가 어떤 패키지를 이미 어떤 형태로든 override했다면 그 패키지의 규칙만 건너뛴다.
 function applyNpmBuilderOverride(config: InitConfig) {
   if (config.packageManager !== 'npm') return
   const template = config.templateDependencies ?? loadCreateFrontronTemplate().dependencies
-  if (!template.electronBuilderMinimatch) return
+  const versions = template.electronBuilderOverrides ?? {}
 
   const overrides = ensureObject<Record<string, unknown>>(
     config.packageJson.overrides,
     'overrides',
     {},
   )
-  if (Object.keys(overrides).some(isMinimatchOverrideKey)) return
   const builderOverride = overrides['electron-builder']
   if (
     typeof builderOverride !== 'undefined' &&
@@ -476,32 +471,47 @@ function applyNpmBuilderOverride(config: InitConfig) {
       Array.isArray(builderOverride))
   )
     return
-  const builder = (builderOverride ?? {}) as Record<string, unknown>
-  if (Object.keys(builder).some(isMinimatchOverrideKey)) return
-  builder[NPM_BUILDER_MINIMATCH_OVERRIDE_KEY] = template.electronBuilderMinimatch
+  const builder = { ...(builderOverride as Record<string, unknown> | undefined) }
+  const userKeys = [...Object.keys(overrides), ...Object.keys(builder)]
+  let changed = false
+
+  for (const rule of BUILDER_OVERRIDE_RULES) {
+    const version = versions[rule.packageName]
+    if (!version || hasUserOverrideFor(rule.packageName, userKeys)) continue
+    builder[rule.npmKey] = version
+    changed = true
+  }
+  if (!changed) return
+
   overrides['electron-builder'] = builder
   config.packageJson.overrides = overrides
 }
 
-// Yarn Berry는 package.json resolutions로 취약 minimatch를 요청하는 부모만 교체한다.
-// 사용자가 minimatch resolution을 이미 지정했다면 그 판단을 존중하고 추가하지 않는다.
+// Yarn Berry는 package.json resolutions로 취약 버전을 요청하는 부모의 직접 의존성만 교체한다.
+// 사용자가 어떤 패키지의 resolution을 이미 지정했다면 그 패키지의 규칙만 건너뛴다.
 function applyYarnBuilderResolutions(config: InitConfig) {
   if (config.packageManager !== 'yarn') return
   const template = config.templateDependencies ?? loadCreateFrontronTemplate().dependencies
-  if (!template.electronBuilderMinimatch) return
+  const versions = template.electronBuilderOverrides ?? {}
 
   const resolutions = ensureObject<Record<string, unknown>>(
     config.packageJson.resolutions,
     'resolutions',
     {},
   )
-  if (Object.keys(resolutions).some(isMinimatchOverrideKey)) return
-  for (const key of YARN_BUILDER_MINIMATCH_RESOLUTION_KEYS) {
-    resolutions[key] = template.electronBuilderMinimatch
+  const userKeys = Object.keys(resolutions)
+  let changed = false
+
+  for (const rule of BUILDER_OVERRIDE_RULES) {
+    const version = versions[rule.packageName]
+    if (!version || hasUserOverrideFor(rule.packageName, userKeys)) continue
+    for (const key of rule.yarnKeys) resolutions[key] = version
+    changed = true
   }
+  if (!changed) return
+
   config.packageJson.resolutions = resolutions
 }
-
 // Bun은 네이티브 설치 스크립트를 실행할 패키지를 명시적으로 신뢰 목록에 넣어야 한다.
 function applyBunTrustedDependencies(packageJson: PackageJson) {
   const trustedDependencies = ensureArray(packageJson.trustedDependencies, 'trustedDependencies')

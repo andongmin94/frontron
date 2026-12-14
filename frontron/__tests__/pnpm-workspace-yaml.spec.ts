@@ -120,13 +120,17 @@ describe('pnpm workspace config', () => {
     expect(plan.ownershipClaims).toEqual([])
   })
 
-  test('adds parent-scoped minimatch overrides and restores them through claims', () => {
+  test('adds parent-scoped electron-builder overrides and restores them through claims', () => {
     const projectRoot = fixtures.createTempProject()
     fixtures.tempDirs.push(projectRoot)
     const source = 'overrides:\n  lodash: ^4.17.21\n'
     writeFileSync(join(projectRoot, 'pnpm-workspace.yaml'), source)
 
-    const plan = previewPnpmWorkspaceYamlPatch(projectRoot, 'pnpm', '^11.0.8')!
+    const plan = previewPnpmWorkspaceYamlPatch(projectRoot, 'pnpm', {
+      minimatch: '^11.0.8',
+      tar: '^8.1.8',
+      'node-gyp': '^13.2.0',
+    })!
     const value = parse(plan.nextSource) as { overrides: Record<string, string> }
 
     expect(plan.blockers).toEqual([])
@@ -134,11 +138,15 @@ describe('pnpm workspace config', () => {
       lodash: '^4.17.21',
       'app-builder-lib>minimatch@>=9 <12': '^11.0.8',
       '@electron/universal>minimatch@>=9 <12': '^11.0.8',
+      'app-builder-lib>tar@7': '^8.1.8',
+      '@electron/rebuild>node-gyp@12': '^13.2.0',
     })
     expect(plan.ownershipClaims.map((claim) => claim.path)).toEqual(
       expect.arrayContaining([
         'overrides.app-builder-lib>minimatch@>=9 <12',
         'overrides.@electron/universal>minimatch@>=9 <12',
+        'overrides.app-builder-lib>tar@7',
+        'overrides.@electron/rebuild>node-gyp@12',
       ]),
     )
     expect(
@@ -164,7 +172,7 @@ describe('pnpm workspace config', () => {
     fixtures.tempDirs.push(projectRoot)
     writeFileSync(join(projectRoot, 'pnpm-workspace.yaml'), `overrides:\n  "${key}": ^11.0.7\n`)
 
-    const plan = previewPnpmWorkspaceYamlPatch(projectRoot, 'pnpm', '^11.0.8')!
+    const plan = previewPnpmWorkspaceYamlPatch(projectRoot, 'pnpm', { minimatch: '^11.0.8' })!
     expect((parse(plan.nextSource) as { overrides: unknown }).overrides).toEqual({
       [key]: '^11.0.7',
     })
@@ -176,7 +184,7 @@ describe('pnpm workspace config', () => {
     fixtures.tempDirs.push(projectRoot)
     writeFileSync(join(projectRoot, 'pnpm-workspace.yaml'), 'overrides: { lodash: ^4.17.21 }\n')
 
-    const plan = previewPnpmWorkspaceYamlPatch(projectRoot, 'pnpm', '^11.0.8')!
+    const plan = previewPnpmWorkspaceYamlPatch(projectRoot, 'pnpm', { minimatch: '^11.0.8' })!
     expect(plan.blockers).toEqual([])
     expect(plan.warnings.join('\n')).toContain('overrides must use a block mapping')
     expect((parse(plan.nextSource) as { allowBuilds: unknown }).allowBuilds).toEqual({

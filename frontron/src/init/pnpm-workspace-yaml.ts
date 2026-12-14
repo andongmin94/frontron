@@ -6,8 +6,10 @@ import { isAlias, isMap, isScalar, parseDocument, stringify } from 'yaml'
 import { formatProjectPathBlocker, inspectProjectPath, isInsideDirectory } from '../project-paths'
 import type { PackageJsonOwnershipClaim } from './manifest'
 import {
-  isMinimatchOverrideKey,
-  PNPM_BUILDER_MINIMATCH_OVERRIDE_KEYS,
+  BUILDER_OVERRIDE_RULES,
+  type BuilderOverrideVersions,
+  hasUserOverrideFor,
+  PNPM_BUILDER_OVERRIDE_KEYS,
 } from './npm-builder-override'
 import { cloneJsonValue } from './package-json-path'
 
@@ -261,9 +263,12 @@ export function restorePnpmWorkspaceYamlClaim(source: string, claim: PackageJson
   return renderYaml(root, source)
 }
 
-// allowBuilds는 항상 필요한 값으로 맞추고, minimatch override는 사용자가 어떤 형태로든
-// minimatch를 직접 override했다면 추가하지 않는다.
-function createDesiredTargets(root: Record<string, unknown>, minimatchOverride?: string) {
+// allowBuilds는 항상 필요한 값으로 맞추고, electron-builder 하위 override는 사용자가 그 패키지를
+// 어떤 형태로든 직접 override했다면 그 패키지만 추가하지 않는다.
+function createDesiredTargets(
+  root: Record<string, unknown>,
+  builderOverrides: BuilderOverrideVersions = {},
+) {
   const targets: DesiredTarget[] = REQUIRED_ALLOW_BUILDS.map((key) => ({
     section: 'allowBuilds',
     key,
@@ -271,10 +276,12 @@ function createDesiredTargets(root: Record<string, unknown>, minimatchOverride?:
   }))
   const overrides = isRecord(root.overrides) ? root.overrides : {}
 
-  if (minimatchOverride && !Object.keys(overrides).some(isMinimatchOverrideKey)) {
-    for (const key of PNPM_BUILDER_MINIMATCH_OVERRIDE_KEYS) {
-      targets.push({ section: 'overrides', key, value: minimatchOverride })
-    }
+  const userKeys = Object.keys(overrides)
+
+  for (const rule of BUILDER_OVERRIDE_RULES) {
+    const version = builderOverrides[rule.packageName]
+    if (!version || hasUserOverrideFor(rule.packageName, userKeys)) continue
+    for (const key of rule.pnpmKeys) targets.push({ section: 'overrides', key, value: version })
   }
 
   return targets
@@ -298,7 +305,7 @@ function inspectWorkspacePath(path: string, projectRoot: string) {
 export function previewPnpmWorkspaceYamlPatch(
   cwd: string,
   packageManager: string,
-  minimatchOverride?: string,
+  builderOverrides?: BuilderOverrideVersions,
 ) {
   if (packageManager !== 'pnpm') return null
 
@@ -313,7 +320,7 @@ export function previewPnpmWorkspaceYamlPatch(
     return createBlockedPatchPlan(path, source, sectionInspection.blocker)
 
   const warnings: string[] = []
-  let targets = createDesiredTargets(sectionInspection.root, minimatchOverride)
+  let targets = createDesiredTargets(sectionInspection.root, builderOverrides)
   let inspection = inspectPnpmWorkspaceYaml(source, targets)
 
   // 보안 override는 선택 사항이므로, 사용자 overrides 형식을 안전하게 편집할 수 없으면
@@ -323,7 +330,7 @@ export function previewPnpmWorkspaceYamlPatch(
     const fallback = inspectPnpmWorkspaceYaml(source, allowBuildsOnly)
     if (fallback.safe) {
       warnings.push(
-        `${inspection.blocker} Add the electron-builder minimatch overrides manually: ${PNPM_BUILDER_MINIMATCH_OVERRIDE_KEYS.join(', ')}.`,
+        `${inspection.blocker} Add the electron-builder dependency overrides manually: ${PNPM_BUILDER_OVERRIDE_KEYS.join(', ')}.`,
       )
       targets = allowBuildsOnly
       inspection = fallback

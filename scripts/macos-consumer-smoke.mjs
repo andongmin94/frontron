@@ -134,7 +134,7 @@ try {
   await npm(['exec', '--yes', '--package', createTarball, '--', 'create-frontron', name])
   const starter = join(root, name)
   await npm(['install', '--fund=false'], starter)
-  await npm(['audit', '--audit-level=moderate'], starter)
+  await harness.auditGeneratedApp(starter)
   await checkConsumer(starter, { devScript: 'app', buildScript: 'build', electronDir: 'src/electron', counter: false })
 
   const retrofit = join(root, 'frontron-macos-retrofit')
@@ -161,7 +161,7 @@ createRoot(document.getElementById('root')).render(h(App));\n`,
   await npm(['run', 'build'], retrofit)
   await npm(['exec', '--', 'frontron', 'init', '--yes'], retrofit)
   await npm(['install', '--fund=false'], retrofit)
-  await npm(['audit', '--audit-level=moderate'], retrofit)
+  await harness.auditGeneratedApp(retrofit)
   await npm(['exec', '--', 'frontron', 'doctor'], retrofit)
   await npm(['exec', '--', 'frontron', 'update', '--yes'], retrofit)
   await checkConsumer(retrofit, { devScript: 'frontron:dev', buildScript: 'frontron:build', electronDir: 'electron', counter: true })

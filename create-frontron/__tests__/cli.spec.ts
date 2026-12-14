@@ -129,7 +129,7 @@ test('rejects filesystem roots and symlinked ancestors', async () => {
   expect(existsSync(join(externalRoot, 'app'))).toBe(false)
 })
 
-test('writes the Yarn linker setting and scoped minimatch resolutions for Yarn', async () => {
+test('writes the Yarn linker setting and scoped electron-builder resolutions for Yarn', async () => {
   const workspace = createWorkspace('yarn-config')
   process.chdir(workspace)
   process.env.npm_config_user_agent = 'yarn/4.9.2 npm/? node/v24.0.0 win32 x64'
@@ -153,10 +153,12 @@ test('writes the Yarn linker setting and scoped minimatch resolutions for Yarn',
   expect(packageJson.resolutions).toEqual({
     'app-builder-lib/minimatch': '^11.0.8',
     '@electron/universal/minimatch': '^11.0.8',
+    'app-builder-lib/tar': '^8.1.8',
+    '@electron/rebuild/node-gyp': '^13.2.0',
   })
 })
 
-test('keeps the scoped npm minimatch override only for npm consumers', async () => {
+test('keeps the scoped npm electron-builder overrides only for npm consumers', async () => {
   const workspace = createWorkspace('npm-config')
   process.chdir(workspace)
   process.env.npm_config_user_agent = 'npm/12.2.1 node/v24.0.0 linux x64'
@@ -168,7 +170,11 @@ test('keeps the scoped npm minimatch override only for npm consumers', async () 
     resolutions?: unknown
   }
   expect(packageJson.overrides).toEqual({
-    'electron-builder': { 'minimatch@>=9 <12': '^11.0.8' },
+    'electron-builder': {
+      'minimatch@>=9 <12': '^11.0.8',
+      'tar@7': '^8.1.8',
+      'node-gyp@12': '^13.2.0',
+    },
   })
   expect(packageJson.resolutions).toBeUndefined()
 })
@@ -184,7 +190,9 @@ test('writes pnpm Electron build approvals only for pnpm consumers', async () =>
     'allowBuilds:\n  electron: true\n  electron-winstaller: true\n' +
       'overrides:\n' +
       '  "app-builder-lib>minimatch@>=9 <12": "^11.0.8"\n' +
-      '  "@electron/universal>minimatch@>=9 <12": "^11.0.8"\n',
+      '  "@electron/universal>minimatch@>=9 <12": "^11.0.8"\n' +
+      '  "app-builder-lib>tar@7": "^8.1.8"\n' +
+      '  "@electron/rebuild>node-gyp@12": "^13.2.0"\n',
   )
   expect(existsSync(join(workspace, 'app', '.yarnrc.yml'))).toBe(false)
 
@@ -209,10 +217,12 @@ test('writes Bun trust metadata only for Bun consumers', async () => {
     resolutions?: unknown
   }
   expect(packageJson.trustedDependencies).toEqual(['electron', 'electron-winstaller'])
-  // Bun은 중첩·범위 override를 무시하므로 minimatch 교체를 넣지 않고 그 사실을 알린다.
+  // Bun은 중첩·범위 override를 무시하므로 minimatch·tar 교체를 넣지 않고 그 사실을 알린다.
   expect(packageJson.overrides).toBeUndefined()
   expect(packageJson.resolutions).toBeUndefined()
-  expect(vi.mocked(console.log).mock.calls.flat().join('\n')).toContain('GHSA-g3hv-75wg-m249')
+  const output = vi.mocked(console.log).mock.calls.flat().join('\n')
+  expect(output).toContain('GHSA-g3hv-75wg-m249')
+  expect(output).toContain('tar 7.x')
   expect(existsSync(join(workspace, 'app', 'pnpm-workspace.yaml'))).toBe(false)
   expect(existsSync(join(workspace, 'app', '.yarnrc.yml'))).toBe(false)
 })

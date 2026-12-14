@@ -5,10 +5,14 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # 재현성 기록: 코드 변경이 없어도 같은 검증을 날짜를 바꿔 반복 실행한다(KST 새벽).
+  schedule:
+    - cron: '30 18 * * *'
 permissions:
   contents: read
 concurrency:
-  group: native-consumers-${{ github.ref }}
+  # 정기 실행이 push 실행에 취소돼 기록이 빠지지 않도록 이벤트별로 묶는다.
+  group: native-consumers-${{ github.ref }}-${{ github.event_name }}
   cancel-in-progress: true
 jobs:
   windows-distribution:

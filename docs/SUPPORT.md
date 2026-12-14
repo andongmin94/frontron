@@ -95,6 +95,10 @@ verified on 2026-09-06:
 | macOS consumers, run 2 | Apple Silicon package and native checks | [Run](https://github.com/andongmin94/frontron/actions/runs/34016940074) |
 
 This is a fixed historical baseline, not a moving badge for a later commit.
+The Actions run history for these links was later deleted, so they no longer
+open. Scheduled runs and their recorded results now live in
+[CI history](CI_HISTORY.md), which keeps job results in this repository even if
+the Actions history or artifacts disappear.
 For a new release, require all five jobs on the chosen candidate and check the
 `main` push results after merging. A skipped job is not a passing native check.
 Native artifacts retain command logs, renderer JSON and resolved lockfiles for

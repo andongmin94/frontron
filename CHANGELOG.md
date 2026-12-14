@@ -63,6 +63,12 @@ version and complete [release preparation](docs/RELEASING.md) before publication
 
 ### Validation and release process
 
+- Verify and native consumer workflows run daily and macOS every other day on a
+  schedule, so the same checks repeat without code changes. Concurrency groups
+  include the event so a push no longer cancels a scheduled run.
+  `node scripts/ci-history.mjs` accumulates job results in
+  `docs/ci-history.json` and renders `docs/CI_HISTORY.md`.
+
 - `npm run check` also runs `oxfmt --check`, so `node release.mjs verify` and CI
   catch formatting drift. Hand-aligned package.json files are excluded from the
   formatter, which had been undoing their alignment.

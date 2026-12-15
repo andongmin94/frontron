@@ -1,6 +1,6 @@
 import { spawnSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
-import { dirname, join } from 'node:path'
+import { dirname, join, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const repoRoot = dirname(fileURLToPath(import.meta.url))
@@ -91,8 +91,38 @@ function assertMetadata() {
   return version
 }
 
+// verifyDependencyTree 함수는 패키지의 의존성 트리가 lockfile·선언과 맞는지 확인한다.
+// frontron은 create-frontron을 저장소 안의 링크로 설치한다. npm 10(Node 22 기본)은 링크된
+// 형제 패키지 트리에 그 패키지의 overrides를 적용하지 않아 override된 하위 의존성을 invalid로
+// 보고한다. 형제 패키지 트리는 그 패키지 자신의 `npm ls --all`이 검사하므로, 그 안의
+// 문제만 제외하고 나머지는 모두 실패로 둔다.
+function verifyDependencyTree(spec) {
+  const siblingRoots = packages
+    .filter((other) => other !== spec)
+    .map((other) => `${join(other.root, 'node_modules')}${sep}`)
+  const result = runNpm(['ls', '--all', '--json'], spec.root, { quiet: true })
+  let report
+  try {
+    report = JSON.parse(result.stdout)
+  } catch {
+    throw new Error(`npm ls did not return JSON in ${spec.root}:\n${result.stderr}`)
+  }
+
+  const problems = (report.problems ?? []).filter(
+    (problem) => !siblingRoots.some((root) => problem.includes(root)),
+  )
+  const skipped = (report.problems ?? []).length - problems.length
+  if (problems.length > 0 || (result.status !== 0 && skipped === 0)) {
+    throw new Error(
+      `npm ls --all found problems in ${spec.root}:\n${problems.join('\n') || result.stderr}`,
+    )
+  }
+  if (skipped > 0)
+    log(`${spec.name}: ${skipped} linked sibling tree issue(s) left to its own check`)
+}
+
 function verifyPackage(spec) {
-  runNpm(['ls', '--all'], spec.root)
+  verifyDependencyTree(spec)
   // moderate 이상 권고는 security/audit-exceptions.json의 근거 있는 예외만 통과시킨다.
   run(
     process.execPath,

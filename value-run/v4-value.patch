@@ -1,0 +1,203 @@
+diff --git a/frontron/src/transaction-journal.ts b/frontron/src/transaction-journal.ts
+index 6f6199e..2dd6c1c 100644
+--- a/frontron/src/transaction-journal.ts
++++ b/frontron/src/transaction-journal.ts
+@@ -1,3 +1,4 @@
++import { spawnSync } from 'node:child_process'
+ import { createHash, randomUUID } from 'node:crypto'
+ import {
+   appendFileSync,
+@@ -5,13 +6,16 @@ import {
+   existsSync,
+   lstatSync,
+   mkdirSync,
++  mkdtempSync,
+   readFileSync,
+   readdirSync,
+   rmdirSync,
++  rmSync,
+   unlinkSync,
+   writeFileSync,
+ } from 'node:fs'
+-import { basename, dirname, resolve } from 'node:path'
++import { tmpdir } from 'node:os'
++import { basename, dirname, join, resolve } from 'node:path'
+ 
+ import { assertProjectPathSafe, isInsideDirectory } from './project-paths'
+ 
+@@ -51,6 +55,7 @@ type MutationRecord = {
+   mutatedPath: string
+   before: FileState
+   after: FileState
++  afterBase64: string | null
+ }
+ 
+ type TransactionJournal = TransactionJournalHeader & {
+@@ -307,7 +312,15 @@ function readJournal(projectRoot: string): TransactionJournal | null {
+     if (!sameFileState(before, previous ? previous.after : snapshotFileState(snapshot))) {
+       throw new Error(`The transaction journal has a broken mutation chain: ${path}`)
+     }
+-    mutations.set(path, { mutatedPath: path, before, after })
++    const afterBase64 = typeof value.afterBase64 === 'string' ? value.afterBase64 : null
++    if (
++      (after === null && afterBase64 !== null) ||
++      (after && afterBase64 !== null &&
++        createTransactionSourceHash(Buffer.from(afterBase64, 'base64')) !== after.contentSha256)
++    ) {
++      throw new Error(`The transaction journal intended content is corrupted: ${path}`)
++    }
++    mutations.set(path, { mutatedPath: path, before, after, afterBase64 })
+   }
+ 
+   return { ...header, mutations }
+@@ -367,6 +380,81 @@ function currentFileState(snapshot: TransactionSnapshot): FileState {
+   }
+ }
+ 
++const ABSENT = Symbol('absent')
++const CONFLICT = Symbol('conflict')
++
++function sameValue(left: unknown, right: unknown): boolean {
++  if (left === right) return true
++  if (Array.isArray(left) && Array.isArray(right)) {
++    return left.length === right.length && left.every((item, index) => sameValue(item, right[index]))
++  }
++  if (!isRecord(left) || !isRecord(right)) return false
++  const keys = Object.keys(left)
++  return keys.length === Object.keys(right).length &&
++    keys.every((key) => Object.hasOwn(right, key) && sameValue(left[key], right[key]))
++}
++
++// Three-way merge of parsed JSON by key. Lists and single values count as one value.
++function mergeValue(current: unknown, intended: unknown, original: unknown): unknown {
++  if (sameValue(current, intended)) return original
++  if (sameValue(original, intended) || sameValue(current, original)) return current
++  if (!isRecord(current) || !isRecord(original) || (!isRecord(intended) && intended !== ABSENT)) return CONFLICT
++  const base = isRecord(intended) ? intended : {}
++  const entries: [string, unknown][] = []
++  for (const key of new Set([...Object.keys(current), ...Object.keys(original)])) {
++    const at = (record: Record<string, unknown>) => Object.hasOwn(record, key) ? record[key] : ABSENT
++    const value = mergeValue(at(current), at(base), at(original))
++    if (value === CONFLICT) return CONFLICT
++    if (value !== ABSENT) entries.push([key, value])
++  }
++  return Object.fromEntries(entries)
++}
++
++// The merged file, null for a conflict, or undefined if one of the texts is not JSON.
++function mergeJson(current: Buffer, intended: Buffer, original: Buffer): Buffer | null | undefined {
++  let values: unknown[]
++  try {
++    values = [current, intended, original].map((text) => JSON.parse(text.toString('utf8')) as unknown)
++  } catch {
++    return undefined
++  }
++  const merged = mergeValue(values[0], values[1], values[2])
++  if (merged === CONFLICT) return null
++  const indent = /\n([ \t]+)/.exec(current.toString('utf8'))?.[1] ?? '  '
++  return Buffer.from(`${JSON.stringify(merged, null, indent)}\n`)
++}
++
++// The content recovery should write when the file matches no recorded state, or null.
++function undoAroundEdit(snapshot: TransactionSnapshot, mutation: MutationRecord): Buffer | null {
++  if (!snapshot.existed || mutation.afterBase64 === null || !existsSync(snapshot.path)) return null
++  const current = readFileSync(snapshot.path)
++  const intended = Buffer.from(mutation.afterBase64, 'base64')
++  const original = Buffer.from(snapshot.contentBase64 ?? '', 'base64')
++  // A strict prefix of the intended content is our own write, cut short.
++  if (
++    process.env.PREFIX_CHECK !== 'off' &&
++    current.length < intended.length &&
++    intended.subarray(0, current.length).equals(current)
++  ) {
++    return original
++  }
++  if (snapshot.path.endsWith('.json')) {
++    const merged = mergeJson(current, intended, original)
++    if (merged !== undefined) return merged
++  }
++  const folder = mkdtempSync(join(tmpdir(), 'frontron-merge-'))
++  try {
++    const [ours, base, theirs] = ['current', 'intended', 'original'].map((name) => join(folder, name)) as [string, string, string]
++    writeFileSync(ours, current)
++    writeFileSync(base, intended)
++    writeFileSync(theirs, original)
++    const merge = spawnSync('git', ['merge-file', '-p', ours, base, theirs])
++    return merge.status === 0 ? merge.stdout : null
++  } finally {
++    rmSync(folder, { recursive: true, force: true })
++  }
++}
++
+ function assertRecoverable(snapshot: TransactionSnapshot, mutation: MutationRecord) {
+   const current = currentFileState(snapshot)
+   // Original also permits an idempotent retry after recovery itself was interrupted.
+@@ -375,11 +463,14 @@ function assertRecoverable(snapshot: TransactionSnapshot, mutation: MutationReco
+     !sameFileState(current, mutation.before) &&
+     !sameFileState(current, mutation.after)
+   ) {
++    const merged = undoAroundEdit(snapshot, mutation)
++    if (merged) return merged
+     throw new Error(
+       `Recovery conflict: ${snapshot.path} changed after Frontron's write. ` +
+       'No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery.',
+     )
+   }
++  return null
+ }
+ 
+ function getHandleSnapshot(
+@@ -432,7 +523,7 @@ function restoreFileSnapshot(
+   snapshot: TransactionSnapshot,
+   mutation: MutationRecord,
+ ) {
+-  assertRecoverable(snapshot, mutation)
++  const merged = assertRecoverable(snapshot, mutation)
+   if (sameFileState(currentFileState(snapshot), snapshotFileState(snapshot))) return
+   assertTransactionPath(
+     projectRoot,
+@@ -451,7 +542,7 @@ function restoreFileSnapshot(
+     return
+   }
+ 
+-  const content = Buffer.from(snapshot.contentBase64 ?? '', 'base64')
++  const content = merged ?? Buffer.from(snapshot.contentBase64 ?? '', 'base64')
+   mkdirSync(dirname(snapshot.path), { recursive: true })
+   assertTransactionPath(
+     projectRoot,
+@@ -548,7 +639,7 @@ function removeJournal(projectRoot: string, transactionId: string) {
+   unlinkSync(resolve(projectRoot, TRANSACTION_JOURNAL_PATH))
+ }
+ 
+-function markMutation(handle: TransactionHandle, snapshot: TransactionSnapshot, after: FileState) {
++function markMutation(handle: TransactionHandle, snapshot: TransactionSnapshot, after: FileState, content: Buffer | null) {
+   const journal = readJournal(handle.projectRoot)
+   if (!journal || journal.transactionId !== handle.transactionId) {
+     throw new Error('The active transaction journal changed unexpectedly.')
+@@ -558,7 +649,7 @@ function markMutation(handle: TransactionHandle, snapshot: TransactionSnapshot,
+   if (!sameFileState(currentFileState(snapshot), before)) {
+     throw new Error(`Transaction write target changed after the transaction started: ${snapshot.path}`)
+   }
+-  const mutation: MutationRecord = { mutatedPath: snapshot.path, before, after }
++  const mutation: MutationRecord = { mutatedPath: snapshot.path, before, after, afterBase64: snapshot.existed ? content?.toString('base64') ?? null : null }
+   // Persist the intended post-image BEFORE touching the target. A torn write is a
+   // conflict, not evidence that arbitrary current content belongs to Frontron.
+   appendFileSync(handle.journalPath, `${JSON.stringify(mutation)}\n`, { encoding: 'utf8', flush: true })
+@@ -663,7 +754,7 @@ export function writeTransactionFile(
+   markMutation(handle, snapshot, {
+     contentSha256: createTransactionSourceHash(content),
+     mode: snapshot.mode ?? (0o666 & ~process.umask()),
+-  })
++  }, Buffer.from(content))
+ 
+   mkdirSync(dirname(snapshot.path), { recursive: true })
+   assertTransactionPath(
+@@ -692,7 +783,7 @@ export function removeTransactionFile(
+     throw new Error(`Transaction delete target did not exist: ${snapshot.path}`)
+   }
+ 
+-  markMutation(handle, snapshot, null)
++  markMutation(handle, snapshot, null, null)
+ 
+   unlinkSync(snapshot.path)
+ }

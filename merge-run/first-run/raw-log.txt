@@ -1,0 +1,1466 @@
+### control-v4-1
+$ frontron(v4 549f5a2) init --yes
+exit=0 signal=null
+[Frontron] Added the create-frontron Electron retrofit layer.
+- Electron template: create-frontron@0.13.4 (dependency)
+- adapter: generic-static
+- adapter confidence: high
+- adapter reason: vite dependency found.
+- adapter reason: vite config file found.
+- adapter reason: package.json has a Vite build script.
+- runtime strategy: static-export
+- frontend dev script: dev
+- frontend build script: build
+- Electron directory: electron
+- desktop dev script: frontron:dev
+- desktop build and package script: frontron:build
+- frontend output: dist
+- package manager: npm
+- preload bridge: window.electron
+
+Warnings:
+- Existing typescript ^5.9.0 is older than the create-frontron template baseline ~6.0.2; it was preserved.
+
+Next steps:
+1. Run "npm install" to install the new desktop dependencies.
+2. Run "npm run frontron:dev" to start the desktop app.
+   The dev runner waits for http://localhost:5173.
+3. Run "npm run frontron:build" to build and package the desktop app.
+
+### none-v4-1 first
+$ frontron(v4 549f5a2) init --yes  [fault: after]
+exit=1 signal=null
+
+### none-v4-1 rerun
+$ frontron(v4 549f5a2) init --yes
+exit=1 signal=null
+[Frontron] Recovered an interrupted init transaction. The requested command was not applied. Inspect the restored project and run it again.
+
+### none-v4-1 next run
+$ frontron(v4 549f5a2) init --yes
+exit=0 signal=null
+[Frontron] Added the create-frontron Electron retrofit layer.
+- Electron template: create-frontron@0.13.4 (dependency)
+- adapter: generic-static
+- adapter confidence: high
+- adapter reason: vite dependency found.
+- adapter reason: vite config file found.
+- adapter reason: package.json has a Vite build script.
+- runtime strategy: static-export
+- frontend dev script: dev
+- frontend build script: build
+- Electron directory: electron
+- desktop dev script: frontron:dev
+- desktop build and package script: frontron:build
+- frontend output: dist
+- package manager: npm
+- preload bridge: window.electron
+
+Warnings:
+- Existing typescript ^5.9.0 is older than the create-frontron template baseline ~6.0.2; it was preserved.
+
+Next steps:
+1. Run "npm install" to install the new desktop dependencies.
+2. Run "npm run frontron:dev" to start the desktop app.
+   The dev runner waits for http://localhost:5173.
+3. Run "npm run frontron:build" to build and package the desktop app.
+
+### both-v4-1 first
+$ frontron(v4 549f5a2) init --yes  [fault: after]
+exit=1 signal=null
+
+### both-v4-1 rerun
+$ frontron(v4 549f5a2) init --yes
+exit=1 signal=null
+[Frontron] Recovery conflict: WORK\both-v4-1\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery.
+
+### package-v4-1 first
+$ frontron(v4 549f5a2) init --yes  [fault: after]
+exit=1 signal=null
+
+### package-v4-1 rerun
+$ frontron(v4 549f5a2) init --yes
+exit=1 signal=null
+[Frontron] Recovery conflict: WORK\package-v4-1\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery.
+
+### tsconfig-v4-1 first
+$ frontron(v4 549f5a2) init --yes  [fault: after]
+exit=1 signal=null
+
+### tsconfig-v4-1 rerun
+$ frontron(v4 549f5a2) init --yes
+exit=1 signal=null
+[Frontron] Recovered an interrupted init transaction. The requested command was not applied. Inspect the restored project and run it again.
+
+### tsconfig-v4-1 next run
+$ frontron(v4 549f5a2) init --yes
+exit=0 signal=null
+[Frontron] Added the create-frontron Electron retrofit layer.
+- Electron template: create-frontron@0.13.4 (dependency)
+- adapter: generic-static
+- adapter confidence: high
+- adapter reason: vite dependency found.
+- adapter reason: vite config file found.
+- adapter reason: package.json has a Vite build script.
+- runtime strategy: static-export
+- frontend dev script: dev
+- frontend build script: build
+- Electron directory: electron
+- desktop dev script: frontron:dev
+- desktop build and package script: frontron:build
+- frontend output: dist
+- package manager: npm
+- preload bridge: window.electron
+
+Warnings:
+- Existing typescript ^5.9.0 is older than the create-frontron template baseline ~6.0.2; it was preserved.
+
+Next steps:
+1. Run "npm install" to install the new desktop dependencies.
+2. Run "npm run frontron:dev" to start the desktop app.
+   The dev runner waits for http://localhost:5173.
+3. Run "npm run frontron:build" to build and package the desktop app.
+
+### same-line-v4-1 first
+$ frontron(v4 549f5a2) init --yes  [fault: after]
+exit=1 signal=null
+
+### same-line-v4-1 rerun
+$ frontron(v4 549f5a2) init --yes
+exit=1 signal=null
+[Frontron] Recovery conflict: WORK\same-line-v4-1\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery.
+
+### next-line-v4-1 first
+$ frontron(v4 549f5a2) init --yes  [fault: after]
+exit=1 signal=null
+
+### next-line-v4-1 rerun
+$ frontron(v4 549f5a2) init --yes
+exit=1 signal=null
+[Frontron] Recovery conflict: WORK\next-line-v4-1\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery.
+
+### sorted-v4-1 first
+$ frontron(v4 549f5a2) init --yes  [fault: after]
+exit=1 signal=null
+
+### sorted-v4-1 rerun
+$ frontron(v4 549f5a2) init --yes
+exit=1 signal=null
+[Frontron] Recovery conflict: WORK\sorted-v4-1\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery.
+
+### uses-tool-v4-1 first
+$ frontron(v4 549f5a2) init --yes  [fault: after]
+exit=1 signal=null
+
+### uses-tool-v4-1 rerun
+$ frontron(v4 549f5a2) init --yes
+exit=1 signal=null
+[Frontron] Recovery conflict: WORK\uses-tool-v4-1\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery.
+
+### generated-v4-1 first
+$ frontron(v4 549f5a2) init --yes  [fault: after]
+exit=1 signal=null
+
+### generated-v4-1 rerun
+$ frontron(v4 549f5a2) init --yes
+exit=1 signal=null
+[Frontron] Recovery conflict: WORK\generated-v4-1\tsconfig.electron.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery.
+
+### torn-v4-1 first
+$ frontron(v4 549f5a2) init --yes  [fault: torn]
+exit=1 signal=null
+
+### torn-v4-1 rerun
+$ frontron(v4 549f5a2) init --yes
+exit=1 signal=null
+[Frontron] Recovery conflict: WORK\torn-v4-1\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery.
+
+### live-v4-1 second run
+$ frontron(v4 549f5a2) init --yes
+exit=1 signal=null
+[Frontron] A init transaction is still active in process 3772.
+
+### control-v4-merge-1
+$ frontron(v4-merge 549f5a2+patch) init --yes
+exit=0 signal=null
+[Frontron] Added the create-frontron Electron retrofit layer.
+- Electron template: create-frontron@0.13.4 (dependency)
+- adapter: generic-static
+- adapter confidence: high
+- adapter reason: vite dependency found.
+- adapter reason: vite config file found.
+- adapter reason: package.json has a Vite build script.
+- runtime strategy: static-export
+- frontend dev script: dev
+- frontend build script: build
+- Electron directory: electron
+- desktop dev script: frontron:dev
+- desktop build and package script: frontron:build
+- frontend output: dist
+- package manager: npm
+- preload bridge: window.electron
+
+Warnings:
+- Existing typescript ^5.9.0 is older than the create-frontron template baseline ~6.0.2; it was preserved.
+
+Next steps:
+1. Run "npm install" to install the new desktop dependencies.
+2. Run "npm run frontron:dev" to start the desktop app.
+   The dev runner waits for http://localhost:5173.
+3. Run "npm run frontron:build" to build and package the desktop app.
+
+### none-v4-merge-1 first
+$ frontron(v4-merge 549f5a2+patch) init --yes  [fault: after]
+exit=1 signal=null
+
+### none-v4-merge-1 rerun
+$ frontron(v4-merge 549f5a2+patch) init --yes
+exit=1 signal=null
+[Frontron] Recovered an interrupted init transaction. The requested command was not applied. Inspect the restored project and run it again.
+
+### none-v4-merge-1 next run
+$ frontron(v4-merge 549f5a2+patch) init --yes
+exit=0 signal=null
+[Frontron] Added the create-frontron Electron retrofit layer.
+- Electron template: create-frontron@0.13.4 (dependency)
+- adapter: generic-static
+- adapter confidence: high
+- adapter reason: vite dependency found.
+- adapter reason: vite config file found.
+- adapter reason: package.json has a Vite build script.
+- runtime strategy: static-export
+- frontend dev script: dev
+- frontend build script: build
+- Electron directory: electron
+- desktop dev script: frontron:dev
+- desktop build and package script: frontron:build
+- frontend output: dist
+- package manager: npm
+- preload bridge: window.electron
+
+Warnings:
+- Existing typescript ^5.9.0 is older than the create-frontron template baseline ~6.0.2; it was preserved.
+
+Next steps:
+1. Run "npm install" to install the new desktop dependencies.
+2. Run "npm run frontron:dev" to start the desktop app.
+   The dev runner waits for http://localhost:5173.
+3. Run "npm run frontron:build" to build and package the desktop app.
+
+### both-v4-merge-1 first
+$ frontron(v4-merge 549f5a2+patch) init --yes  [fault: after]
+exit=1 signal=null
+
+### both-v4-merge-1 rerun
+$ frontron(v4-merge 549f5a2+patch) init --yes
+exit=1 signal=null
+[Frontron] Recovered an interrupted init transaction. The requested command was not applied. Inspect the restored project and run it again.
+
+### both-v4-merge-1 next run
+$ frontron(v4-merge 549f5a2+patch) init --yes
+exit=0 signal=null
+[Frontron] Added the create-frontron Electron retrofit layer.
+- Electron template: create-frontron@0.13.4 (dependency)
+- adapter: generic-static
+- adapter confidence: high
+- adapter reason: vite dependency found.
+- adapter reason: vite config file found.
+- adapter reason: package.json has a Vite build script.
+- runtime strategy: static-export
+- frontend dev script: dev
+- frontend build script: build
+- Electron directory: electron
+- desktop dev script: frontron:dev
+- desktop build and package script: frontron:build
+- frontend output: dist
+- package manager: npm
+- preload bridge: window.electron
+
+Warnings:
+- Existing typescript ^5.9.0 is older than the create-frontron template baseline ~6.0.2; it was preserved.
+
+Next steps:
+1. Run "npm install" to install the new desktop dependencies.
+2. Run "npm run frontron:dev" to start the desktop app.
+   The dev runner waits for http://localhost:5173.
+3. Run "npm run frontron:build" to build and package the desktop app.
+
+### package-v4-merge-1 first
+$ frontron(v4-merge 549f5a2+patch) init --yes  [fault: after]
+exit=1 signal=null
+
+### package-v4-merge-1 rerun
+$ frontron(v4-merge 549f5a2+patch) init --yes
+exit=1 signal=null
+[Frontron] Recovered an interrupted init transaction. The requested command was not applied. Inspect the restored project and run it again.
+
+### package-v4-merge-1 next run
+$ frontron(v4-merge 549f5a2+patch) init --yes
+exit=0 signal=null
+[Frontron] Added the create-frontron Electron retrofit layer.
+- Electron template: create-frontron@0.13.4 (dependency)
+- adapter: generic-static
+- adapter confidence: high
+- adapter reason: vite dependency found.
+- adapter reason: vite config file found.
+- adapter reason: package.json has a Vite build script.
+- runtime strategy: static-export
+- frontend dev script: dev
+- frontend build script: build
+- Electron directory: electron
+- desktop dev script: frontron:dev
+- desktop build and package script: frontron:build
+- frontend output: dist
+- package manager: npm
+- preload bridge: window.electron
+
+Warnings:
+- Existing typescript ^5.9.0 is older than the create-frontron template baseline ~6.0.2; it was preserved.
+
+Next steps:
+1. Run "npm install" to install the new desktop dependencies.
+2. Run "npm run frontron:dev" to start the desktop app.
+   The dev runner waits for http://localhost:5173.
+3. Run "npm run frontron:build" to build and package the desktop app.
+
+### tsconfig-v4-merge-1 first
+$ frontron(v4-merge 549f5a2+patch) init --yes  [fault: after]
+exit=1 signal=null
+
+### tsconfig-v4-merge-1 rerun
+$ frontron(v4-merge 549f5a2+patch) init --yes
+exit=1 signal=null
+[Frontron] Recovered an interrupted init transaction. The requested command was not applied. Inspect the restored project and run it again.
+
+### tsconfig-v4-merge-1 next run
+$ frontron(v4-merge 549f5a2+patch) init --yes
+exit=0 signal=null
+[Frontron] Added the create-frontron Electron retrofit layer.
+- Electron template: create-frontron@0.13.4 (dependency)
+- adapter: generic-static
+- adapter confidence: high
+- adapter reason: vite dependency found.
+- adapter reason: vite config file found.
+- adapter reason: package.json has a Vite build script.
+- runtime strategy: static-export
+- frontend dev script: dev
+- frontend build script: build
+- Electron directory: electron
+- desktop dev script: frontron:dev
+- desktop build and package script: frontron:build
+- frontend output: dist
+- package manager: npm
+- preload bridge: window.electron
+
+Warnings:
+- Existing typescript ^5.9.0 is older than the create-frontron template baseline ~6.0.2; it was preserved.
+
+Next steps:
+1. Run "npm install" to install the new desktop dependencies.
+2. Run "npm run frontron:dev" to start the desktop app.
+   The dev runner waits for http://localhost:5173.
+3. Run "npm run frontron:build" to build and package the desktop app.
+
+### same-line-v4-merge-1 first
+$ frontron(v4-merge 549f5a2+patch) init --yes  [fault: after]
+exit=1 signal=null
+
+### same-line-v4-merge-1 rerun
+$ frontron(v4-merge 549f5a2+patch) init --yes
+exit=1 signal=null
+[Frontron] Recovery conflict: WORK\same-line-v4-merge-1\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery.
+
+### next-line-v4-merge-1 first
+$ frontron(v4-merge 549f5a2+patch) init --yes  [fault: after]
+exit=1 signal=null
+
+### next-line-v4-merge-1 rerun
+$ frontron(v4-merge 549f5a2+patch) init --yes
+exit=1 signal=null
+[Frontron] Recovery conflict: WORK\next-line-v4-merge-1\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery.
+
+### sorted-v4-merge-1 first
+$ frontron(v4-merge 549f5a2+patch) init --yes  [fault: after]
+exit=1 signal=null
+
+### sorted-v4-merge-1 rerun
+$ frontron(v4-merge 549f5a2+patch) init --yes
+exit=1 signal=null
+[Frontron] Recovery conflict: WORK\sorted-v4-merge-1\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery.
+
+### uses-tool-v4-merge-1 first
+$ frontron(v4-merge 549f5a2+patch) init --yes  [fault: after]
+exit=1 signal=null
+
+### uses-tool-v4-merge-1 rerun
+$ frontron(v4-merge 549f5a2+patch) init --yes
+exit=1 signal=null
+[Frontron] Recovered an interrupted init transaction. The requested command was not applied. Inspect the restored project and run it again.
+
+### uses-tool-v4-merge-1 next run
+$ frontron(v4-merge 549f5a2+patch) init --yes
+exit=0 signal=null
+[Frontron] Added the create-frontron Electron retrofit layer.
+- Electron template: create-frontron@0.13.4 (dependency)
+- adapter: generic-static
+- adapter confidence: high
+- adapter reason: vite dependency found.
+- adapter reason: vite config file found.
+- adapter reason: package.json has a Vite build script.
+- runtime strategy: static-export
+- frontend dev script: dev
+- frontend build script: build
+- Electron directory: electron
+- desktop dev script: frontron:dev
+- desktop build and package script: frontron:build
+- frontend output: dist
+- package manager: npm
+- preload bridge: window.electron
+
+Warnings:
+- Existing typescript ^5.9.0 is older than the create-frontron template baseline ~6.0.2; it was preserved.
+
+Next steps:
+1. Run "npm install" to install the new desktop dependencies.
+2. Run "npm run frontron:dev" to start the desktop app.
+   The dev runner waits for http://localhost:5173.
+3. Run "npm run frontron:build" to build and package the desktop app.
+
+### generated-v4-merge-1 first
+$ frontron(v4-merge 549f5a2+patch) init --yes  [fault: after]
+exit=1 signal=null
+
+### generated-v4-merge-1 rerun
+$ frontron(v4-merge 549f5a2+patch) init --yes
+exit=1 signal=null
+[Frontron] Recovery conflict: WORK\generated-v4-merge-1\tsconfig.electron.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery.
+
+### torn-v4-merge-1 first
+$ frontron(v4-merge 549f5a2+patch) init --yes  [fault: torn]
+exit=1 signal=null
+
+### torn-v4-merge-1 rerun
+$ frontron(v4-merge 549f5a2+patch) init --yes
+exit=1 signal=null
+[Frontron] Recovered an interrupted init transaction. The requested command was not applied. Inspect the restored project and run it again.
+
+### torn-v4-merge-1 next run
+$ frontron(v4-merge 549f5a2+patch) init --yes
+exit=0 signal=null
+[Frontron] Added the create-frontron Electron retrofit layer.
+- Electron template: create-frontron@0.13.4 (dependency)
+- adapter: generic-static
+- adapter confidence: high
+- adapter reason: vite dependency found.
+- adapter reason: vite config file found.
+- adapter reason: package.json has a Vite build script.
+- runtime strategy: static-export
+- frontend dev script: dev
+- frontend build script: build
+- Electron directory: electron
+- desktop dev script: frontron:dev
+- desktop build and package script: frontron:build
+- frontend output: dist
+- package manager: npm
+- preload bridge: window.electron
+
+Warnings:
+- Existing typescript ^5.9.0 is older than the create-frontron template baseline ~6.0.2; it was preserved.
+
+Next steps:
+1. Run "npm install" to install the new desktop dependencies.
+2. Run "npm run frontron:dev" to start the desktop app.
+   The dev runner waits for http://localhost:5173.
+3. Run "npm run frontron:build" to build and package the desktop app.
+
+### torn-no-check-v4-merge-1 first
+$ frontron(v4-merge 549f5a2+patch) init --yes  [fault: torn]
+exit=1 signal=null
+
+### torn-no-check-v4-merge-1 rerun
+$ frontron(v4-merge 549f5a2+patch) init --yes
+exit=1 signal=null
+[Frontron] Recovery conflict: WORK\torn-no-check-v4-merge-1\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery.
+
+### live-v4-merge-1 second run
+$ frontron(v4-merge 549f5a2+patch) init --yes
+exit=1 signal=null
+[Frontron] A init transaction is still active in process 14328.
+
+### control-v4-2
+$ frontron(v4 549f5a2) init --yes
+exit=0 signal=null
+[Frontron] Added the create-frontron Electron retrofit layer.
+- Electron template: create-frontron@0.13.4 (dependency)
+- adapter: generic-static
+- adapter confidence: high
+- adapter reason: vite dependency found.
+- adapter reason: vite config file found.
+- adapter reason: package.json has a Vite build script.
+- runtime strategy: static-export
+- frontend dev script: dev
+- frontend build script: build
+- Electron directory: electron
+- desktop dev script: frontron:dev
+- desktop build and package script: frontron:build
+- frontend output: dist
+- package manager: npm
+- preload bridge: window.electron
+
+Warnings:
+- Existing typescript ^5.9.0 is older than the create-frontron template baseline ~6.0.2; it was preserved.
+
+Next steps:
+1. Run "npm install" to install the new desktop dependencies.
+2. Run "npm run frontron:dev" to start the desktop app.
+   The dev runner waits for http://localhost:5173.
+3. Run "npm run frontron:build" to build and package the desktop app.
+
+### none-v4-2 first
+$ frontron(v4 549f5a2) init --yes  [fault: after]
+exit=1 signal=null
+
+### none-v4-2 rerun
+$ frontron(v4 549f5a2) init --yes
+exit=1 signal=null
+[Frontron] Recovered an interrupted init transaction. The requested command was not applied. Inspect the restored project and run it again.
+
+### none-v4-2 next run
+$ frontron(v4 549f5a2) init --yes
+exit=0 signal=null
+[Frontron] Added the create-frontron Electron retrofit layer.
+- Electron template: create-frontron@0.13.4 (dependency)
+- adapter: generic-static
+- adapter confidence: high
+- adapter reason: vite dependency found.
+- adapter reason: vite config file found.
+- adapter reason: package.json has a Vite build script.
+- runtime strategy: static-export
+- frontend dev script: dev
+- frontend build script: build
+- Electron directory: electron
+- desktop dev script: frontron:dev
+- desktop build and package script: frontron:build
+- frontend output: dist
+- package manager: npm
+- preload bridge: window.electron
+
+Warnings:
+- Existing typescript ^5.9.0 is older than the create-frontron template baseline ~6.0.2; it was preserved.
+
+Next steps:
+1. Run "npm install" to install the new desktop dependencies.
+2. Run "npm run frontron:dev" to start the desktop app.
+   The dev runner waits for http://localhost:5173.
+3. Run "npm run frontron:build" to build and package the desktop app.
+
+### both-v4-2 first
+$ frontron(v4 549f5a2) init --yes  [fault: after]
+exit=1 signal=null
+
+### both-v4-2 rerun
+$ frontron(v4 549f5a2) init --yes
+exit=1 signal=null
+[Frontron] Recovery conflict: WORK\both-v4-2\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery.
+
+### package-v4-2 first
+$ frontron(v4 549f5a2) init --yes  [fault: after]
+exit=1 signal=null
+
+### package-v4-2 rerun
+$ frontron(v4 549f5a2) init --yes
+exit=1 signal=null
+[Frontron] Recovery conflict: WORK\package-v4-2\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery.
+
+### tsconfig-v4-2 first
+$ frontron(v4 549f5a2) init --yes  [fault: after]
+exit=1 signal=null
+
+### tsconfig-v4-2 rerun
+$ frontron(v4 549f5a2) init --yes
+exit=1 signal=null
+[Frontron] Recovered an interrupted init transaction. The requested command was not applied. Inspect the restored project and run it again.
+
+### tsconfig-v4-2 next run
+$ frontron(v4 549f5a2) init --yes
+exit=0 signal=null
+[Frontron] Added the create-frontron Electron retrofit layer.
+- Electron template: create-frontron@0.13.4 (dependency)
+- adapter: generic-static
+- adapter confidence: high
+- adapter reason: vite dependency found.
+- adapter reason: vite config file found.
+- adapter reason: package.json has a Vite build script.
+- runtime strategy: static-export
+- frontend dev script: dev
+- frontend build script: build
+- Electron directory: electron
+- desktop dev script: frontron:dev
+- desktop build and package script: frontron:build
+- frontend output: dist
+- package manager: npm
+- preload bridge: window.electron
+
+Warnings:
+- Existing typescript ^5.9.0 is older than the create-frontron template baseline ~6.0.2; it was preserved.
+
+Next steps:
+1. Run "npm install" to install the new desktop dependencies.
+2. Run "npm run frontron:dev" to start the desktop app.
+   The dev runner waits for http://localhost:5173.
+3. Run "npm run frontron:build" to build and package the desktop app.
+
+### same-line-v4-2 first
+$ frontron(v4 549f5a2) init --yes  [fault: after]
+exit=1 signal=null
+
+### same-line-v4-2 rerun
+$ frontron(v4 549f5a2) init --yes
+exit=1 signal=null
+[Frontron] Recovery conflict: WORK\same-line-v4-2\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery.
+
+### next-line-v4-2 first
+$ frontron(v4 549f5a2) init --yes  [fault: after]
+exit=1 signal=null
+
+### next-line-v4-2 rerun
+$ frontron(v4 549f5a2) init --yes
+exit=1 signal=null
+[Frontron] Recovery conflict: WORK\next-line-v4-2\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery.
+
+### sorted-v4-2 first
+$ frontron(v4 549f5a2) init --yes  [fault: after]
+exit=1 signal=null
+
+### sorted-v4-2 rerun
+$ frontron(v4 549f5a2) init --yes
+exit=1 signal=null
+[Frontron] Recovery conflict: WORK\sorted-v4-2\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery.
+
+### uses-tool-v4-2 first
+$ frontron(v4 549f5a2) init --yes  [fault: after]
+exit=1 signal=null
+
+### uses-tool-v4-2 rerun
+$ frontron(v4 549f5a2) init --yes
+exit=1 signal=null
+[Frontron] Recovery conflict: WORK\uses-tool-v4-2\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery.
+
+### generated-v4-2 first
+$ frontron(v4 549f5a2) init --yes  [fault: after]
+exit=1 signal=null
+
+### generated-v4-2 rerun
+$ frontron(v4 549f5a2) init --yes
+exit=1 signal=null
+[Frontron] Recovery conflict: WORK\generated-v4-2\tsconfig.electron.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery.
+
+### torn-v4-2 first
+$ frontron(v4 549f5a2) init --yes  [fault: torn]
+exit=1 signal=null
+
+### torn-v4-2 rerun
+$ frontron(v4 549f5a2) init --yes
+exit=1 signal=null
+[Frontron] Recovery conflict: WORK\torn-v4-2\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery.
+
+### live-v4-2 second run
+$ frontron(v4 549f5a2) init --yes
+exit=1 signal=null
+[Frontron] A init transaction is still active in process 34672.
+
+### control-v4-merge-2
+$ frontron(v4-merge 549f5a2+patch) init --yes
+exit=0 signal=null
+[Frontron] Added the create-frontron Electron retrofit layer.
+- Electron template: create-frontron@0.13.4 (dependency)
+- adapter: generic-static
+- adapter confidence: high
+- adapter reason: vite dependency found.
+- adapter reason: vite config file found.
+- adapter reason: package.json has a Vite build script.
+- runtime strategy: static-export
+- frontend dev script: dev
+- frontend build script: build
+- Electron directory: electron
+- desktop dev script: frontron:dev
+- desktop build and package script: frontron:build
+- frontend output: dist
+- package manager: npm
+- preload bridge: window.electron
+
+Warnings:
+- Existing typescript ^5.9.0 is older than the create-frontron template baseline ~6.0.2; it was preserved.
+
+Next steps:
+1. Run "npm install" to install the new desktop dependencies.
+2. Run "npm run frontron:dev" to start the desktop app.
+   The dev runner waits for http://localhost:5173.
+3. Run "npm run frontron:build" to build and package the desktop app.
+
+### none-v4-merge-2 first
+$ frontron(v4-merge 549f5a2+patch) init --yes  [fault: after]
+exit=1 signal=null
+
+### none-v4-merge-2 rerun
+$ frontron(v4-merge 549f5a2+patch) init --yes
+exit=1 signal=null
+[Frontron] Recovered an interrupted init transaction. The requested command was not applied. Inspect the restored project and run it again.
+
+### none-v4-merge-2 next run
+$ frontron(v4-merge 549f5a2+patch) init --yes
+exit=0 signal=null
+[Frontron] Added the create-frontron Electron retrofit layer.
+- Electron template: create-frontron@0.13.4 (dependency)
+- adapter: generic-static
+- adapter confidence: high
+- adapter reason: vite dependency found.
+- adapter reason: vite config file found.
+- adapter reason: package.json has a Vite build script.
+- runtime strategy: static-export
+- frontend dev script: dev
+- frontend build script: build
+- Electron directory: electron
+- desktop dev script: frontron:dev
+- desktop build and package script: frontron:build
+- frontend output: dist
+- package manager: npm
+- preload bridge: window.electron
+
+Warnings:
+- Existing typescript ^5.9.0 is older than the create-frontron template baseline ~6.0.2; it was preserved.
+
+Next steps:
+1. Run "npm install" to install the new desktop dependencies.
+2. Run "npm run frontron:dev" to start the desktop app.
+   The dev runner waits for http://localhost:5173.
+3. Run "npm run frontron:build" to build and package the desktop app.
+
+### both-v4-merge-2 first
+$ frontron(v4-merge 549f5a2+patch) init --yes  [fault: after]
+exit=1 signal=null
+
+### both-v4-merge-2 rerun
+$ frontron(v4-merge 549f5a2+patch) init --yes
+exit=1 signal=null
+[Frontron] Recovered an interrupted init transaction. The requested command was not applied. Inspect the restored project and run it again.
+
+### both-v4-merge-2 next run
+$ frontron(v4-merge 549f5a2+patch) init --yes
+exit=0 signal=null
+[Frontron] Added the create-frontron Electron retrofit layer.
+- Electron template: create-frontron@0.13.4 (dependency)
+- adapter: generic-static
+- adapter confidence: high
+- adapter reason: vite dependency found.
+- adapter reason: vite config file found.
+- adapter reason: package.json has a Vite build script.
+- runtime strategy: static-export
+- frontend dev script: dev
+- frontend build script: build
+- Electron directory: electron
+- desktop dev script: frontron:dev
+- desktop build and package script: frontron:build
+- frontend output: dist
+- package manager: npm
+- preload bridge: window.electron
+
+Warnings:
+- Existing typescript ^5.9.0 is older than the create-frontron template baseline ~6.0.2; it was preserved.
+
+Next steps:
+1. Run "npm install" to install the new desktop dependencies.
+2. Run "npm run frontron:dev" to start the desktop app.
+   The dev runner waits for http://localhost:5173.
+3. Run "npm run frontron:build" to build and package the desktop app.
+
+### package-v4-merge-2 first
+$ frontron(v4-merge 549f5a2+patch) init --yes  [fault: after]
+exit=1 signal=null
+
+### package-v4-merge-2 rerun
+$ frontron(v4-merge 549f5a2+patch) init --yes
+exit=1 signal=null
+[Frontron] Recovered an interrupted init transaction. The requested command was not applied. Inspect the restored project and run it again.
+
+### package-v4-merge-2 next run
+$ frontron(v4-merge 549f5a2+patch) init --yes
+exit=0 signal=null
+[Frontron] Added the create-frontron Electron retrofit layer.
+- Electron template: create-frontron@0.13.4 (dependency)
+- adapter: generic-static
+- adapter confidence: high
+- adapter reason: vite dependency found.
+- adapter reason: vite config file found.
+- adapter reason: package.json has a Vite build script.
+- runtime strategy: static-export
+- frontend dev script: dev
+- frontend build script: build
+- Electron directory: electron
+- desktop dev script: frontron:dev
+- desktop build and package script: frontron:build
+- frontend output: dist
+- package manager: npm
+- preload bridge: window.electron
+
+Warnings:
+- Existing typescript ^5.9.0 is older than the create-frontron template baseline ~6.0.2; it was preserved.
+
+Next steps:
+1. Run "npm install" to install the new desktop dependencies.
+2. Run "npm run frontron:dev" to start the desktop app.
+   The dev runner waits for http://localhost:5173.
+3. Run "npm run frontron:build" to build and package the desktop app.
+
+### tsconfig-v4-merge-2 first
+$ frontron(v4-merge 549f5a2+patch) init --yes  [fault: after]
+exit=1 signal=null
+
+### tsconfig-v4-merge-2 rerun
+$ frontron(v4-merge 549f5a2+patch) init --yes
+exit=1 signal=null
+[Frontron] Recovered an interrupted init transaction. The requested command was not applied. Inspect the restored project and run it again.
+
+### tsconfig-v4-merge-2 next run
+$ frontron(v4-merge 549f5a2+patch) init --yes
+exit=0 signal=null
+[Frontron] Added the create-frontron Electron retrofit layer.
+- Electron template: create-frontron@0.13.4 (dependency)
+- adapter: generic-static
+- adapter confidence: high
+- adapter reason: vite dependency found.
+- adapter reason: vite config file found.
+- adapter reason: package.json has a Vite build script.
+- runtime strategy: static-export
+- frontend dev script: dev
+- frontend build script: build
+- Electron directory: electron
+- desktop dev script: frontron:dev
+- desktop build and package script: frontron:build
+- frontend output: dist
+- package manager: npm
+- preload bridge: window.electron
+
+Warnings:
+- Existing typescript ^5.9.0 is older than the create-frontron template baseline ~6.0.2; it was preserved.
+
+Next steps:
+1. Run "npm install" to install the new desktop dependencies.
+2. Run "npm run frontron:dev" to start the desktop app.
+   The dev runner waits for http://localhost:5173.
+3. Run "npm run frontron:build" to build and package the desktop app.
+
+### same-line-v4-merge-2 first
+$ frontron(v4-merge 549f5a2+patch) init --yes  [fault: after]
+exit=1 signal=null
+
+### same-line-v4-merge-2 rerun
+$ frontron(v4-merge 549f5a2+patch) init --yes
+exit=1 signal=null
+[Frontron] Recovery conflict: WORK\same-line-v4-merge-2\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery.
+
+### next-line-v4-merge-2 first
+$ frontron(v4-merge 549f5a2+patch) init --yes  [fault: after]
+exit=1 signal=null
+
+### next-line-v4-merge-2 rerun
+$ frontron(v4-merge 549f5a2+patch) init --yes
+exit=1 signal=null
+[Frontron] Recovery conflict: WORK\next-line-v4-merge-2\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery.
+
+### sorted-v4-merge-2 first
+$ frontron(v4-merge 549f5a2+patch) init --yes  [fault: after]
+exit=1 signal=null
+
+### sorted-v4-merge-2 rerun
+$ frontron(v4-merge 549f5a2+patch) init --yes
+exit=1 signal=null
+[Frontron] Recovery conflict: WORK\sorted-v4-merge-2\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery.
+
+### uses-tool-v4-merge-2 first
+$ frontron(v4-merge 549f5a2+patch) init --yes  [fault: after]
+exit=1 signal=null
+
+### uses-tool-v4-merge-2 rerun
+$ frontron(v4-merge 549f5a2+patch) init --yes
+exit=1 signal=null
+[Frontron] Recovered an interrupted init transaction. The requested command was not applied. Inspect the restored project and run it again.
+
+### uses-tool-v4-merge-2 next run
+$ frontron(v4-merge 549f5a2+patch) init --yes
+exit=0 signal=null
+[Frontron] Added the create-frontron Electron retrofit layer.
+- Electron template: create-frontron@0.13.4 (dependency)
+- adapter: generic-static
+- adapter confidence: high
+- adapter reason: vite dependency found.
+- adapter reason: vite config file found.
+- adapter reason: package.json has a Vite build script.
+- runtime strategy: static-export
+- frontend dev script: dev
+- frontend build script: build
+- Electron directory: electron
+- desktop dev script: frontron:dev
+- desktop build and package script: frontron:build
+- frontend output: dist
+- package manager: npm
+- preload bridge: window.electron
+
+Warnings:
+- Existing typescript ^5.9.0 is older than the create-frontron template baseline ~6.0.2; it was preserved.
+
+Next steps:
+1. Run "npm install" to install the new desktop dependencies.
+2. Run "npm run frontron:dev" to start the desktop app.
+   The dev runner waits for http://localhost:5173.
+3. Run "npm run frontron:build" to build and package the desktop app.
+
+### generated-v4-merge-2 first
+$ frontron(v4-merge 549f5a2+patch) init --yes  [fault: after]
+exit=1 signal=null
+
+### generated-v4-merge-2 rerun
+$ frontron(v4-merge 549f5a2+patch) init --yes
+exit=1 signal=null
+[Frontron] Recovery conflict: WORK\generated-v4-merge-2\tsconfig.electron.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery.
+
+### torn-v4-merge-2 first
+$ frontron(v4-merge 549f5a2+patch) init --yes  [fault: torn]
+exit=1 signal=null
+
+### torn-v4-merge-2 rerun
+$ frontron(v4-merge 549f5a2+patch) init --yes
+exit=1 signal=null
+[Frontron] Recovered an interrupted init transaction. The requested command was not applied. Inspect the restored project and run it again.
+
+### torn-v4-merge-2 next run
+$ frontron(v4-merge 549f5a2+patch) init --yes
+exit=0 signal=null
+[Frontron] Added the create-frontron Electron retrofit layer.
+- Electron template: create-frontron@0.13.4 (dependency)
+- adapter: generic-static
+- adapter confidence: high
+- adapter reason: vite dependency found.
+- adapter reason: vite config file found.
+- adapter reason: package.json has a Vite build script.
+- runtime strategy: static-export
+- frontend dev script: dev
+- frontend build script: build
+- Electron directory: electron
+- desktop dev script: frontron:dev
+- desktop build and package script: frontron:build
+- frontend output: dist
+- package manager: npm
+- preload bridge: window.electron
+
+Warnings:
+- Existing typescript ^5.9.0 is older than the create-frontron template baseline ~6.0.2; it was preserved.
+
+Next steps:
+1. Run "npm install" to install the new desktop dependencies.
+2. Run "npm run frontron:dev" to start the desktop app.
+   The dev runner waits for http://localhost:5173.
+3. Run "npm run frontron:build" to build and package the desktop app.
+
+### torn-no-check-v4-merge-2 first
+$ frontron(v4-merge 549f5a2+patch) init --yes  [fault: torn]
+exit=1 signal=null
+
+### torn-no-check-v4-merge-2 rerun
+$ frontron(v4-merge 549f5a2+patch) init --yes
+exit=1 signal=null
+[Frontron] Recovery conflict: WORK\torn-no-check-v4-merge-2\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery.
+
+### live-v4-merge-2 second run
+$ frontron(v4-merge 549f5a2+patch) init --yes
+exit=1 signal=null
+[Frontron] A init transaction is still active in process 12320.
+
+### control-v4-3
+$ frontron(v4 549f5a2) init --yes
+exit=0 signal=null
+[Frontron] Added the create-frontron Electron retrofit layer.
+- Electron template: create-frontron@0.13.4 (dependency)
+- adapter: generic-static
+- adapter confidence: high
+- adapter reason: vite dependency found.
+- adapter reason: vite config file found.
+- adapter reason: package.json has a Vite build script.
+- runtime strategy: static-export
+- frontend dev script: dev
+- frontend build script: build
+- Electron directory: electron
+- desktop dev script: frontron:dev
+- desktop build and package script: frontron:build
+- frontend output: dist
+- package manager: npm
+- preload bridge: window.electron
+
+Warnings:
+- Existing typescript ^5.9.0 is older than the create-frontron template baseline ~6.0.2; it was preserved.
+
+Next steps:
+1. Run "npm install" to install the new desktop dependencies.
+2. Run "npm run frontron:dev" to start the desktop app.
+   The dev runner waits for http://localhost:5173.
+3. Run "npm run frontron:build" to build and package the desktop app.
+
+### none-v4-3 first
+$ frontron(v4 549f5a2) init --yes  [fault: after]
+exit=1 signal=null
+
+### none-v4-3 rerun
+$ frontron(v4 549f5a2) init --yes
+exit=1 signal=null
+[Frontron] Recovered an interrupted init transaction. The requested command was not applied. Inspect the restored project and run it again.
+
+### none-v4-3 next run
+$ frontron(v4 549f5a2) init --yes
+exit=0 signal=null
+[Frontron] Added the create-frontron Electron retrofit layer.
+- Electron template: create-frontron@0.13.4 (dependency)
+- adapter: generic-static
+- adapter confidence: high
+- adapter reason: vite dependency found.
+- adapter reason: vite config file found.
+- adapter reason: package.json has a Vite build script.
+- runtime strategy: static-export
+- frontend dev script: dev
+- frontend build script: build
+- Electron directory: electron
+- desktop dev script: frontron:dev
+- desktop build and package script: frontron:build
+- frontend output: dist
+- package manager: npm
+- preload bridge: window.electron
+
+Warnings:
+- Existing typescript ^5.9.0 is older than the create-frontron template baseline ~6.0.2; it was preserved.
+
+Next steps:
+1. Run "npm install" to install the new desktop dependencies.
+2. Run "npm run frontron:dev" to start the desktop app.
+   The dev runner waits for http://localhost:5173.
+3. Run "npm run frontron:build" to build and package the desktop app.
+
+### both-v4-3 first
+$ frontron(v4 549f5a2) init --yes  [fault: after]
+exit=1 signal=null
+
+### both-v4-3 rerun
+$ frontron(v4 549f5a2) init --yes
+exit=1 signal=null
+[Frontron] Recovery conflict: WORK\both-v4-3\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery.
+
+### package-v4-3 first
+$ frontron(v4 549f5a2) init --yes  [fault: after]
+exit=1 signal=null
+
+### package-v4-3 rerun
+$ frontron(v4 549f5a2) init --yes
+exit=1 signal=null
+[Frontron] Recovery conflict: WORK\package-v4-3\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery.
+
+### tsconfig-v4-3 first
+$ frontron(v4 549f5a2) init --yes  [fault: after]
+exit=1 signal=null
+
+### tsconfig-v4-3 rerun
+$ frontron(v4 549f5a2) init --yes
+exit=1 signal=null
+[Frontron] Recovered an interrupted init transaction. The requested command was not applied. Inspect the restored project and run it again.
+
+### tsconfig-v4-3 next run
+$ frontron(v4 549f5a2) init --yes
+exit=0 signal=null
+[Frontron] Added the create-frontron Electron retrofit layer.
+- Electron template: create-frontron@0.13.4 (dependency)
+- adapter: generic-static
+- adapter confidence: high
+- adapter reason: vite dependency found.
+- adapter reason: vite config file found.
+- adapter reason: package.json has a Vite build script.
+- runtime strategy: static-export
+- frontend dev script: dev
+- frontend build script: build
+- Electron directory: electron
+- desktop dev script: frontron:dev
+- desktop build and package script: frontron:build
+- frontend output: dist
+- package manager: npm
+- preload bridge: window.electron
+
+Warnings:
+- Existing typescript ^5.9.0 is older than the create-frontron template baseline ~6.0.2; it was preserved.
+
+Next steps:
+1. Run "npm install" to install the new desktop dependencies.
+2. Run "npm run frontron:dev" to start the desktop app.
+   The dev runner waits for http://localhost:5173.
+3. Run "npm run frontron:build" to build and package the desktop app.
+
+### same-line-v4-3 first
+$ frontron(v4 549f5a2) init --yes  [fault: after]
+exit=1 signal=null
+
+### same-line-v4-3 rerun
+$ frontron(v4 549f5a2) init --yes
+exit=1 signal=null
+[Frontron] Recovery conflict: WORK\same-line-v4-3\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery.
+
+### next-line-v4-3 first
+$ frontron(v4 549f5a2) init --yes  [fault: after]
+exit=1 signal=null
+
+### next-line-v4-3 rerun
+$ frontron(v4 549f5a2) init --yes
+exit=1 signal=null
+[Frontron] Recovery conflict: WORK\next-line-v4-3\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery.
+
+### sorted-v4-3 first
+$ frontron(v4 549f5a2) init --yes  [fault: after]
+exit=1 signal=null
+
+### sorted-v4-3 rerun
+$ frontron(v4 549f5a2) init --yes
+exit=1 signal=null
+[Frontron] Recovery conflict: WORK\sorted-v4-3\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery.
+
+### uses-tool-v4-3 first
+$ frontron(v4 549f5a2) init --yes  [fault: after]
+exit=1 signal=null
+
+### uses-tool-v4-3 rerun
+$ frontron(v4 549f5a2) init --yes
+exit=1 signal=null
+[Frontron] Recovery conflict: WORK\uses-tool-v4-3\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery.
+
+### generated-v4-3 first
+$ frontron(v4 549f5a2) init --yes  [fault: after]
+exit=1 signal=null
+
+### generated-v4-3 rerun
+$ frontron(v4 549f5a2) init --yes
+exit=1 signal=null
+[Frontron] Recovery conflict: WORK\generated-v4-3\tsconfig.electron.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery.
+
+### torn-v4-3 first
+$ frontron(v4 549f5a2) init --yes  [fault: torn]
+exit=1 signal=null
+
+### torn-v4-3 rerun
+$ frontron(v4 549f5a2) init --yes
+exit=1 signal=null
+[Frontron] Recovery conflict: WORK\torn-v4-3\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery.
+
+### live-v4-3 second run
+$ frontron(v4 549f5a2) init --yes
+exit=1 signal=null
+[Frontron] A init transaction is still active in process 34280.
+
+### control-v4-merge-3
+$ frontron(v4-merge 549f5a2+patch) init --yes
+exit=0 signal=null
+[Frontron] Added the create-frontron Electron retrofit layer.
+- Electron template: create-frontron@0.13.4 (dependency)
+- adapter: generic-static
+- adapter confidence: high
+- adapter reason: vite dependency found.
+- adapter reason: vite config file found.
+- adapter reason: package.json has a Vite build script.
+- runtime strategy: static-export
+- frontend dev script: dev
+- frontend build script: build
+- Electron directory: electron
+- desktop dev script: frontron:dev
+- desktop build and package script: frontron:build
+- frontend output: dist
+- package manager: npm
+- preload bridge: window.electron
+
+Warnings:
+- Existing typescript ^5.9.0 is older than the create-frontron template baseline ~6.0.2; it was preserved.
+
+Next steps:
+1. Run "npm install" to install the new desktop dependencies.
+2. Run "npm run frontron:dev" to start the desktop app.
+   The dev runner waits for http://localhost:5173.
+3. Run "npm run frontron:build" to build and package the desktop app.
+
+### none-v4-merge-3 first
+$ frontron(v4-merge 549f5a2+patch) init --yes  [fault: after]
+exit=1 signal=null
+
+### none-v4-merge-3 rerun
+$ frontron(v4-merge 549f5a2+patch) init --yes
+exit=1 signal=null
+[Frontron] Recovered an interrupted init transaction. The requested command was not applied. Inspect the restored project and run it again.
+
+### none-v4-merge-3 next run
+$ frontron(v4-merge 549f5a2+patch) init --yes
+exit=0 signal=null
+[Frontron] Added the create-frontron Electron retrofit layer.
+- Electron template: create-frontron@0.13.4 (dependency)
+- adapter: generic-static
+- adapter confidence: high
+- adapter reason: vite dependency found.
+- adapter reason: vite config file found.
+- adapter reason: package.json has a Vite build script.
+- runtime strategy: static-export
+- frontend dev script: dev
+- frontend build script: build
+- Electron directory: electron
+- desktop dev script: frontron:dev
+- desktop build and package script: frontron:build
+- frontend output: dist
+- package manager: npm
+- preload bridge: window.electron
+
+Warnings:
+- Existing typescript ^5.9.0 is older than the create-frontron template baseline ~6.0.2; it was preserved.
+
+Next steps:
+1. Run "npm install" to install the new desktop dependencies.
+2. Run "npm run frontron:dev" to start the desktop app.
+   The dev runner waits for http://localhost:5173.
+3. Run "npm run frontron:build" to build and package the desktop app.
+
+### both-v4-merge-3 first
+$ frontron(v4-merge 549f5a2+patch) init --yes  [fault: after]
+exit=1 signal=null
+
+### both-v4-merge-3 rerun
+$ frontron(v4-merge 549f5a2+patch) init --yes
+exit=1 signal=null
+[Frontron] Recovered an interrupted init transaction. The requested command was not applied. Inspect the restored project and run it again.
+
+### both-v4-merge-3 next run
+$ frontron(v4-merge 549f5a2+patch) init --yes
+exit=0 signal=null
+[Frontron] Added the create-frontron Electron retrofit layer.
+- Electron template: create-frontron@0.13.4 (dependency)
+- adapter: generic-static
+- adapter confidence: high
+- adapter reason: vite dependency found.
+- adapter reason: vite config file found.
+- adapter reason: package.json has a Vite build script.
+- runtime strategy: static-export
+- frontend dev script: dev
+- frontend build script: build
+- Electron directory: electron
+- desktop dev script: frontron:dev
+- desktop build and package script: frontron:build
+- frontend output: dist
+- package manager: npm
+- preload bridge: window.electron
+
+Warnings:
+- Existing typescript ^5.9.0 is older than the create-frontron template baseline ~6.0.2; it was preserved.
+
+Next steps:
+1. Run "npm install" to install the new desktop dependencies.
+2. Run "npm run frontron:dev" to start the desktop app.
+   The dev runner waits for http://localhost:5173.
+3. Run "npm run frontron:build" to build and package the desktop app.
+
+### package-v4-merge-3 first
+$ frontron(v4-merge 549f5a2+patch) init --yes  [fault: after]
+exit=1 signal=null
+
+### package-v4-merge-3 rerun
+$ frontron(v4-merge 549f5a2+patch) init --yes
+exit=1 signal=null
+[Frontron] Recovered an interrupted init transaction. The requested command was not applied. Inspect the restored project and run it again.
+
+### package-v4-merge-3 next run
+$ frontron(v4-merge 549f5a2+patch) init --yes
+exit=0 signal=null
+[Frontron] Added the create-frontron Electron retrofit layer.
+- Electron template: create-frontron@0.13.4 (dependency)
+- adapter: generic-static
+- adapter confidence: high
+- adapter reason: vite dependency found.
+- adapter reason: vite config file found.
+- adapter reason: package.json has a Vite build script.
+- runtime strategy: static-export
+- frontend dev script: dev
+- frontend build script: build
+- Electron directory: electron
+- desktop dev script: frontron:dev
+- desktop build and package script: frontron:build
+- frontend output: dist
+- package manager: npm
+- preload bridge: window.electron
+
+Warnings:
+- Existing typescript ^5.9.0 is older than the create-frontron template baseline ~6.0.2; it was preserved.
+
+Next steps:
+1. Run "npm install" to install the new desktop dependencies.
+2. Run "npm run frontron:dev" to start the desktop app.
+   The dev runner waits for http://localhost:5173.
+3. Run "npm run frontron:build" to build and package the desktop app.
+
+### tsconfig-v4-merge-3 first
+$ frontron(v4-merge 549f5a2+patch) init --yes  [fault: after]
+exit=1 signal=null
+
+### tsconfig-v4-merge-3 rerun
+$ frontron(v4-merge 549f5a2+patch) init --yes
+exit=1 signal=null
+[Frontron] Recovered an interrupted init transaction. The requested command was not applied. Inspect the restored project and run it again.
+
+### tsconfig-v4-merge-3 next run
+$ frontron(v4-merge 549f5a2+patch) init --yes
+exit=0 signal=null
+[Frontron] Added the create-frontron Electron retrofit layer.
+- Electron template: create-frontron@0.13.4 (dependency)
+- adapter: generic-static
+- adapter confidence: high
+- adapter reason: vite dependency found.
+- adapter reason: vite config file found.
+- adapter reason: package.json has a Vite build script.
+- runtime strategy: static-export
+- frontend dev script: dev
+- frontend build script: build
+- Electron directory: electron
+- desktop dev script: frontron:dev
+- desktop build and package script: frontron:build
+- frontend output: dist
+- package manager: npm
+- preload bridge: window.electron
+
+Warnings:
+- Existing typescript ^5.9.0 is older than the create-frontron template baseline ~6.0.2; it was preserved.
+
+Next steps:
+1. Run "npm install" to install the new desktop dependencies.
+2. Run "npm run frontron:dev" to start the desktop app.
+   The dev runner waits for http://localhost:5173.
+3. Run "npm run frontron:build" to build and package the desktop app.
+
+### same-line-v4-merge-3 first
+$ frontron(v4-merge 549f5a2+patch) init --yes  [fault: after]
+exit=1 signal=null
+
+### same-line-v4-merge-3 rerun
+$ frontron(v4-merge 549f5a2+patch) init --yes
+exit=1 signal=null
+[Frontron] Recovery conflict: WORK\same-line-v4-merge-3\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery.
+
+### next-line-v4-merge-3 first
+$ frontron(v4-merge 549f5a2+patch) init --yes  [fault: after]
+exit=1 signal=null
+
+### next-line-v4-merge-3 rerun
+$ frontron(v4-merge 549f5a2+patch) init --yes
+exit=1 signal=null
+[Frontron] Recovery conflict: WORK\next-line-v4-merge-3\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery.
+
+### sorted-v4-merge-3 first
+$ frontron(v4-merge 549f5a2+patch) init --yes  [fault: after]
+exit=1 signal=null
+
+### sorted-v4-merge-3 rerun
+$ frontron(v4-merge 549f5a2+patch) init --yes
+exit=1 signal=null
+[Frontron] Recovery conflict: WORK\sorted-v4-merge-3\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery.
+
+### uses-tool-v4-merge-3 first
+$ frontron(v4-merge 549f5a2+patch) init --yes  [fault: after]
+exit=1 signal=null
+
+### uses-tool-v4-merge-3 rerun
+$ frontron(v4-merge 549f5a2+patch) init --yes
+exit=1 signal=null
+[Frontron] Recovered an interrupted init transaction. The requested command was not applied. Inspect the restored project and run it again.
+
+### uses-tool-v4-merge-3 next run
+$ frontron(v4-merge 549f5a2+patch) init --yes
+exit=0 signal=null
+[Frontron] Added the create-frontron Electron retrofit layer.
+- Electron template: create-frontron@0.13.4 (dependency)
+- adapter: generic-static
+- adapter confidence: high
+- adapter reason: vite dependency found.
+- adapter reason: vite config file found.
+- adapter reason: package.json has a Vite build script.
+- runtime strategy: static-export
+- frontend dev script: dev
+- frontend build script: build
+- Electron directory: electron
+- desktop dev script: frontron:dev
+- desktop build and package script: frontron:build
+- frontend output: dist
+- package manager: npm
+- preload bridge: window.electron
+
+Warnings:
+- Existing typescript ^5.9.0 is older than the create-frontron template baseline ~6.0.2; it was preserved.
+
+Next steps:
+1. Run "npm install" to install the new desktop dependencies.
+2. Run "npm run frontron:dev" to start the desktop app.
+   The dev runner waits for http://localhost:5173.
+3. Run "npm run frontron:build" to build and package the desktop app.
+
+### generated-v4-merge-3 first
+$ frontron(v4-merge 549f5a2+patch) init --yes  [fault: after]
+exit=1 signal=null
+
+### generated-v4-merge-3 rerun
+$ frontron(v4-merge 549f5a2+patch) init --yes
+exit=1 signal=null
+[Frontron] Recovery conflict: WORK\generated-v4-merge-3\tsconfig.electron.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery.
+
+### torn-v4-merge-3 first
+$ frontron(v4-merge 549f5a2+patch) init --yes  [fault: torn]
+exit=1 signal=null
+
+### torn-v4-merge-3 rerun
+$ frontron(v4-merge 549f5a2+patch) init --yes
+exit=1 signal=null
+[Frontron] Recovered an interrupted init transaction. The requested command was not applied. Inspect the restored project and run it again.
+
+### torn-v4-merge-3 next run
+$ frontron(v4-merge 549f5a2+patch) init --yes
+exit=0 signal=null
+[Frontron] Added the create-frontron Electron retrofit layer.
+- Electron template: create-frontron@0.13.4 (dependency)
+- adapter: generic-static
+- adapter confidence: high
+- adapter reason: vite dependency found.
+- adapter reason: vite config file found.
+- adapter reason: package.json has a Vite build script.
+- runtime strategy: static-export
+- frontend dev script: dev
+- frontend build script: build
+- Electron directory: electron
+- desktop dev script: frontron:dev
+- desktop build and package script: frontron:build
+- frontend output: dist
+- package manager: npm
+- preload bridge: window.electron
+
+Warnings:
+- Existing typescript ^5.9.0 is older than the create-frontron template baseline ~6.0.2; it was preserved.
+
+Next steps:
+1. Run "npm install" to install the new desktop dependencies.
+2. Run "npm run frontron:dev" to start the desktop app.
+   The dev runner waits for http://localhost:5173.
+3. Run "npm run frontron:build" to build and package the desktop app.
+
+### torn-no-check-v4-merge-3 first
+$ frontron(v4-merge 549f5a2+patch) init --yes  [fault: torn]
+exit=1 signal=null
+
+### torn-no-check-v4-merge-3 rerun
+$ frontron(v4-merge 549f5a2+patch) init --yes
+exit=1 signal=null
+[Frontron] Recovery conflict: WORK\torn-no-check-v4-merge-3\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery.
+
+### live-v4-merge-3 second run
+$ frontron(v4-merge 549f5a2+patch) init --yes
+exit=1 signal=null
+[Frontron] A init transaction is still active in process 14808.

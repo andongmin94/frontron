@@ -1,0 +1,1701 @@
+{
+  "date": "2026-12-15T07:12:13.313Z",
+  "os": "Windows_NT 10.0.26300 x64",
+  "node": "v26.13.0",
+  "git": "git version 2.56.0.windows.4",
+  "commits": {
+    "v1": "8a3504321974d9e3038ee36a82257e841ec55482",
+    "v2": "05c968b5325e7d01e74d973af14ddc8946103700",
+    "v3": "a5c1841933c971f088680c8292be348daacaabfb",
+    "v4": "549f5a2b9de134f45b26731fd9fcc9d90b0e80f9"
+  },
+  "runsPerCondition": 3,
+  "rows": [
+    {
+      "scenario": "control",
+      "version": "v1",
+      "commit": "8a35043",
+      "run": 1,
+      "exit": 0,
+      "packageEdit": "-",
+      "tsconfigEdit": "-",
+      "journalAfter": false,
+      "filesChangedByRerun": 14,
+      "packageIsOriginal": false,
+      "crash": null,
+      "message": ""
+    },
+    {
+      "scenario": "none",
+      "version": "v1",
+      "commit": "8a35043",
+      "run": 1,
+      "exit": 0,
+      "packageEdit": "-",
+      "tsconfigEdit": "-",
+      "journalAfter": false,
+      "filesChangedByRerun": 4,
+      "packageIsOriginal": false,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "[Frontron] Recovered an interrupted init transaction before running the command."
+    },
+    {
+      "scenario": "package",
+      "version": "v1",
+      "commit": "8a35043",
+      "run": 1,
+      "exit": 0,
+      "packageEdit": "LOST",
+      "tsconfigEdit": "-",
+      "journalAfter": false,
+      "filesChangedByRerun": 5,
+      "packageIsOriginal": false,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "[Frontron] Recovered an interrupted init transaction before running the command."
+    },
+    {
+      "scenario": "tsconfig",
+      "version": "v1",
+      "commit": "8a35043",
+      "run": 1,
+      "exit": 0,
+      "packageEdit": "-",
+      "tsconfigEdit": "LOST",
+      "journalAfter": false,
+      "filesChangedByRerun": 4,
+      "packageIsOriginal": false,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "[Frontron] Recovered an interrupted init transaction before running the command."
+    },
+    {
+      "scenario": "both",
+      "version": "v1",
+      "commit": "8a35043",
+      "run": 1,
+      "exit": 0,
+      "packageEdit": "LOST",
+      "tsconfigEdit": "LOST",
+      "journalAfter": false,
+      "filesChangedByRerun": 5,
+      "packageIsOriginal": false,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "[Frontron] Recovered an interrupted init transaction before running the command."
+    },
+    {
+      "scenario": "torn",
+      "version": "v1",
+      "commit": "8a35043",
+      "run": 1,
+      "exit": 0,
+      "packageEdit": "-",
+      "tsconfigEdit": "-",
+      "journalAfter": false,
+      "filesChangedByRerun": 5,
+      "packageIsOriginal": false,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "[Frontron] Recovered an interrupted init transaction before running the command."
+    },
+    {
+      "scenario": "live",
+      "version": "v1",
+      "commit": "8a35043",
+      "run": 1,
+      "exit": 1,
+      "packageEdit": "-",
+      "tsconfigEdit": "-",
+      "journalAfter": true,
+      "filesChangedByRerun": 0,
+      "packageIsOriginal": false,
+      "crash": null,
+      "message": "[Frontron] Could not recover an interrupted transaction: Another Frontron transaction is active in process 31308."
+    },
+    {
+      "scenario": "control",
+      "version": "v2",
+      "commit": "05c968b",
+      "run": 1,
+      "exit": 0,
+      "packageEdit": "-",
+      "tsconfigEdit": "-",
+      "journalAfter": false,
+      "filesChangedByRerun": 14,
+      "packageIsOriginal": false,
+      "crash": null,
+      "message": ""
+    },
+    {
+      "scenario": "none",
+      "version": "v2",
+      "commit": "05c968b",
+      "run": 1,
+      "exit": 0,
+      "packageEdit": "-",
+      "tsconfigEdit": "-",
+      "journalAfter": false,
+      "filesChangedByRerun": 3,
+      "packageIsOriginal": false,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "[Frontron] Recovered an interrupted init transaction before running the command."
+    },
+    {
+      "scenario": "package",
+      "version": "v2",
+      "commit": "05c968b",
+      "run": 1,
+      "exit": 0,
+      "packageEdit": "LOST",
+      "tsconfigEdit": "-",
+      "journalAfter": false,
+      "filesChangedByRerun": 4,
+      "packageIsOriginal": false,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "[Frontron] Recovered an interrupted init transaction before running the command."
+    },
+    {
+      "scenario": "tsconfig",
+      "version": "v2",
+      "commit": "05c968b",
+      "run": 1,
+      "exit": 0,
+      "packageEdit": "-",
+      "tsconfigEdit": "LOST",
+      "journalAfter": false,
+      "filesChangedByRerun": 3,
+      "packageIsOriginal": false,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "[Frontron] Recovered an interrupted init transaction before running the command."
+    },
+    {
+      "scenario": "both",
+      "version": "v2",
+      "commit": "05c968b",
+      "run": 1,
+      "exit": 0,
+      "packageEdit": "LOST",
+      "tsconfigEdit": "LOST",
+      "journalAfter": false,
+      "filesChangedByRerun": 4,
+      "packageIsOriginal": false,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "[Frontron] Recovered an interrupted init transaction before running the command."
+    },
+    {
+      "scenario": "torn",
+      "version": "v2",
+      "commit": "05c968b",
+      "run": 1,
+      "exit": 0,
+      "packageEdit": "-",
+      "tsconfigEdit": "-",
+      "journalAfter": false,
+      "filesChangedByRerun": 4,
+      "packageIsOriginal": false,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "[Frontron] Recovered an interrupted init transaction before running the command."
+    },
+    {
+      "scenario": "live",
+      "version": "v2",
+      "commit": "05c968b",
+      "run": 1,
+      "exit": 0,
+      "packageEdit": "-",
+      "tsconfigEdit": "-",
+      "journalAfter": false,
+      "filesChangedByRerun": 3,
+      "packageIsOriginal": false,
+      "crash": null,
+      "message": "[Frontron] Recovered an interrupted init transaction before running the command."
+    },
+    {
+      "scenario": "control",
+      "version": "v3",
+      "commit": "a5c1841",
+      "run": 1,
+      "exit": 0,
+      "packageEdit": "-",
+      "tsconfigEdit": "-",
+      "journalAfter": false,
+      "filesChangedByRerun": 13,
+      "packageIsOriginal": false,
+      "crash": null,
+      "message": ""
+    },
+    {
+      "scenario": "none",
+      "version": "v3",
+      "commit": "a5c1841",
+      "run": 1,
+      "exit": 0,
+      "packageEdit": "-",
+      "tsconfigEdit": "-",
+      "journalAfter": false,
+      "filesChangedByRerun": 3,
+      "packageIsOriginal": false,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "[Frontron] Recovered an interrupted init transaction before running the command."
+    },
+    {
+      "scenario": "package",
+      "version": "v3",
+      "commit": "a5c1841",
+      "run": 1,
+      "exit": 0,
+      "packageEdit": "LOST",
+      "tsconfigEdit": "-",
+      "journalAfter": false,
+      "filesChangedByRerun": 4,
+      "packageIsOriginal": false,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "[Frontron] Recovered an interrupted init transaction before running the command."
+    },
+    {
+      "scenario": "tsconfig",
+      "version": "v3",
+      "commit": "a5c1841",
+      "run": 1,
+      "exit": 0,
+      "packageEdit": "-",
+      "tsconfigEdit": "kept",
+      "journalAfter": false,
+      "filesChangedByRerun": 3,
+      "packageIsOriginal": false,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "[Frontron] Recovered an interrupted init transaction before running the command."
+    },
+    {
+      "scenario": "both",
+      "version": "v3",
+      "commit": "a5c1841",
+      "run": 1,
+      "exit": 0,
+      "packageEdit": "LOST",
+      "tsconfigEdit": "kept",
+      "journalAfter": false,
+      "filesChangedByRerun": 4,
+      "packageIsOriginal": false,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "[Frontron] Recovered an interrupted init transaction before running the command."
+    },
+    {
+      "scenario": "torn",
+      "version": "v3",
+      "commit": "a5c1841",
+      "run": 1,
+      "exit": 0,
+      "packageEdit": "-",
+      "tsconfigEdit": "-",
+      "journalAfter": false,
+      "filesChangedByRerun": 4,
+      "packageIsOriginal": false,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "[Frontron] Recovered an interrupted init transaction before running the command."
+    },
+    {
+      "scenario": "live",
+      "version": "v3",
+      "commit": "a5c1841",
+      "run": 1,
+      "exit": 1,
+      "packageEdit": "-",
+      "tsconfigEdit": "-",
+      "journalAfter": true,
+      "filesChangedByRerun": 0,
+      "packageIsOriginal": false,
+      "crash": null,
+      "message": "[Frontron] Could not recover an interrupted transaction: A init transaction is still active in process 8304."
+    },
+    {
+      "scenario": "control",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 1,
+      "exit": 0,
+      "packageEdit": "-",
+      "tsconfigEdit": "-",
+      "journalAfter": false,
+      "filesChangedByRerun": 13,
+      "packageIsOriginal": false,
+      "crash": null,
+      "message": ""
+    },
+    {
+      "scenario": "none",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 1,
+      "exit": 1,
+      "packageEdit": "-",
+      "tsconfigEdit": "-",
+      "journalAfter": false,
+      "filesChangedByRerun": 12,
+      "packageIsOriginal": true,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "[Frontron] Recovered an interrupted init transaction. The requested command was not applied. Inspect the restored project and run it again."
+    },
+    {
+      "scenario": "package",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 1,
+      "exit": 1,
+      "packageEdit": "kept",
+      "tsconfigEdit": "-",
+      "journalAfter": true,
+      "filesChangedByRerun": 0,
+      "packageIsOriginal": false,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "[Frontron] Recovery conflict: WORK\\package-v4-1\\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery."
+    },
+    {
+      "scenario": "tsconfig",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 1,
+      "exit": 1,
+      "packageEdit": "-",
+      "tsconfigEdit": "kept",
+      "journalAfter": false,
+      "filesChangedByRerun": 12,
+      "packageIsOriginal": true,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "[Frontron] Recovered an interrupted init transaction. The requested command was not applied. Inspect the restored project and run it again."
+    },
+    {
+      "scenario": "both",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 1,
+      "exit": 1,
+      "packageEdit": "kept",
+      "tsconfigEdit": "kept",
+      "journalAfter": true,
+      "filesChangedByRerun": 0,
+      "packageIsOriginal": false,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "[Frontron] Recovery conflict: WORK\\both-v4-1\\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery."
+    },
+    {
+      "scenario": "torn",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 1,
+      "exit": 1,
+      "packageEdit": "-",
+      "tsconfigEdit": "-",
+      "journalAfter": true,
+      "filesChangedByRerun": 0,
+      "packageIsOriginal": false,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "[Frontron] Recovery conflict: WORK\\torn-v4-1\\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery."
+    },
+    {
+      "scenario": "live",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 1,
+      "exit": 1,
+      "packageEdit": "-",
+      "tsconfigEdit": "-",
+      "journalAfter": true,
+      "filesChangedByRerun": 0,
+      "packageIsOriginal": false,
+      "crash": null,
+      "message": "[Frontron] A init transaction is still active in process 11164."
+    },
+    {
+      "scenario": "force",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 1,
+      "exit": 1,
+      "packageEdit": "kept",
+      "tsconfigEdit": "kept",
+      "journalAfter": true,
+      "filesChangedByRerun": 0,
+      "packageIsOriginal": false,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": ""
+    },
+    {
+      "scenario": "dry-run",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 1,
+      "exit": 1,
+      "packageEdit": "kept",
+      "tsconfigEdit": "kept",
+      "journalAfter": true,
+      "filesChangedByRerun": 0,
+      "packageIsOriginal": false,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "[Frontron] A pending transaction exists. No files were changed. Back up user edits and rerun a write command with --yes (without --dry-run) to attempt recovery. Conflicting files and the journal will be preserved."
+    },
+    {
+      "scenario": "no-yes",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 1,
+      "exit": 1,
+      "packageEdit": "kept",
+      "tsconfigEdit": "kept",
+      "journalAfter": true,
+      "filesChangedByRerun": 0,
+      "packageIsOriginal": false,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "[Frontron] A pending transaction exists. No files were changed. Back up user edits and rerun a write command with --yes (without --dry-run) to attempt recovery. Conflicting files and the journal will be preserved."
+    },
+    {
+      "scenario": "git-restore",
+      "version": "git",
+      "commit": "",
+      "run": 1,
+      "exit": 0,
+      "packageEdit": "LOST",
+      "tsconfigEdit": "LOST",
+      "journalAfter": true,
+      "filesChangedByRerun": 2,
+      "packageIsOriginal": true,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": ""
+    },
+    {
+      "scenario": "git-reverse",
+      "version": "git",
+      "commit": "",
+      "run": 1,
+      "exit": 1,
+      "packageEdit": "kept",
+      "tsconfigEdit": "kept",
+      "journalAfter": true,
+      "filesChangedByRerun": 0,
+      "packageIsOriginal": false,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "error: patch failed: tsconfig.json:7 / error: tsconfig.json: patch does not apply"
+    },
+    {
+      "scenario": "control",
+      "version": "v1",
+      "commit": "8a35043",
+      "run": 2,
+      "exit": 0,
+      "packageEdit": "-",
+      "tsconfigEdit": "-",
+      "journalAfter": false,
+      "filesChangedByRerun": 14,
+      "packageIsOriginal": false,
+      "crash": null,
+      "message": ""
+    },
+    {
+      "scenario": "none",
+      "version": "v1",
+      "commit": "8a35043",
+      "run": 2,
+      "exit": 0,
+      "packageEdit": "-",
+      "tsconfigEdit": "-",
+      "journalAfter": false,
+      "filesChangedByRerun": 4,
+      "packageIsOriginal": false,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "[Frontron] Recovered an interrupted init transaction before running the command."
+    },
+    {
+      "scenario": "package",
+      "version": "v1",
+      "commit": "8a35043",
+      "run": 2,
+      "exit": 0,
+      "packageEdit": "LOST",
+      "tsconfigEdit": "-",
+      "journalAfter": false,
+      "filesChangedByRerun": 5,
+      "packageIsOriginal": false,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "[Frontron] Recovered an interrupted init transaction before running the command."
+    },
+    {
+      "scenario": "tsconfig",
+      "version": "v1",
+      "commit": "8a35043",
+      "run": 2,
+      "exit": 0,
+      "packageEdit": "-",
+      "tsconfigEdit": "LOST",
+      "journalAfter": false,
+      "filesChangedByRerun": 4,
+      "packageIsOriginal": false,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "[Frontron] Recovered an interrupted init transaction before running the command."
+    },
+    {
+      "scenario": "both",
+      "version": "v1",
+      "commit": "8a35043",
+      "run": 2,
+      "exit": 0,
+      "packageEdit": "LOST",
+      "tsconfigEdit": "LOST",
+      "journalAfter": false,
+      "filesChangedByRerun": 5,
+      "packageIsOriginal": false,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "[Frontron] Recovered an interrupted init transaction before running the command."
+    },
+    {
+      "scenario": "torn",
+      "version": "v1",
+      "commit": "8a35043",
+      "run": 2,
+      "exit": 0,
+      "packageEdit": "-",
+      "tsconfigEdit": "-",
+      "journalAfter": false,
+      "filesChangedByRerun": 5,
+      "packageIsOriginal": false,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "[Frontron] Recovered an interrupted init transaction before running the command."
+    },
+    {
+      "scenario": "live",
+      "version": "v1",
+      "commit": "8a35043",
+      "run": 2,
+      "exit": 1,
+      "packageEdit": "-",
+      "tsconfigEdit": "-",
+      "journalAfter": true,
+      "filesChangedByRerun": 0,
+      "packageIsOriginal": false,
+      "crash": null,
+      "message": "[Frontron] Could not recover an interrupted transaction: Another Frontron transaction is active in process 27908."
+    },
+    {
+      "scenario": "control",
+      "version": "v2",
+      "commit": "05c968b",
+      "run": 2,
+      "exit": 0,
+      "packageEdit": "-",
+      "tsconfigEdit": "-",
+      "journalAfter": false,
+      "filesChangedByRerun": 14,
+      "packageIsOriginal": false,
+      "crash": null,
+      "message": ""
+    },
+    {
+      "scenario": "none",
+      "version": "v2",
+      "commit": "05c968b",
+      "run": 2,
+      "exit": 0,
+      "packageEdit": "-",
+      "tsconfigEdit": "-",
+      "journalAfter": false,
+      "filesChangedByRerun": 3,
+      "packageIsOriginal": false,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "[Frontron] Recovered an interrupted init transaction before running the command."
+    },
+    {
+      "scenario": "package",
+      "version": "v2",
+      "commit": "05c968b",
+      "run": 2,
+      "exit": 0,
+      "packageEdit": "LOST",
+      "tsconfigEdit": "-",
+      "journalAfter": false,
+      "filesChangedByRerun": 4,
+      "packageIsOriginal": false,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "[Frontron] Recovered an interrupted init transaction before running the command."
+    },
+    {
+      "scenario": "tsconfig",
+      "version": "v2",
+      "commit": "05c968b",
+      "run": 2,
+      "exit": 0,
+      "packageEdit": "-",
+      "tsconfigEdit": "LOST",
+      "journalAfter": false,
+      "filesChangedByRerun": 3,
+      "packageIsOriginal": false,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "[Frontron] Recovered an interrupted init transaction before running the command."
+    },
+    {
+      "scenario": "both",
+      "version": "v2",
+      "commit": "05c968b",
+      "run": 2,
+      "exit": 0,
+      "packageEdit": "LOST",
+      "tsconfigEdit": "LOST",
+      "journalAfter": false,
+      "filesChangedByRerun": 4,
+      "packageIsOriginal": false,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "[Frontron] Recovered an interrupted init transaction before running the command."
+    },
+    {
+      "scenario": "torn",
+      "version": "v2",
+      "commit": "05c968b",
+      "run": 2,
+      "exit": 0,
+      "packageEdit": "-",
+      "tsconfigEdit": "-",
+      "journalAfter": false,
+      "filesChangedByRerun": 4,
+      "packageIsOriginal": false,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "[Frontron] Recovered an interrupted init transaction before running the command."
+    },
+    {
+      "scenario": "live",
+      "version": "v2",
+      "commit": "05c968b",
+      "run": 2,
+      "exit": 0,
+      "packageEdit": "-",
+      "tsconfigEdit": "-",
+      "journalAfter": false,
+      "filesChangedByRerun": 3,
+      "packageIsOriginal": false,
+      "crash": null,
+      "message": "[Frontron] Recovered an interrupted init transaction before running the command."
+    },
+    {
+      "scenario": "control",
+      "version": "v3",
+      "commit": "a5c1841",
+      "run": 2,
+      "exit": 0,
+      "packageEdit": "-",
+      "tsconfigEdit": "-",
+      "journalAfter": false,
+      "filesChangedByRerun": 13,
+      "packageIsOriginal": false,
+      "crash": null,
+      "message": ""
+    },
+    {
+      "scenario": "none",
+      "version": "v3",
+      "commit": "a5c1841",
+      "run": 2,
+      "exit": 0,
+      "packageEdit": "-",
+      "tsconfigEdit": "-",
+      "journalAfter": false,
+      "filesChangedByRerun": 3,
+      "packageIsOriginal": false,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "[Frontron] Recovered an interrupted init transaction before running the command."
+    },
+    {
+      "scenario": "package",
+      "version": "v3",
+      "commit": "a5c1841",
+      "run": 2,
+      "exit": 0,
+      "packageEdit": "LOST",
+      "tsconfigEdit": "-",
+      "journalAfter": false,
+      "filesChangedByRerun": 4,
+      "packageIsOriginal": false,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "[Frontron] Recovered an interrupted init transaction before running the command."
+    },
+    {
+      "scenario": "tsconfig",
+      "version": "v3",
+      "commit": "a5c1841",
+      "run": 2,
+      "exit": 0,
+      "packageEdit": "-",
+      "tsconfigEdit": "kept",
+      "journalAfter": false,
+      "filesChangedByRerun": 3,
+      "packageIsOriginal": false,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "[Frontron] Recovered an interrupted init transaction before running the command."
+    },
+    {
+      "scenario": "both",
+      "version": "v3",
+      "commit": "a5c1841",
+      "run": 2,
+      "exit": 0,
+      "packageEdit": "LOST",
+      "tsconfigEdit": "kept",
+      "journalAfter": false,
+      "filesChangedByRerun": 4,
+      "packageIsOriginal": false,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "[Frontron] Recovered an interrupted init transaction before running the command."
+    },
+    {
+      "scenario": "torn",
+      "version": "v3",
+      "commit": "a5c1841",
+      "run": 2,
+      "exit": 0,
+      "packageEdit": "-",
+      "tsconfigEdit": "-",
+      "journalAfter": false,
+      "filesChangedByRerun": 4,
+      "packageIsOriginal": false,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "[Frontron] Recovered an interrupted init transaction before running the command."
+    },
+    {
+      "scenario": "live",
+      "version": "v3",
+      "commit": "a5c1841",
+      "run": 2,
+      "exit": 1,
+      "packageEdit": "-",
+      "tsconfigEdit": "-",
+      "journalAfter": true,
+      "filesChangedByRerun": 0,
+      "packageIsOriginal": false,
+      "crash": null,
+      "message": "[Frontron] Could not recover an interrupted transaction: A init transaction is still active in process 15812."
+    },
+    {
+      "scenario": "control",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 2,
+      "exit": 0,
+      "packageEdit": "-",
+      "tsconfigEdit": "-",
+      "journalAfter": false,
+      "filesChangedByRerun": 13,
+      "packageIsOriginal": false,
+      "crash": null,
+      "message": ""
+    },
+    {
+      "scenario": "none",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 2,
+      "exit": 1,
+      "packageEdit": "-",
+      "tsconfigEdit": "-",
+      "journalAfter": false,
+      "filesChangedByRerun": 12,
+      "packageIsOriginal": true,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "[Frontron] Recovered an interrupted init transaction. The requested command was not applied. Inspect the restored project and run it again."
+    },
+    {
+      "scenario": "package",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 2,
+      "exit": 1,
+      "packageEdit": "kept",
+      "tsconfigEdit": "-",
+      "journalAfter": true,
+      "filesChangedByRerun": 0,
+      "packageIsOriginal": false,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "[Frontron] Recovery conflict: WORK\\package-v4-2\\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery."
+    },
+    {
+      "scenario": "tsconfig",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 2,
+      "exit": 1,
+      "packageEdit": "-",
+      "tsconfigEdit": "kept",
+      "journalAfter": false,
+      "filesChangedByRerun": 12,
+      "packageIsOriginal": true,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "[Frontron] Recovered an interrupted init transaction. The requested command was not applied. Inspect the restored project and run it again."
+    },
+    {
+      "scenario": "both",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 2,
+      "exit": 1,
+      "packageEdit": "kept",
+      "tsconfigEdit": "kept",
+      "journalAfter": true,
+      "filesChangedByRerun": 0,
+      "packageIsOriginal": false,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "[Frontron] Recovery conflict: WORK\\both-v4-2\\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery."
+    },
+    {
+      "scenario": "torn",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 2,
+      "exit": 1,
+      "packageEdit": "-",
+      "tsconfigEdit": "-",
+      "journalAfter": true,
+      "filesChangedByRerun": 0,
+      "packageIsOriginal": false,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "[Frontron] Recovery conflict: WORK\\torn-v4-2\\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery."
+    },
+    {
+      "scenario": "live",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 2,
+      "exit": 1,
+      "packageEdit": "-",
+      "tsconfigEdit": "-",
+      "journalAfter": true,
+      "filesChangedByRerun": 0,
+      "packageIsOriginal": false,
+      "crash": null,
+      "message": "[Frontron] A init transaction is still active in process 17872."
+    },
+    {
+      "scenario": "force",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 2,
+      "exit": 1,
+      "packageEdit": "kept",
+      "tsconfigEdit": "kept",
+      "journalAfter": true,
+      "filesChangedByRerun": 0,
+      "packageIsOriginal": false,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": ""
+    },
+    {
+      "scenario": "dry-run",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 2,
+      "exit": 1,
+      "packageEdit": "kept",
+      "tsconfigEdit": "kept",
+      "journalAfter": true,
+      "filesChangedByRerun": 0,
+      "packageIsOriginal": false,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "[Frontron] A pending transaction exists. No files were changed. Back up user edits and rerun a write command with --yes (without --dry-run) to attempt recovery. Conflicting files and the journal will be preserved."
+    },
+    {
+      "scenario": "no-yes",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 2,
+      "exit": 1,
+      "packageEdit": "kept",
+      "tsconfigEdit": "kept",
+      "journalAfter": true,
+      "filesChangedByRerun": 0,
+      "packageIsOriginal": false,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "[Frontron] A pending transaction exists. No files were changed. Back up user edits and rerun a write command with --yes (without --dry-run) to attempt recovery. Conflicting files and the journal will be preserved."
+    },
+    {
+      "scenario": "git-restore",
+      "version": "git",
+      "commit": "",
+      "run": 2,
+      "exit": 0,
+      "packageEdit": "LOST",
+      "tsconfigEdit": "LOST",
+      "journalAfter": true,
+      "filesChangedByRerun": 2,
+      "packageIsOriginal": true,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": ""
+    },
+    {
+      "scenario": "git-reverse",
+      "version": "git",
+      "commit": "",
+      "run": 2,
+      "exit": 1,
+      "packageEdit": "kept",
+      "tsconfigEdit": "kept",
+      "journalAfter": true,
+      "filesChangedByRerun": 0,
+      "packageIsOriginal": false,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "error: patch failed: tsconfig.json:7 / error: tsconfig.json: patch does not apply"
+    },
+    {
+      "scenario": "control",
+      "version": "v1",
+      "commit": "8a35043",
+      "run": 3,
+      "exit": 0,
+      "packageEdit": "-",
+      "tsconfigEdit": "-",
+      "journalAfter": false,
+      "filesChangedByRerun": 14,
+      "packageIsOriginal": false,
+      "crash": null,
+      "message": ""
+    },
+    {
+      "scenario": "none",
+      "version": "v1",
+      "commit": "8a35043",
+      "run": 3,
+      "exit": 0,
+      "packageEdit": "-",
+      "tsconfigEdit": "-",
+      "journalAfter": false,
+      "filesChangedByRerun": 4,
+      "packageIsOriginal": false,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "[Frontron] Recovered an interrupted init transaction before running the command."
+    },
+    {
+      "scenario": "package",
+      "version": "v1",
+      "commit": "8a35043",
+      "run": 3,
+      "exit": 0,
+      "packageEdit": "LOST",
+      "tsconfigEdit": "-",
+      "journalAfter": false,
+      "filesChangedByRerun": 5,
+      "packageIsOriginal": false,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "[Frontron] Recovered an interrupted init transaction before running the command."
+    },
+    {
+      "scenario": "tsconfig",
+      "version": "v1",
+      "commit": "8a35043",
+      "run": 3,
+      "exit": 0,
+      "packageEdit": "-",
+      "tsconfigEdit": "LOST",
+      "journalAfter": false,
+      "filesChangedByRerun": 4,
+      "packageIsOriginal": false,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "[Frontron] Recovered an interrupted init transaction before running the command."
+    },
+    {
+      "scenario": "both",
+      "version": "v1",
+      "commit": "8a35043",
+      "run": 3,
+      "exit": 0,
+      "packageEdit": "LOST",
+      "tsconfigEdit": "LOST",
+      "journalAfter": false,
+      "filesChangedByRerun": 5,
+      "packageIsOriginal": false,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "[Frontron] Recovered an interrupted init transaction before running the command."
+    },
+    {
+      "scenario": "torn",
+      "version": "v1",
+      "commit": "8a35043",
+      "run": 3,
+      "exit": 0,
+      "packageEdit": "-",
+      "tsconfigEdit": "-",
+      "journalAfter": false,
+      "filesChangedByRerun": 5,
+      "packageIsOriginal": false,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "[Frontron] Recovered an interrupted init transaction before running the command."
+    },
+    {
+      "scenario": "live",
+      "version": "v1",
+      "commit": "8a35043",
+      "run": 3,
+      "exit": 1,
+      "packageEdit": "-",
+      "tsconfigEdit": "-",
+      "journalAfter": true,
+      "filesChangedByRerun": 0,
+      "packageIsOriginal": false,
+      "crash": null,
+      "message": "[Frontron] Could not recover an interrupted transaction: Another Frontron transaction is active in process 19596."
+    },
+    {
+      "scenario": "control",
+      "version": "v2",
+      "commit": "05c968b",
+      "run": 3,
+      "exit": 0,
+      "packageEdit": "-",
+      "tsconfigEdit": "-",
+      "journalAfter": false,
+      "filesChangedByRerun": 14,
+      "packageIsOriginal": false,
+      "crash": null,
+      "message": ""
+    },
+    {
+      "scenario": "none",
+      "version": "v2",
+      "commit": "05c968b",
+      "run": 3,
+      "exit": 0,
+      "packageEdit": "-",
+      "tsconfigEdit": "-",
+      "journalAfter": false,
+      "filesChangedByRerun": 3,
+      "packageIsOriginal": false,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "[Frontron] Recovered an interrupted init transaction before running the command."
+    },
+    {
+      "scenario": "package",
+      "version": "v2",
+      "commit": "05c968b",
+      "run": 3,
+      "exit": 0,
+      "packageEdit": "LOST",
+      "tsconfigEdit": "-",
+      "journalAfter": false,
+      "filesChangedByRerun": 4,
+      "packageIsOriginal": false,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "[Frontron] Recovered an interrupted init transaction before running the command."
+    },
+    {
+      "scenario": "tsconfig",
+      "version": "v2",
+      "commit": "05c968b",
+      "run": 3,
+      "exit": 0,
+      "packageEdit": "-",
+      "tsconfigEdit": "LOST",
+      "journalAfter": false,
+      "filesChangedByRerun": 3,
+      "packageIsOriginal": false,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "[Frontron] Recovered an interrupted init transaction before running the command."
+    },
+    {
+      "scenario": "both",
+      "version": "v2",
+      "commit": "05c968b",
+      "run": 3,
+      "exit": 0,
+      "packageEdit": "LOST",
+      "tsconfigEdit": "LOST",
+      "journalAfter": false,
+      "filesChangedByRerun": 4,
+      "packageIsOriginal": false,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "[Frontron] Recovered an interrupted init transaction before running the command."
+    },
+    {
+      "scenario": "torn",
+      "version": "v2",
+      "commit": "05c968b",
+      "run": 3,
+      "exit": 0,
+      "packageEdit": "-",
+      "tsconfigEdit": "-",
+      "journalAfter": false,
+      "filesChangedByRerun": 4,
+      "packageIsOriginal": false,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "[Frontron] Recovered an interrupted init transaction before running the command."
+    },
+    {
+      "scenario": "live",
+      "version": "v2",
+      "commit": "05c968b",
+      "run": 3,
+      "exit": 0,
+      "packageEdit": "-",
+      "tsconfigEdit": "-",
+      "journalAfter": false,
+      "filesChangedByRerun": 3,
+      "packageIsOriginal": false,
+      "crash": null,
+      "message": "[Frontron] Recovered an interrupted init transaction before running the command."
+    },
+    {
+      "scenario": "control",
+      "version": "v3",
+      "commit": "a5c1841",
+      "run": 3,
+      "exit": 0,
+      "packageEdit": "-",
+      "tsconfigEdit": "-",
+      "journalAfter": false,
+      "filesChangedByRerun": 13,
+      "packageIsOriginal": false,
+      "crash": null,
+      "message": ""
+    },
+    {
+      "scenario": "none",
+      "version": "v3",
+      "commit": "a5c1841",
+      "run": 3,
+      "exit": 0,
+      "packageEdit": "-",
+      "tsconfigEdit": "-",
+      "journalAfter": false,
+      "filesChangedByRerun": 3,
+      "packageIsOriginal": false,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "[Frontron] Recovered an interrupted init transaction before running the command."
+    },
+    {
+      "scenario": "package",
+      "version": "v3",
+      "commit": "a5c1841",
+      "run": 3,
+      "exit": 0,
+      "packageEdit": "LOST",
+      "tsconfigEdit": "-",
+      "journalAfter": false,
+      "filesChangedByRerun": 4,
+      "packageIsOriginal": false,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "[Frontron] Recovered an interrupted init transaction before running the command."
+    },
+    {
+      "scenario": "tsconfig",
+      "version": "v3",
+      "commit": "a5c1841",
+      "run": 3,
+      "exit": 0,
+      "packageEdit": "-",
+      "tsconfigEdit": "kept",
+      "journalAfter": false,
+      "filesChangedByRerun": 3,
+      "packageIsOriginal": false,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "[Frontron] Recovered an interrupted init transaction before running the command."
+    },
+    {
+      "scenario": "both",
+      "version": "v3",
+      "commit": "a5c1841",
+      "run": 3,
+      "exit": 0,
+      "packageEdit": "LOST",
+      "tsconfigEdit": "kept",
+      "journalAfter": false,
+      "filesChangedByRerun": 4,
+      "packageIsOriginal": false,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "[Frontron] Recovered an interrupted init transaction before running the command."
+    },
+    {
+      "scenario": "torn",
+      "version": "v3",
+      "commit": "a5c1841",
+      "run": 3,
+      "exit": 0,
+      "packageEdit": "-",
+      "tsconfigEdit": "-",
+      "journalAfter": false,
+      "filesChangedByRerun": 4,
+      "packageIsOriginal": false,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "[Frontron] Recovered an interrupted init transaction before running the command."
+    },
+    {
+      "scenario": "live",
+      "version": "v3",
+      "commit": "a5c1841",
+      "run": 3,
+      "exit": 1,
+      "packageEdit": "-",
+      "tsconfigEdit": "-",
+      "journalAfter": true,
+      "filesChangedByRerun": 0,
+      "packageIsOriginal": false,
+      "crash": null,
+      "message": "[Frontron] Could not recover an interrupted transaction: A init transaction is still active in process 16924."
+    },
+    {
+      "scenario": "control",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 3,
+      "exit": 0,
+      "packageEdit": "-",
+      "tsconfigEdit": "-",
+      "journalAfter": false,
+      "filesChangedByRerun": 13,
+      "packageIsOriginal": false,
+      "crash": null,
+      "message": ""
+    },
+    {
+      "scenario": "none",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 3,
+      "exit": 1,
+      "packageEdit": "-",
+      "tsconfigEdit": "-",
+      "journalAfter": false,
+      "filesChangedByRerun": 12,
+      "packageIsOriginal": true,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "[Frontron] Recovered an interrupted init transaction. The requested command was not applied. Inspect the restored project and run it again."
+    },
+    {
+      "scenario": "package",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 3,
+      "exit": 1,
+      "packageEdit": "kept",
+      "tsconfigEdit": "-",
+      "journalAfter": true,
+      "filesChangedByRerun": 0,
+      "packageIsOriginal": false,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "[Frontron] Recovery conflict: WORK\\package-v4-3\\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery."
+    },
+    {
+      "scenario": "tsconfig",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 3,
+      "exit": 1,
+      "packageEdit": "-",
+      "tsconfigEdit": "kept",
+      "journalAfter": false,
+      "filesChangedByRerun": 12,
+      "packageIsOriginal": true,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "[Frontron] Recovered an interrupted init transaction. The requested command was not applied. Inspect the restored project and run it again."
+    },
+    {
+      "scenario": "both",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 3,
+      "exit": 1,
+      "packageEdit": "kept",
+      "tsconfigEdit": "kept",
+      "journalAfter": true,
+      "filesChangedByRerun": 0,
+      "packageIsOriginal": false,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "[Frontron] Recovery conflict: WORK\\both-v4-3\\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery."
+    },
+    {
+      "scenario": "torn",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 3,
+      "exit": 1,
+      "packageEdit": "-",
+      "tsconfigEdit": "-",
+      "journalAfter": true,
+      "filesChangedByRerun": 0,
+      "packageIsOriginal": false,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "[Frontron] Recovery conflict: WORK\\torn-v4-3\\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery."
+    },
+    {
+      "scenario": "live",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 3,
+      "exit": 1,
+      "packageEdit": "-",
+      "tsconfigEdit": "-",
+      "journalAfter": true,
+      "filesChangedByRerun": 0,
+      "packageIsOriginal": false,
+      "crash": null,
+      "message": "[Frontron] A init transaction is still active in process 28100."
+    },
+    {
+      "scenario": "force",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 3,
+      "exit": 1,
+      "packageEdit": "kept",
+      "tsconfigEdit": "kept",
+      "journalAfter": true,
+      "filesChangedByRerun": 0,
+      "packageIsOriginal": false,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": ""
+    },
+    {
+      "scenario": "dry-run",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 3,
+      "exit": 1,
+      "packageEdit": "kept",
+      "tsconfigEdit": "kept",
+      "journalAfter": true,
+      "filesChangedByRerun": 0,
+      "packageIsOriginal": false,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "[Frontron] A pending transaction exists. No files were changed. Back up user edits and rerun a write command with --yes (without --dry-run) to attempt recovery. Conflicting files and the journal will be preserved."
+    },
+    {
+      "scenario": "no-yes",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 3,
+      "exit": 1,
+      "packageEdit": "kept",
+      "tsconfigEdit": "kept",
+      "journalAfter": true,
+      "filesChangedByRerun": 0,
+      "packageIsOriginal": false,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "[Frontron] A pending transaction exists. No files were changed. Back up user edits and rerun a write command with --yes (without --dry-run) to attempt recovery. Conflicting files and the journal will be preserved."
+    },
+    {
+      "scenario": "git-restore",
+      "version": "git",
+      "commit": "",
+      "run": 3,
+      "exit": 0,
+      "packageEdit": "LOST",
+      "tsconfigEdit": "LOST",
+      "journalAfter": true,
+      "filesChangedByRerun": 2,
+      "packageIsOriginal": true,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": ""
+    },
+    {
+      "scenario": "git-reverse",
+      "version": "git",
+      "commit": "",
+      "run": 3,
+      "exit": 1,
+      "packageEdit": "kept",
+      "tsconfigEdit": "kept",
+      "journalAfter": true,
+      "filesChangedByRerun": 0,
+      "packageIsOriginal": false,
+      "crash": {
+        "journal": true,
+        "packageWritten": true,
+        "tsconfigUntouched": true
+      },
+      "message": "error: patch failed: tsconfig.json:7 / error: tsconfig.json: patch does not apply"
+    }
+  ]
+}

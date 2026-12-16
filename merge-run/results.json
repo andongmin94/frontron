@@ -1,0 +1,1706 @@
+{
+  "date": "2026-12-16T04:32:42.360Z",
+  "os": "Windows_NT 10.0.26300 x64",
+  "node": "v26.13.0",
+  "git": "git version 2.56.0.windows.4",
+  "npm": "11.20.0",
+  "commits": {
+    "v4": "549f5a2b9de134f45b26731fd9fcc9d90b0e80f9",
+    "v4-merge": "549f5a2b9de134f45b26731fd9fcc9d90b0e80f9"
+  },
+  "runsPerCondition": 3,
+  "rows": [
+    {
+      "scenario": "control",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 1,
+      "journalBytes": null,
+      "rerun": {
+        "exit": 0,
+        "edits": {},
+        "journal": false,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 13,
+        "message": ""
+      }
+    },
+    {
+      "scenario": "none",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 1,
+      "journalBytes": 11249,
+      "rerun": {
+        "exit": 1,
+        "edits": {},
+        "journal": false,
+        "packageJson": "no tool changes",
+        "filesChanged": 12,
+        "message": "[Frontron] Recovered an interrupted init transaction. The requested command was not applied. Inspect the restored project and run it again."
+      },
+      "packageAfterRecovery": "{\n  \"name\": \"sample-app\",\n  \"private\": true,\n  \"version\": \"1.0.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"vite build\"\n  },\n  \"dependencies\": {\n    \"react\": \"^19.0.0\"\n  },\n  \"devDependencies\": {\n    \"typescript\": \"^5.9.0\",\n    \"vite\": \"^7.0.0\"\n  }\n}\n",
+      "nextRun": {
+        "exit": 0,
+        "edits": {},
+        "journal": false,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 13,
+        "message": ""
+      }
+    },
+    {
+      "scenario": "both",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 1,
+      "journalBytes": 11249,
+      "rerun": {
+        "exit": 1,
+        "edits": {
+          "package": "kept",
+          "tsconfig": "kept"
+        },
+        "journal": true,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 0,
+        "message": "[Frontron] Recovery conflict: WORK\\both-v4-1\\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery."
+      }
+    },
+    {
+      "scenario": "package",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 1,
+      "journalBytes": 11384,
+      "rerun": {
+        "exit": 1,
+        "edits": {
+          "package": "kept"
+        },
+        "journal": true,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 0,
+        "message": "[Frontron] Recovery conflict: WORK\\package-v4-1\\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery."
+      }
+    },
+    {
+      "scenario": "tsconfig",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 1,
+      "journalBytes": 11429,
+      "rerun": {
+        "exit": 1,
+        "edits": {
+          "tsconfig": "kept"
+        },
+        "journal": false,
+        "packageJson": "no tool changes",
+        "filesChanged": 12,
+        "message": "[Frontron] Recovered an interrupted init transaction. The requested command was not applied. Inspect the restored project and run it again."
+      },
+      "packageAfterRecovery": "{\n  \"name\": \"sample-app\",\n  \"private\": true,\n  \"version\": \"1.0.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"vite build\"\n  },\n  \"dependencies\": {\n    \"react\": \"^19.0.0\"\n  },\n  \"devDependencies\": {\n    \"typescript\": \"^5.9.0\",\n    \"vite\": \"^7.0.0\"\n  }\n}\n",
+      "nextRun": {
+        "exit": 0,
+        "edits": {
+          "tsconfig": "kept"
+        },
+        "journal": false,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 13,
+        "message": ""
+      }
+    },
+    {
+      "scenario": "same-line",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 1,
+      "journalBytes": 11474,
+      "rerun": {
+        "exit": 1,
+        "edits": {
+          "same-line": "kept"
+        },
+        "journal": true,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 0,
+        "message": "[Frontron] Recovery conflict: WORK\\same-line-v4-1\\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery."
+      }
+    },
+    {
+      "scenario": "next-line",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 1,
+      "journalBytes": 11474,
+      "rerun": {
+        "exit": 1,
+        "edits": {
+          "next-line": "kept"
+        },
+        "journal": true,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 0,
+        "message": "[Frontron] Recovery conflict: WORK\\next-line-v4-1\\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery."
+      }
+    },
+    {
+      "scenario": "sorted",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 1,
+      "journalBytes": 11338,
+      "rerun": {
+        "exit": 1,
+        "edits": {
+          "sorted": "kept"
+        },
+        "journal": true,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 0,
+        "message": "[Frontron] Recovery conflict: WORK\\sorted-v4-1\\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery."
+      }
+    },
+    {
+      "scenario": "uses-tool",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 1,
+      "journalBytes": 11474,
+      "rerun": {
+        "exit": 1,
+        "edits": {
+          "uses-tool": "kept"
+        },
+        "journal": true,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 0,
+        "message": "[Frontron] Recovery conflict: WORK\\uses-tool-v4-1\\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery."
+      }
+    },
+    {
+      "scenario": "generated",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 1,
+      "journalBytes": 11474,
+      "rerun": {
+        "exit": 1,
+        "edits": {
+          "generated": "kept"
+        },
+        "journal": true,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 0,
+        "message": "[Frontron] Recovery conflict: WORK\\generated-v4-1\\tsconfig.electron.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery."
+      }
+    },
+    {
+      "scenario": "npm-install",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 1,
+      "journalBytes": 11564,
+      "rerun": {
+        "exit": 1,
+        "edits": {
+          "npm-install": "kept"
+        },
+        "journal": true,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 0,
+        "message": "[Frontron] Recovery conflict: WORK\\npm-install-v4-1\\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery."
+      },
+      "packageAfterEdit": "{\n  \"name\": \"sample-app\",\n  \"private\": true,\n  \"version\": \"1.0.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"vite build\",\n    \"frontron:dev\": \"tsc -p tsconfig.electron.json && node -e \\\"const fs=require('node:fs');fs.mkdirSync('dist-electron',{recursive:true});fs.writeFileSync('dist-electron/package.json', JSON.stringify({type:'module'}, null, 2) + '\\\\n')\\\" && node --no-deprecation dist-electron/serve.js --dev-app\",\n    \"frontron:build\": \"vite build && tsc -p tsconfig.electron.json && node -e \\\"const fs=require('node:fs');fs.mkdirSync('dist-electron',{recursive:true});fs.writeFileSync('dist-electron/package.json', JSON.stringify({type:'module'}, null, 2) + '\\\\n')\\\" && node --no-deprecation dist-electron/serve.js --prepare-build && electron-builder --publish never\"\n  },\n  \"dependencies\": {\n    \"left-pad\": \"1.3.0\",\n    \"react\": \"^19.0.0\"\n  },\n  \"devDependencies\": {\n    \"@types/node\": \"^25.5.0\",\n    \"electron\": \"^43.4.1\",\n    \"electron-builder\": \"^26.0.12\",\n    \"typescript\": \"^5.9.0\",\n    \"vite\": \"^7.0.0\"\n  },\n  \"build\": {\n    \"appId\": \"com.local.sample-app\",\n    \"productName\": \"Sample App\",\n    \"npmRebuild\": false,\n    \"files\": [\n      \"dist-electron{,/**/*}\",\n      \"dist{,/**/*}\",\n      \"package.json\",\n      \"!node_modules{,/**/*}\",\n      \"public{,/**/*}\"\n    ],\n    \"directories\": {\n      \"output\": \"release\"\n    },\n    \"extraMetadata\": {\n      \"main\": \"dist-electron/main.js\"\n    }\n  }\n}\n"
+    },
+    {
+      "scenario": "npm-install-dev",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 1,
+      "journalBytes": 11744,
+      "rerun": {
+        "exit": 1,
+        "edits": {
+          "npm-install-dev": "kept"
+        },
+        "journal": true,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 0,
+        "message": "[Frontron] Recovery conflict: WORK\\npm-install-dev-v4-1\\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery."
+      },
+      "packageAfterEdit": "{\n  \"name\": \"sample-app\",\n  \"private\": true,\n  \"version\": \"1.0.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"vite build\",\n    \"frontron:dev\": \"tsc -p tsconfig.electron.json && node -e \\\"const fs=require('node:fs');fs.mkdirSync('dist-electron',{recursive:true});fs.writeFileSync('dist-electron/package.json', JSON.stringify({type:'module'}, null, 2) + '\\\\n')\\\" && node --no-deprecation dist-electron/serve.js --dev-app\",\n    \"frontron:build\": \"vite build && tsc -p tsconfig.electron.json && node -e \\\"const fs=require('node:fs');fs.mkdirSync('dist-electron',{recursive:true});fs.writeFileSync('dist-electron/package.json', JSON.stringify({type:'module'}, null, 2) + '\\\\n')\\\" && node --no-deprecation dist-electron/serve.js --prepare-build && electron-builder --publish never\"\n  },\n  \"dependencies\": {\n    \"react\": \"^19.0.0\"\n  },\n  \"devDependencies\": {\n    \"@types/node\": \"^25.5.0\",\n    \"electron\": \"^43.4.1\",\n    \"electron-builder\": \"^26.0.12\",\n    \"left-pad\": \"1.3.0\",\n    \"typescript\": \"^5.9.0\",\n    \"vite\": \"^7.0.0\"\n  },\n  \"build\": {\n    \"appId\": \"com.local.sample-app\",\n    \"productName\": \"Sample App\",\n    \"npmRebuild\": false,\n    \"files\": [\n      \"dist-electron{,/**/*}\",\n      \"dist{,/**/*}\",\n      \"package.json\",\n      \"!node_modules{,/**/*}\",\n      \"public{,/**/*}\"\n    ],\n    \"directories\": {\n      \"output\": \"release\"\n    },\n    \"extraMetadata\": {\n      \"main\": \"dist-electron/main.js\"\n    }\n  }\n}\n"
+    },
+    {
+      "scenario": "torn",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 1,
+      "journalBytes": 11249,
+      "rerun": {
+        "exit": 1,
+        "edits": {},
+        "journal": true,
+        "packageJson": "broken JSON",
+        "filesChanged": 0,
+        "message": "[Frontron] Recovery conflict: WORK\\torn-v4-1\\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery."
+      }
+    },
+    {
+      "scenario": "live",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 1,
+      "journalBytes": 11249,
+      "rerun": {
+        "exit": 1,
+        "edits": {},
+        "journal": true,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 0,
+        "message": "[Frontron] A init transaction is still active in process 36008."
+      }
+    },
+    {
+      "scenario": "control",
+      "version": "v4-merge",
+      "commit": "549f5a2+patch",
+      "run": 1,
+      "journalBytes": null,
+      "rerun": {
+        "exit": 0,
+        "edits": {},
+        "journal": false,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 13,
+        "message": ""
+      }
+    },
+    {
+      "scenario": "none",
+      "version": "v4-merge",
+      "commit": "549f5a2+patch",
+      "run": 1,
+      "journalBytes": 67318,
+      "rerun": {
+        "exit": 1,
+        "edits": {},
+        "journal": false,
+        "packageJson": "no tool changes",
+        "filesChanged": 12,
+        "message": "[Frontron] Recovered an interrupted init transaction. The requested command was not applied. Inspect the restored project and run it again."
+      },
+      "packageAfterRecovery": "{\n  \"name\": \"sample-app\",\n  \"private\": true,\n  \"version\": \"1.0.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"vite build\"\n  },\n  \"dependencies\": {\n    \"react\": \"^19.0.0\"\n  },\n  \"devDependencies\": {\n    \"typescript\": \"^5.9.0\",\n    \"vite\": \"^7.0.0\"\n  }\n}\n",
+      "nextRun": {
+        "exit": 0,
+        "edits": {},
+        "journal": false,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 13,
+        "message": ""
+      }
+    },
+    {
+      "scenario": "both",
+      "version": "v4-merge",
+      "commit": "549f5a2+patch",
+      "run": 1,
+      "journalBytes": 67318,
+      "rerun": {
+        "exit": 1,
+        "edits": {
+          "package": "kept",
+          "tsconfig": "kept"
+        },
+        "journal": false,
+        "packageJson": "no tool changes",
+        "filesChanged": 12,
+        "message": "[Frontron] Recovered an interrupted init transaction. The requested command was not applied. Inspect the restored project and run it again."
+      },
+      "packageAfterRecovery": "{\n  \"name\": \"sample-app\",\n  \"private\": true,\n  \"version\": \"1.0.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"vite build\"\n  },\n  \"dependencies\": {\n    \"left-pad\": \"1.3.0\",\n    \"react\": \"^19.0.0\"\n  },\n  \"devDependencies\": {\n    \"typescript\": \"^5.9.0\",\n    \"vite\": \"^7.0.0\"\n  }\n}\n",
+      "nextRun": {
+        "exit": 0,
+        "edits": {
+          "package": "kept",
+          "tsconfig": "kept"
+        },
+        "journal": false,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 13,
+        "message": ""
+      }
+    },
+    {
+      "scenario": "package",
+      "version": "v4-merge",
+      "commit": "549f5a2+patch",
+      "run": 1,
+      "journalBytes": 67453,
+      "rerun": {
+        "exit": 1,
+        "edits": {
+          "package": "kept"
+        },
+        "journal": false,
+        "packageJson": "no tool changes",
+        "filesChanged": 12,
+        "message": "[Frontron] Recovered an interrupted init transaction. The requested command was not applied. Inspect the restored project and run it again."
+      },
+      "packageAfterRecovery": "{\n  \"name\": \"sample-app\",\n  \"private\": true,\n  \"version\": \"1.0.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"vite build\"\n  },\n  \"dependencies\": {\n    \"left-pad\": \"1.3.0\",\n    \"react\": \"^19.0.0\"\n  },\n  \"devDependencies\": {\n    \"typescript\": \"^5.9.0\",\n    \"vite\": \"^7.0.0\"\n  }\n}\n",
+      "nextRun": {
+        "exit": 0,
+        "edits": {
+          "package": "kept"
+        },
+        "journal": false,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 13,
+        "message": ""
+      }
+    },
+    {
+      "scenario": "tsconfig",
+      "version": "v4-merge",
+      "commit": "549f5a2+patch",
+      "run": 1,
+      "journalBytes": 67498,
+      "rerun": {
+        "exit": 1,
+        "edits": {
+          "tsconfig": "kept"
+        },
+        "journal": false,
+        "packageJson": "no tool changes",
+        "filesChanged": 12,
+        "message": "[Frontron] Recovered an interrupted init transaction. The requested command was not applied. Inspect the restored project and run it again."
+      },
+      "packageAfterRecovery": "{\n  \"name\": \"sample-app\",\n  \"private\": true,\n  \"version\": \"1.0.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"vite build\"\n  },\n  \"dependencies\": {\n    \"react\": \"^19.0.0\"\n  },\n  \"devDependencies\": {\n    \"typescript\": \"^5.9.0\",\n    \"vite\": \"^7.0.0\"\n  }\n}\n",
+      "nextRun": {
+        "exit": 0,
+        "edits": {
+          "tsconfig": "kept"
+        },
+        "journal": false,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 13,
+        "message": ""
+      }
+    },
+    {
+      "scenario": "same-line",
+      "version": "v4-merge",
+      "commit": "549f5a2+patch",
+      "run": 1,
+      "journalBytes": 67543,
+      "rerun": {
+        "exit": 1,
+        "edits": {
+          "same-line": "kept"
+        },
+        "journal": true,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 0,
+        "message": "[Frontron] Recovery conflict: WORK\\same-line-v4-merge-1\\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery."
+      }
+    },
+    {
+      "scenario": "next-line",
+      "version": "v4-merge",
+      "commit": "549f5a2+patch",
+      "run": 1,
+      "journalBytes": 67543,
+      "rerun": {
+        "exit": 1,
+        "edits": {
+          "next-line": "kept"
+        },
+        "journal": true,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 0,
+        "message": "[Frontron] Recovery conflict: WORK\\next-line-v4-merge-1\\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery."
+      }
+    },
+    {
+      "scenario": "sorted",
+      "version": "v4-merge",
+      "commit": "549f5a2+patch",
+      "run": 1,
+      "journalBytes": 67408,
+      "rerun": {
+        "exit": 1,
+        "edits": {
+          "sorted": "kept"
+        },
+        "journal": true,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 0,
+        "message": "[Frontron] Recovery conflict: WORK\\sorted-v4-merge-1\\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery."
+      }
+    },
+    {
+      "scenario": "uses-tool",
+      "version": "v4-merge",
+      "commit": "549f5a2+patch",
+      "run": 1,
+      "journalBytes": 67543,
+      "rerun": {
+        "exit": 1,
+        "edits": {
+          "uses-tool": "kept"
+        },
+        "journal": false,
+        "packageJson": "no tool changes",
+        "filesChanged": 12,
+        "message": "[Frontron] Recovered an interrupted init transaction. The requested command was not applied. Inspect the restored project and run it again."
+      },
+      "packageAfterRecovery": "{\n  \"name\": \"sample-app\",\n  \"private\": true,\n  \"version\": \"1.0.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"release\": \"npm run frontron:build\",\n    \"dev\": \"vite\",\n    \"build\": \"vite build\"\n  },\n  \"dependencies\": {\n    \"react\": \"^19.0.0\"\n  },\n  \"devDependencies\": {\n    \"typescript\": \"^5.9.0\",\n    \"vite\": \"^7.0.0\"\n  }\n}\n",
+      "nextRun": {
+        "exit": 0,
+        "edits": {
+          "uses-tool": "kept"
+        },
+        "journal": false,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 13,
+        "message": ""
+      }
+    },
+    {
+      "scenario": "generated",
+      "version": "v4-merge",
+      "commit": "549f5a2+patch",
+      "run": 1,
+      "journalBytes": 67543,
+      "rerun": {
+        "exit": 1,
+        "edits": {
+          "generated": "kept"
+        },
+        "journal": true,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 0,
+        "message": "[Frontron] Recovery conflict: WORK\\generated-v4-merge-1\\tsconfig.electron.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery."
+      }
+    },
+    {
+      "scenario": "npm-install",
+      "version": "v4-merge",
+      "commit": "549f5a2+patch",
+      "run": 1,
+      "journalBytes": 67633,
+      "rerun": {
+        "exit": 1,
+        "edits": {
+          "npm-install": "kept"
+        },
+        "journal": true,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 0,
+        "message": "[Frontron] Recovery conflict: WORK\\npm-install-v4-merge-1\\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery."
+      },
+      "packageAfterEdit": "{\n  \"name\": \"sample-app\",\n  \"private\": true,\n  \"version\": \"1.0.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"vite build\",\n    \"frontron:dev\": \"tsc -p tsconfig.electron.json && node -e \\\"const fs=require('node:fs');fs.mkdirSync('dist-electron',{recursive:true});fs.writeFileSync('dist-electron/package.json', JSON.stringify({type:'module'}, null, 2) + '\\\\n')\\\" && node --no-deprecation dist-electron/serve.js --dev-app\",\n    \"frontron:build\": \"vite build && tsc -p tsconfig.electron.json && node -e \\\"const fs=require('node:fs');fs.mkdirSync('dist-electron',{recursive:true});fs.writeFileSync('dist-electron/package.json', JSON.stringify({type:'module'}, null, 2) + '\\\\n')\\\" && node --no-deprecation dist-electron/serve.js --prepare-build && electron-builder --publish never\"\n  },\n  \"dependencies\": {\n    \"left-pad\": \"1.3.0\",\n    \"react\": \"^19.0.0\"\n  },\n  \"devDependencies\": {\n    \"@types/node\": \"^25.5.0\",\n    \"electron\": \"^43.4.1\",\n    \"electron-builder\": \"^26.0.12\",\n    \"typescript\": \"^5.9.0\",\n    \"vite\": \"^7.0.0\"\n  },\n  \"build\": {\n    \"appId\": \"com.local.sample-app\",\n    \"productName\": \"Sample App\",\n    \"npmRebuild\": false,\n    \"files\": [\n      \"dist-electron{,/**/*}\",\n      \"dist{,/**/*}\",\n      \"package.json\",\n      \"!node_modules{,/**/*}\",\n      \"public{,/**/*}\"\n    ],\n    \"directories\": {\n      \"output\": \"release\"\n    },\n    \"extraMetadata\": {\n      \"main\": \"dist-electron/main.js\"\n    }\n  }\n}\n"
+    },
+    {
+      "scenario": "npm-install-dev",
+      "version": "v4-merge",
+      "commit": "549f5a2+patch",
+      "run": 1,
+      "journalBytes": 67813,
+      "rerun": {
+        "exit": 1,
+        "edits": {
+          "npm-install-dev": "kept"
+        },
+        "journal": true,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 0,
+        "message": "[Frontron] Recovery conflict: WORK\\npm-install-dev-v4-merge-1\\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery."
+      },
+      "packageAfterEdit": "{\n  \"name\": \"sample-app\",\n  \"private\": true,\n  \"version\": \"1.0.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"vite build\",\n    \"frontron:dev\": \"tsc -p tsconfig.electron.json && node -e \\\"const fs=require('node:fs');fs.mkdirSync('dist-electron',{recursive:true});fs.writeFileSync('dist-electron/package.json', JSON.stringify({type:'module'}, null, 2) + '\\\\n')\\\" && node --no-deprecation dist-electron/serve.js --dev-app\",\n    \"frontron:build\": \"vite build && tsc -p tsconfig.electron.json && node -e \\\"const fs=require('node:fs');fs.mkdirSync('dist-electron',{recursive:true});fs.writeFileSync('dist-electron/package.json', JSON.stringify({type:'module'}, null, 2) + '\\\\n')\\\" && node --no-deprecation dist-electron/serve.js --prepare-build && electron-builder --publish never\"\n  },\n  \"dependencies\": {\n    \"react\": \"^19.0.0\"\n  },\n  \"devDependencies\": {\n    \"@types/node\": \"^25.5.0\",\n    \"electron\": \"^43.4.1\",\n    \"electron-builder\": \"^26.0.12\",\n    \"left-pad\": \"1.3.0\",\n    \"typescript\": \"^5.9.0\",\n    \"vite\": \"^7.0.0\"\n  },\n  \"build\": {\n    \"appId\": \"com.local.sample-app\",\n    \"productName\": \"Sample App\",\n    \"npmRebuild\": false,\n    \"files\": [\n      \"dist-electron{,/**/*}\",\n      \"dist{,/**/*}\",\n      \"package.json\",\n      \"!node_modules{,/**/*}\",\n      \"public{,/**/*}\"\n    ],\n    \"directories\": {\n      \"output\": \"release\"\n    },\n    \"extraMetadata\": {\n      \"main\": \"dist-electron/main.js\"\n    }\n  }\n}\n"
+    },
+    {
+      "scenario": "torn",
+      "version": "v4-merge",
+      "commit": "549f5a2+patch",
+      "run": 1,
+      "journalBytes": 67318,
+      "rerun": {
+        "exit": 1,
+        "edits": {},
+        "journal": false,
+        "packageJson": "no tool changes",
+        "filesChanged": 12,
+        "message": "[Frontron] Recovered an interrupted init transaction. The requested command was not applied. Inspect the restored project and run it again."
+      },
+      "packageAfterRecovery": "{\n  \"name\": \"sample-app\",\n  \"private\": true,\n  \"version\": \"1.0.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"vite build\"\n  },\n  \"dependencies\": {\n    \"react\": \"^19.0.0\"\n  },\n  \"devDependencies\": {\n    \"typescript\": \"^5.9.0\",\n    \"vite\": \"^7.0.0\"\n  }\n}\n",
+      "nextRun": {
+        "exit": 0,
+        "edits": {},
+        "journal": false,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 13,
+        "message": ""
+      }
+    },
+    {
+      "scenario": "torn-no-check",
+      "version": "v4-merge",
+      "commit": "549f5a2+patch",
+      "run": 1,
+      "journalBytes": 67723,
+      "rerun": {
+        "exit": 1,
+        "edits": {},
+        "journal": true,
+        "packageJson": "broken JSON",
+        "filesChanged": 0,
+        "message": "[Frontron] Recovery conflict: WORK\\torn-no-check-v4-merge-1\\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery."
+      }
+    },
+    {
+      "scenario": "live",
+      "version": "v4-merge",
+      "commit": "549f5a2+patch",
+      "run": 1,
+      "journalBytes": 67318,
+      "rerun": {
+        "exit": 1,
+        "edits": {},
+        "journal": true,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 0,
+        "message": "[Frontron] A init transaction is still active in process 20780."
+      }
+    },
+    {
+      "scenario": "control",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 2,
+      "journalBytes": null,
+      "rerun": {
+        "exit": 0,
+        "edits": {},
+        "journal": false,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 13,
+        "message": ""
+      }
+    },
+    {
+      "scenario": "none",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 2,
+      "journalBytes": 11249,
+      "rerun": {
+        "exit": 1,
+        "edits": {},
+        "journal": false,
+        "packageJson": "no tool changes",
+        "filesChanged": 12,
+        "message": "[Frontron] Recovered an interrupted init transaction. The requested command was not applied. Inspect the restored project and run it again."
+      },
+      "packageAfterRecovery": "{\n  \"name\": \"sample-app\",\n  \"private\": true,\n  \"version\": \"1.0.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"vite build\"\n  },\n  \"dependencies\": {\n    \"react\": \"^19.0.0\"\n  },\n  \"devDependencies\": {\n    \"typescript\": \"^5.9.0\",\n    \"vite\": \"^7.0.0\"\n  }\n}\n",
+      "nextRun": {
+        "exit": 0,
+        "edits": {},
+        "journal": false,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 13,
+        "message": ""
+      }
+    },
+    {
+      "scenario": "both",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 2,
+      "journalBytes": 11249,
+      "rerun": {
+        "exit": 1,
+        "edits": {
+          "package": "kept",
+          "tsconfig": "kept"
+        },
+        "journal": true,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 0,
+        "message": "[Frontron] Recovery conflict: WORK\\both-v4-2\\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery."
+      }
+    },
+    {
+      "scenario": "package",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 2,
+      "journalBytes": 11383,
+      "rerun": {
+        "exit": 1,
+        "edits": {
+          "package": "kept"
+        },
+        "journal": true,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 0,
+        "message": "[Frontron] Recovery conflict: WORK\\package-v4-2\\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery."
+      }
+    },
+    {
+      "scenario": "tsconfig",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 2,
+      "journalBytes": 11429,
+      "rerun": {
+        "exit": 1,
+        "edits": {
+          "tsconfig": "kept"
+        },
+        "journal": false,
+        "packageJson": "no tool changes",
+        "filesChanged": 12,
+        "message": "[Frontron] Recovered an interrupted init transaction. The requested command was not applied. Inspect the restored project and run it again."
+      },
+      "packageAfterRecovery": "{\n  \"name\": \"sample-app\",\n  \"private\": true,\n  \"version\": \"1.0.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"vite build\"\n  },\n  \"dependencies\": {\n    \"react\": \"^19.0.0\"\n  },\n  \"devDependencies\": {\n    \"typescript\": \"^5.9.0\",\n    \"vite\": \"^7.0.0\"\n  }\n}\n",
+      "nextRun": {
+        "exit": 0,
+        "edits": {
+          "tsconfig": "kept"
+        },
+        "journal": false,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 13,
+        "message": ""
+      }
+    },
+    {
+      "scenario": "same-line",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 2,
+      "journalBytes": 11474,
+      "rerun": {
+        "exit": 1,
+        "edits": {
+          "same-line": "kept"
+        },
+        "journal": true,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 0,
+        "message": "[Frontron] Recovery conflict: WORK\\same-line-v4-2\\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery."
+      }
+    },
+    {
+      "scenario": "next-line",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 2,
+      "journalBytes": 11474,
+      "rerun": {
+        "exit": 1,
+        "edits": {
+          "next-line": "kept"
+        },
+        "journal": true,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 0,
+        "message": "[Frontron] Recovery conflict: WORK\\next-line-v4-2\\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery."
+      }
+    },
+    {
+      "scenario": "sorted",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 2,
+      "journalBytes": 11339,
+      "rerun": {
+        "exit": 1,
+        "edits": {
+          "sorted": "kept"
+        },
+        "journal": true,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 0,
+        "message": "[Frontron] Recovery conflict: WORK\\sorted-v4-2\\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery."
+      }
+    },
+    {
+      "scenario": "uses-tool",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 2,
+      "journalBytes": 11473,
+      "rerun": {
+        "exit": 1,
+        "edits": {
+          "uses-tool": "kept"
+        },
+        "journal": true,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 0,
+        "message": "[Frontron] Recovery conflict: WORK\\uses-tool-v4-2\\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery."
+      }
+    },
+    {
+      "scenario": "generated",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 2,
+      "journalBytes": 11472,
+      "rerun": {
+        "exit": 1,
+        "edits": {
+          "generated": "kept"
+        },
+        "journal": true,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 0,
+        "message": "[Frontron] Recovery conflict: WORK\\generated-v4-2\\tsconfig.electron.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery."
+      }
+    },
+    {
+      "scenario": "npm-install",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 2,
+      "journalBytes": 11562,
+      "rerun": {
+        "exit": 1,
+        "edits": {
+          "npm-install": "kept"
+        },
+        "journal": true,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 0,
+        "message": "[Frontron] Recovery conflict: WORK\\npm-install-v4-2\\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery."
+      },
+      "packageAfterEdit": "{\n  \"name\": \"sample-app\",\n  \"private\": true,\n  \"version\": \"1.0.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"vite build\",\n    \"frontron:dev\": \"tsc -p tsconfig.electron.json && node -e \\\"const fs=require('node:fs');fs.mkdirSync('dist-electron',{recursive:true});fs.writeFileSync('dist-electron/package.json', JSON.stringify({type:'module'}, null, 2) + '\\\\n')\\\" && node --no-deprecation dist-electron/serve.js --dev-app\",\n    \"frontron:build\": \"vite build && tsc -p tsconfig.electron.json && node -e \\\"const fs=require('node:fs');fs.mkdirSync('dist-electron',{recursive:true});fs.writeFileSync('dist-electron/package.json', JSON.stringify({type:'module'}, null, 2) + '\\\\n')\\\" && node --no-deprecation dist-electron/serve.js --prepare-build && electron-builder --publish never\"\n  },\n  \"dependencies\": {\n    \"left-pad\": \"1.3.0\",\n    \"react\": \"^19.0.0\"\n  },\n  \"devDependencies\": {\n    \"@types/node\": \"^25.5.0\",\n    \"electron\": \"^43.4.1\",\n    \"electron-builder\": \"^26.0.12\",\n    \"typescript\": \"^5.9.0\",\n    \"vite\": \"^7.0.0\"\n  },\n  \"build\": {\n    \"appId\": \"com.local.sample-app\",\n    \"productName\": \"Sample App\",\n    \"npmRebuild\": false,\n    \"files\": [\n      \"dist-electron{,/**/*}\",\n      \"dist{,/**/*}\",\n      \"package.json\",\n      \"!node_modules{,/**/*}\",\n      \"public{,/**/*}\"\n    ],\n    \"directories\": {\n      \"output\": \"release\"\n    },\n    \"extraMetadata\": {\n      \"main\": \"dist-electron/main.js\"\n    }\n  }\n}\n"
+    },
+    {
+      "scenario": "npm-install-dev",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 2,
+      "journalBytes": 11744,
+      "rerun": {
+        "exit": 1,
+        "edits": {
+          "npm-install-dev": "kept"
+        },
+        "journal": true,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 0,
+        "message": "[Frontron] Recovery conflict: WORK\\npm-install-dev-v4-2\\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery."
+      },
+      "packageAfterEdit": "{\n  \"name\": \"sample-app\",\n  \"private\": true,\n  \"version\": \"1.0.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"vite build\",\n    \"frontron:dev\": \"tsc -p tsconfig.electron.json && node -e \\\"const fs=require('node:fs');fs.mkdirSync('dist-electron',{recursive:true});fs.writeFileSync('dist-electron/package.json', JSON.stringify({type:'module'}, null, 2) + '\\\\n')\\\" && node --no-deprecation dist-electron/serve.js --dev-app\",\n    \"frontron:build\": \"vite build && tsc -p tsconfig.electron.json && node -e \\\"const fs=require('node:fs');fs.mkdirSync('dist-electron',{recursive:true});fs.writeFileSync('dist-electron/package.json', JSON.stringify({type:'module'}, null, 2) + '\\\\n')\\\" && node --no-deprecation dist-electron/serve.js --prepare-build && electron-builder --publish never\"\n  },\n  \"dependencies\": {\n    \"react\": \"^19.0.0\"\n  },\n  \"devDependencies\": {\n    \"@types/node\": \"^25.5.0\",\n    \"electron\": \"^43.4.1\",\n    \"electron-builder\": \"^26.0.12\",\n    \"left-pad\": \"1.3.0\",\n    \"typescript\": \"^5.9.0\",\n    \"vite\": \"^7.0.0\"\n  },\n  \"build\": {\n    \"appId\": \"com.local.sample-app\",\n    \"productName\": \"Sample App\",\n    \"npmRebuild\": false,\n    \"files\": [\n      \"dist-electron{,/**/*}\",\n      \"dist{,/**/*}\",\n      \"package.json\",\n      \"!node_modules{,/**/*}\",\n      \"public{,/**/*}\"\n    ],\n    \"directories\": {\n      \"output\": \"release\"\n    },\n    \"extraMetadata\": {\n      \"main\": \"dist-electron/main.js\"\n    }\n  }\n}\n"
+    },
+    {
+      "scenario": "torn",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 2,
+      "journalBytes": 11248,
+      "rerun": {
+        "exit": 1,
+        "edits": {},
+        "journal": true,
+        "packageJson": "broken JSON",
+        "filesChanged": 0,
+        "message": "[Frontron] Recovery conflict: WORK\\torn-v4-2\\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery."
+      }
+    },
+    {
+      "scenario": "live",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 2,
+      "journalBytes": 11249,
+      "rerun": {
+        "exit": 1,
+        "edits": {},
+        "journal": true,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 0,
+        "message": "[Frontron] A init transaction is still active in process 31048."
+      }
+    },
+    {
+      "scenario": "control",
+      "version": "v4-merge",
+      "commit": "549f5a2+patch",
+      "run": 2,
+      "journalBytes": null,
+      "rerun": {
+        "exit": 0,
+        "edits": {},
+        "journal": false,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 13,
+        "message": ""
+      }
+    },
+    {
+      "scenario": "none",
+      "version": "v4-merge",
+      "commit": "549f5a2+patch",
+      "run": 2,
+      "journalBytes": 67318,
+      "rerun": {
+        "exit": 1,
+        "edits": {},
+        "journal": false,
+        "packageJson": "no tool changes",
+        "filesChanged": 12,
+        "message": "[Frontron] Recovered an interrupted init transaction. The requested command was not applied. Inspect the restored project and run it again."
+      },
+      "packageAfterRecovery": "{\n  \"name\": \"sample-app\",\n  \"private\": true,\n  \"version\": \"1.0.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"vite build\"\n  },\n  \"dependencies\": {\n    \"react\": \"^19.0.0\"\n  },\n  \"devDependencies\": {\n    \"typescript\": \"^5.9.0\",\n    \"vite\": \"^7.0.0\"\n  }\n}\n",
+      "nextRun": {
+        "exit": 0,
+        "edits": {},
+        "journal": false,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 13,
+        "message": ""
+      }
+    },
+    {
+      "scenario": "both",
+      "version": "v4-merge",
+      "commit": "549f5a2+patch",
+      "run": 2,
+      "journalBytes": 67318,
+      "rerun": {
+        "exit": 1,
+        "edits": {
+          "package": "kept",
+          "tsconfig": "kept"
+        },
+        "journal": false,
+        "packageJson": "no tool changes",
+        "filesChanged": 12,
+        "message": "[Frontron] Recovered an interrupted init transaction. The requested command was not applied. Inspect the restored project and run it again."
+      },
+      "packageAfterRecovery": "{\n  \"name\": \"sample-app\",\n  \"private\": true,\n  \"version\": \"1.0.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"vite build\"\n  },\n  \"dependencies\": {\n    \"left-pad\": \"1.3.0\",\n    \"react\": \"^19.0.0\"\n  },\n  \"devDependencies\": {\n    \"typescript\": \"^5.9.0\",\n    \"vite\": \"^7.0.0\"\n  }\n}\n",
+      "nextRun": {
+        "exit": 0,
+        "edits": {
+          "package": "kept",
+          "tsconfig": "kept"
+        },
+        "journal": false,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 13,
+        "message": ""
+      }
+    },
+    {
+      "scenario": "package",
+      "version": "v4-merge",
+      "commit": "549f5a2+patch",
+      "run": 2,
+      "journalBytes": 67452,
+      "rerun": {
+        "exit": 1,
+        "edits": {
+          "package": "kept"
+        },
+        "journal": false,
+        "packageJson": "no tool changes",
+        "filesChanged": 12,
+        "message": "[Frontron] Recovered an interrupted init transaction. The requested command was not applied. Inspect the restored project and run it again."
+      },
+      "packageAfterRecovery": "{\n  \"name\": \"sample-app\",\n  \"private\": true,\n  \"version\": \"1.0.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"vite build\"\n  },\n  \"dependencies\": {\n    \"left-pad\": \"1.3.0\",\n    \"react\": \"^19.0.0\"\n  },\n  \"devDependencies\": {\n    \"typescript\": \"^5.9.0\",\n    \"vite\": \"^7.0.0\"\n  }\n}\n",
+      "nextRun": {
+        "exit": 0,
+        "edits": {
+          "package": "kept"
+        },
+        "journal": false,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 13,
+        "message": ""
+      }
+    },
+    {
+      "scenario": "tsconfig",
+      "version": "v4-merge",
+      "commit": "549f5a2+patch",
+      "run": 2,
+      "journalBytes": 67498,
+      "rerun": {
+        "exit": 1,
+        "edits": {
+          "tsconfig": "kept"
+        },
+        "journal": false,
+        "packageJson": "no tool changes",
+        "filesChanged": 12,
+        "message": "[Frontron] Recovered an interrupted init transaction. The requested command was not applied. Inspect the restored project and run it again."
+      },
+      "packageAfterRecovery": "{\n  \"name\": \"sample-app\",\n  \"private\": true,\n  \"version\": \"1.0.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"vite build\"\n  },\n  \"dependencies\": {\n    \"react\": \"^19.0.0\"\n  },\n  \"devDependencies\": {\n    \"typescript\": \"^5.9.0\",\n    \"vite\": \"^7.0.0\"\n  }\n}\n",
+      "nextRun": {
+        "exit": 0,
+        "edits": {
+          "tsconfig": "kept"
+        },
+        "journal": false,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 13,
+        "message": ""
+      }
+    },
+    {
+      "scenario": "same-line",
+      "version": "v4-merge",
+      "commit": "549f5a2+patch",
+      "run": 2,
+      "journalBytes": 67543,
+      "rerun": {
+        "exit": 1,
+        "edits": {
+          "same-line": "kept"
+        },
+        "journal": true,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 0,
+        "message": "[Frontron] Recovery conflict: WORK\\same-line-v4-merge-2\\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery."
+      }
+    },
+    {
+      "scenario": "next-line",
+      "version": "v4-merge",
+      "commit": "549f5a2+patch",
+      "run": 2,
+      "journalBytes": 67543,
+      "rerun": {
+        "exit": 1,
+        "edits": {
+          "next-line": "kept"
+        },
+        "journal": true,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 0,
+        "message": "[Frontron] Recovery conflict: WORK\\next-line-v4-merge-2\\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery."
+      }
+    },
+    {
+      "scenario": "sorted",
+      "version": "v4-merge",
+      "commit": "549f5a2+patch",
+      "run": 2,
+      "journalBytes": 67408,
+      "rerun": {
+        "exit": 1,
+        "edits": {
+          "sorted": "kept"
+        },
+        "journal": true,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 0,
+        "message": "[Frontron] Recovery conflict: WORK\\sorted-v4-merge-2\\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery."
+      }
+    },
+    {
+      "scenario": "uses-tool",
+      "version": "v4-merge",
+      "commit": "549f5a2+patch",
+      "run": 2,
+      "journalBytes": 67543,
+      "rerun": {
+        "exit": 1,
+        "edits": {
+          "uses-tool": "kept"
+        },
+        "journal": false,
+        "packageJson": "no tool changes",
+        "filesChanged": 12,
+        "message": "[Frontron] Recovered an interrupted init transaction. The requested command was not applied. Inspect the restored project and run it again."
+      },
+      "packageAfterRecovery": "{\n  \"name\": \"sample-app\",\n  \"private\": true,\n  \"version\": \"1.0.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"release\": \"npm run frontron:build\",\n    \"dev\": \"vite\",\n    \"build\": \"vite build\"\n  },\n  \"dependencies\": {\n    \"react\": \"^19.0.0\"\n  },\n  \"devDependencies\": {\n    \"typescript\": \"^5.9.0\",\n    \"vite\": \"^7.0.0\"\n  }\n}\n",
+      "nextRun": {
+        "exit": 0,
+        "edits": {
+          "uses-tool": "kept"
+        },
+        "journal": false,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 13,
+        "message": ""
+      }
+    },
+    {
+      "scenario": "generated",
+      "version": "v4-merge",
+      "commit": "549f5a2+patch",
+      "run": 2,
+      "journalBytes": 67543,
+      "rerun": {
+        "exit": 1,
+        "edits": {
+          "generated": "kept"
+        },
+        "journal": true,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 0,
+        "message": "[Frontron] Recovery conflict: WORK\\generated-v4-merge-2\\tsconfig.electron.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery."
+      }
+    },
+    {
+      "scenario": "npm-install",
+      "version": "v4-merge",
+      "commit": "549f5a2+patch",
+      "run": 2,
+      "journalBytes": 67633,
+      "rerun": {
+        "exit": 1,
+        "edits": {
+          "npm-install": "kept"
+        },
+        "journal": true,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 0,
+        "message": "[Frontron] Recovery conflict: WORK\\npm-install-v4-merge-2\\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery."
+      },
+      "packageAfterEdit": "{\n  \"name\": \"sample-app\",\n  \"private\": true,\n  \"version\": \"1.0.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"vite build\",\n    \"frontron:dev\": \"tsc -p tsconfig.electron.json && node -e \\\"const fs=require('node:fs');fs.mkdirSync('dist-electron',{recursive:true});fs.writeFileSync('dist-electron/package.json', JSON.stringify({type:'module'}, null, 2) + '\\\\n')\\\" && node --no-deprecation dist-electron/serve.js --dev-app\",\n    \"frontron:build\": \"vite build && tsc -p tsconfig.electron.json && node -e \\\"const fs=require('node:fs');fs.mkdirSync('dist-electron',{recursive:true});fs.writeFileSync('dist-electron/package.json', JSON.stringify({type:'module'}, null, 2) + '\\\\n')\\\" && node --no-deprecation dist-electron/serve.js --prepare-build && electron-builder --publish never\"\n  },\n  \"dependencies\": {\n    \"left-pad\": \"1.3.0\",\n    \"react\": \"^19.0.0\"\n  },\n  \"devDependencies\": {\n    \"@types/node\": \"^25.5.0\",\n    \"electron\": \"^43.4.1\",\n    \"electron-builder\": \"^26.0.12\",\n    \"typescript\": \"^5.9.0\",\n    \"vite\": \"^7.0.0\"\n  },\n  \"build\": {\n    \"appId\": \"com.local.sample-app\",\n    \"productName\": \"Sample App\",\n    \"npmRebuild\": false,\n    \"files\": [\n      \"dist-electron{,/**/*}\",\n      \"dist{,/**/*}\",\n      \"package.json\",\n      \"!node_modules{,/**/*}\",\n      \"public{,/**/*}\"\n    ],\n    \"directories\": {\n      \"output\": \"release\"\n    },\n    \"extraMetadata\": {\n      \"main\": \"dist-electron/main.js\"\n    }\n  }\n}\n"
+    },
+    {
+      "scenario": "npm-install-dev",
+      "version": "v4-merge",
+      "commit": "549f5a2+patch",
+      "run": 2,
+      "journalBytes": 67813,
+      "rerun": {
+        "exit": 1,
+        "edits": {
+          "npm-install-dev": "kept"
+        },
+        "journal": true,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 0,
+        "message": "[Frontron] Recovery conflict: WORK\\npm-install-dev-v4-merge-2\\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery."
+      },
+      "packageAfterEdit": "{\n  \"name\": \"sample-app\",\n  \"private\": true,\n  \"version\": \"1.0.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"vite build\",\n    \"frontron:dev\": \"tsc -p tsconfig.electron.json && node -e \\\"const fs=require('node:fs');fs.mkdirSync('dist-electron',{recursive:true});fs.writeFileSync('dist-electron/package.json', JSON.stringify({type:'module'}, null, 2) + '\\\\n')\\\" && node --no-deprecation dist-electron/serve.js --dev-app\",\n    \"frontron:build\": \"vite build && tsc -p tsconfig.electron.json && node -e \\\"const fs=require('node:fs');fs.mkdirSync('dist-electron',{recursive:true});fs.writeFileSync('dist-electron/package.json', JSON.stringify({type:'module'}, null, 2) + '\\\\n')\\\" && node --no-deprecation dist-electron/serve.js --prepare-build && electron-builder --publish never\"\n  },\n  \"dependencies\": {\n    \"react\": \"^19.0.0\"\n  },\n  \"devDependencies\": {\n    \"@types/node\": \"^25.5.0\",\n    \"electron\": \"^43.4.1\",\n    \"electron-builder\": \"^26.0.12\",\n    \"left-pad\": \"1.3.0\",\n    \"typescript\": \"^5.9.0\",\n    \"vite\": \"^7.0.0\"\n  },\n  \"build\": {\n    \"appId\": \"com.local.sample-app\",\n    \"productName\": \"Sample App\",\n    \"npmRebuild\": false,\n    \"files\": [\n      \"dist-electron{,/**/*}\",\n      \"dist{,/**/*}\",\n      \"package.json\",\n      \"!node_modules{,/**/*}\",\n      \"public{,/**/*}\"\n    ],\n    \"directories\": {\n      \"output\": \"release\"\n    },\n    \"extraMetadata\": {\n      \"main\": \"dist-electron/main.js\"\n    }\n  }\n}\n"
+    },
+    {
+      "scenario": "torn",
+      "version": "v4-merge",
+      "commit": "549f5a2+patch",
+      "run": 2,
+      "journalBytes": 67317,
+      "rerun": {
+        "exit": 1,
+        "edits": {},
+        "journal": false,
+        "packageJson": "no tool changes",
+        "filesChanged": 12,
+        "message": "[Frontron] Recovered an interrupted init transaction. The requested command was not applied. Inspect the restored project and run it again."
+      },
+      "packageAfterRecovery": "{\n  \"name\": \"sample-app\",\n  \"private\": true,\n  \"version\": \"1.0.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"vite build\"\n  },\n  \"dependencies\": {\n    \"react\": \"^19.0.0\"\n  },\n  \"devDependencies\": {\n    \"typescript\": \"^5.9.0\",\n    \"vite\": \"^7.0.0\"\n  }\n}\n",
+      "nextRun": {
+        "exit": 0,
+        "edits": {},
+        "journal": false,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 13,
+        "message": ""
+      }
+    },
+    {
+      "scenario": "torn-no-check",
+      "version": "v4-merge",
+      "commit": "549f5a2+patch",
+      "run": 2,
+      "journalBytes": 67723,
+      "rerun": {
+        "exit": 1,
+        "edits": {},
+        "journal": true,
+        "packageJson": "broken JSON",
+        "filesChanged": 0,
+        "message": "[Frontron] Recovery conflict: WORK\\torn-no-check-v4-merge-2\\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery."
+      }
+    },
+    {
+      "scenario": "live",
+      "version": "v4-merge",
+      "commit": "549f5a2+patch",
+      "run": 2,
+      "journalBytes": 67316,
+      "rerun": {
+        "exit": 1,
+        "edits": {},
+        "journal": true,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 0,
+        "message": "[Frontron] A init transaction is still active in process 924."
+      }
+    },
+    {
+      "scenario": "control",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 3,
+      "journalBytes": null,
+      "rerun": {
+        "exit": 0,
+        "edits": {},
+        "journal": false,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 13,
+        "message": ""
+      }
+    },
+    {
+      "scenario": "none",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 3,
+      "journalBytes": 11249,
+      "rerun": {
+        "exit": 1,
+        "edits": {},
+        "journal": false,
+        "packageJson": "no tool changes",
+        "filesChanged": 12,
+        "message": "[Frontron] Recovered an interrupted init transaction. The requested command was not applied. Inspect the restored project and run it again."
+      },
+      "packageAfterRecovery": "{\n  \"name\": \"sample-app\",\n  \"private\": true,\n  \"version\": \"1.0.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"vite build\"\n  },\n  \"dependencies\": {\n    \"react\": \"^19.0.0\"\n  },\n  \"devDependencies\": {\n    \"typescript\": \"^5.9.0\",\n    \"vite\": \"^7.0.0\"\n  }\n}\n",
+      "nextRun": {
+        "exit": 0,
+        "edits": {},
+        "journal": false,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 13,
+        "message": ""
+      }
+    },
+    {
+      "scenario": "both",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 3,
+      "journalBytes": 11248,
+      "rerun": {
+        "exit": 1,
+        "edits": {
+          "package": "kept",
+          "tsconfig": "kept"
+        },
+        "journal": true,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 0,
+        "message": "[Frontron] Recovery conflict: WORK\\both-v4-3\\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery."
+      }
+    },
+    {
+      "scenario": "package",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 3,
+      "journalBytes": 11384,
+      "rerun": {
+        "exit": 1,
+        "edits": {
+          "package": "kept"
+        },
+        "journal": true,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 0,
+        "message": "[Frontron] Recovery conflict: WORK\\package-v4-3\\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery."
+      }
+    },
+    {
+      "scenario": "tsconfig",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 3,
+      "journalBytes": 11429,
+      "rerun": {
+        "exit": 1,
+        "edits": {
+          "tsconfig": "kept"
+        },
+        "journal": false,
+        "packageJson": "no tool changes",
+        "filesChanged": 12,
+        "message": "[Frontron] Recovered an interrupted init transaction. The requested command was not applied. Inspect the restored project and run it again."
+      },
+      "packageAfterRecovery": "{\n  \"name\": \"sample-app\",\n  \"private\": true,\n  \"version\": \"1.0.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"vite build\"\n  },\n  \"dependencies\": {\n    \"react\": \"^19.0.0\"\n  },\n  \"devDependencies\": {\n    \"typescript\": \"^5.9.0\",\n    \"vite\": \"^7.0.0\"\n  }\n}\n",
+      "nextRun": {
+        "exit": 0,
+        "edits": {
+          "tsconfig": "kept"
+        },
+        "journal": false,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 13,
+        "message": ""
+      }
+    },
+    {
+      "scenario": "same-line",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 3,
+      "journalBytes": 11474,
+      "rerun": {
+        "exit": 1,
+        "edits": {
+          "same-line": "kept"
+        },
+        "journal": true,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 0,
+        "message": "[Frontron] Recovery conflict: WORK\\same-line-v4-3\\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery."
+      }
+    },
+    {
+      "scenario": "next-line",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 3,
+      "journalBytes": 11474,
+      "rerun": {
+        "exit": 1,
+        "edits": {
+          "next-line": "kept"
+        },
+        "journal": true,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 0,
+        "message": "[Frontron] Recovery conflict: WORK\\next-line-v4-3\\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery."
+      }
+    },
+    {
+      "scenario": "sorted",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 3,
+      "journalBytes": 11339,
+      "rerun": {
+        "exit": 1,
+        "edits": {
+          "sorted": "kept"
+        },
+        "journal": true,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 0,
+        "message": "[Frontron] Recovery conflict: WORK\\sorted-v4-3\\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery."
+      }
+    },
+    {
+      "scenario": "uses-tool",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 3,
+      "journalBytes": 11473,
+      "rerun": {
+        "exit": 1,
+        "edits": {
+          "uses-tool": "kept"
+        },
+        "journal": true,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 0,
+        "message": "[Frontron] Recovery conflict: WORK\\uses-tool-v4-3\\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery."
+      }
+    },
+    {
+      "scenario": "generated",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 3,
+      "journalBytes": 11474,
+      "rerun": {
+        "exit": 1,
+        "edits": {
+          "generated": "kept"
+        },
+        "journal": true,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 0,
+        "message": "[Frontron] Recovery conflict: WORK\\generated-v4-3\\tsconfig.electron.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery."
+      }
+    },
+    {
+      "scenario": "npm-install",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 3,
+      "journalBytes": 11564,
+      "rerun": {
+        "exit": 1,
+        "edits": {
+          "npm-install": "kept"
+        },
+        "journal": true,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 0,
+        "message": "[Frontron] Recovery conflict: WORK\\npm-install-v4-3\\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery."
+      },
+      "packageAfterEdit": "{\n  \"name\": \"sample-app\",\n  \"private\": true,\n  \"version\": \"1.0.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"vite build\",\n    \"frontron:dev\": \"tsc -p tsconfig.electron.json && node -e \\\"const fs=require('node:fs');fs.mkdirSync('dist-electron',{recursive:true});fs.writeFileSync('dist-electron/package.json', JSON.stringify({type:'module'}, null, 2) + '\\\\n')\\\" && node --no-deprecation dist-electron/serve.js --dev-app\",\n    \"frontron:build\": \"vite build && tsc -p tsconfig.electron.json && node -e \\\"const fs=require('node:fs');fs.mkdirSync('dist-electron',{recursive:true});fs.writeFileSync('dist-electron/package.json', JSON.stringify({type:'module'}, null, 2) + '\\\\n')\\\" && node --no-deprecation dist-electron/serve.js --prepare-build && electron-builder --publish never\"\n  },\n  \"dependencies\": {\n    \"left-pad\": \"1.3.0\",\n    \"react\": \"^19.0.0\"\n  },\n  \"devDependencies\": {\n    \"@types/node\": \"^25.5.0\",\n    \"electron\": \"^43.4.1\",\n    \"electron-builder\": \"^26.0.12\",\n    \"typescript\": \"^5.9.0\",\n    \"vite\": \"^7.0.0\"\n  },\n  \"build\": {\n    \"appId\": \"com.local.sample-app\",\n    \"productName\": \"Sample App\",\n    \"npmRebuild\": false,\n    \"files\": [\n      \"dist-electron{,/**/*}\",\n      \"dist{,/**/*}\",\n      \"package.json\",\n      \"!node_modules{,/**/*}\",\n      \"public{,/**/*}\"\n    ],\n    \"directories\": {\n      \"output\": \"release\"\n    },\n    \"extraMetadata\": {\n      \"main\": \"dist-electron/main.js\"\n    }\n  }\n}\n"
+    },
+    {
+      "scenario": "npm-install-dev",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 3,
+      "journalBytes": 11744,
+      "rerun": {
+        "exit": 1,
+        "edits": {
+          "npm-install-dev": "kept"
+        },
+        "journal": true,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 0,
+        "message": "[Frontron] Recovery conflict: WORK\\npm-install-dev-v4-3\\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery."
+      },
+      "packageAfterEdit": "{\n  \"name\": \"sample-app\",\n  \"private\": true,\n  \"version\": \"1.0.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"vite build\",\n    \"frontron:dev\": \"tsc -p tsconfig.electron.json && node -e \\\"const fs=require('node:fs');fs.mkdirSync('dist-electron',{recursive:true});fs.writeFileSync('dist-electron/package.json', JSON.stringify({type:'module'}, null, 2) + '\\\\n')\\\" && node --no-deprecation dist-electron/serve.js --dev-app\",\n    \"frontron:build\": \"vite build && tsc -p tsconfig.electron.json && node -e \\\"const fs=require('node:fs');fs.mkdirSync('dist-electron',{recursive:true});fs.writeFileSync('dist-electron/package.json', JSON.stringify({type:'module'}, null, 2) + '\\\\n')\\\" && node --no-deprecation dist-electron/serve.js --prepare-build && electron-builder --publish never\"\n  },\n  \"dependencies\": {\n    \"react\": \"^19.0.0\"\n  },\n  \"devDependencies\": {\n    \"@types/node\": \"^25.5.0\",\n    \"electron\": \"^43.4.1\",\n    \"electron-builder\": \"^26.0.12\",\n    \"left-pad\": \"1.3.0\",\n    \"typescript\": \"^5.9.0\",\n    \"vite\": \"^7.0.0\"\n  },\n  \"build\": {\n    \"appId\": \"com.local.sample-app\",\n    \"productName\": \"Sample App\",\n    \"npmRebuild\": false,\n    \"files\": [\n      \"dist-electron{,/**/*}\",\n      \"dist{,/**/*}\",\n      \"package.json\",\n      \"!node_modules{,/**/*}\",\n      \"public{,/**/*}\"\n    ],\n    \"directories\": {\n      \"output\": \"release\"\n    },\n    \"extraMetadata\": {\n      \"main\": \"dist-electron/main.js\"\n    }\n  }\n}\n"
+    },
+    {
+      "scenario": "torn",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 3,
+      "journalBytes": 11249,
+      "rerun": {
+        "exit": 1,
+        "edits": {},
+        "journal": true,
+        "packageJson": "broken JSON",
+        "filesChanged": 0,
+        "message": "[Frontron] Recovery conflict: WORK\\torn-v4-3\\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery."
+      }
+    },
+    {
+      "scenario": "live",
+      "version": "v4",
+      "commit": "549f5a2",
+      "run": 3,
+      "journalBytes": 11249,
+      "rerun": {
+        "exit": 1,
+        "edits": {},
+        "journal": true,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 0,
+        "message": "[Frontron] A init transaction is still active in process 25648."
+      }
+    },
+    {
+      "scenario": "control",
+      "version": "v4-merge",
+      "commit": "549f5a2+patch",
+      "run": 3,
+      "journalBytes": null,
+      "rerun": {
+        "exit": 0,
+        "edits": {},
+        "journal": false,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 13,
+        "message": ""
+      }
+    },
+    {
+      "scenario": "none",
+      "version": "v4-merge",
+      "commit": "549f5a2+patch",
+      "run": 3,
+      "journalBytes": 67318,
+      "rerun": {
+        "exit": 1,
+        "edits": {},
+        "journal": false,
+        "packageJson": "no tool changes",
+        "filesChanged": 12,
+        "message": "[Frontron] Recovered an interrupted init transaction. The requested command was not applied. Inspect the restored project and run it again."
+      },
+      "packageAfterRecovery": "{\n  \"name\": \"sample-app\",\n  \"private\": true,\n  \"version\": \"1.0.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"vite build\"\n  },\n  \"dependencies\": {\n    \"react\": \"^19.0.0\"\n  },\n  \"devDependencies\": {\n    \"typescript\": \"^5.9.0\",\n    \"vite\": \"^7.0.0\"\n  }\n}\n",
+      "nextRun": {
+        "exit": 0,
+        "edits": {},
+        "journal": false,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 13,
+        "message": ""
+      }
+    },
+    {
+      "scenario": "both",
+      "version": "v4-merge",
+      "commit": "549f5a2+patch",
+      "run": 3,
+      "journalBytes": 67318,
+      "rerun": {
+        "exit": 1,
+        "edits": {
+          "package": "kept",
+          "tsconfig": "kept"
+        },
+        "journal": false,
+        "packageJson": "no tool changes",
+        "filesChanged": 12,
+        "message": "[Frontron] Recovered an interrupted init transaction. The requested command was not applied. Inspect the restored project and run it again."
+      },
+      "packageAfterRecovery": "{\n  \"name\": \"sample-app\",\n  \"private\": true,\n  \"version\": \"1.0.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"vite build\"\n  },\n  \"dependencies\": {\n    \"left-pad\": \"1.3.0\",\n    \"react\": \"^19.0.0\"\n  },\n  \"devDependencies\": {\n    \"typescript\": \"^5.9.0\",\n    \"vite\": \"^7.0.0\"\n  }\n}\n",
+      "nextRun": {
+        "exit": 0,
+        "edits": {
+          "package": "kept",
+          "tsconfig": "kept"
+        },
+        "journal": false,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 13,
+        "message": ""
+      }
+    },
+    {
+      "scenario": "package",
+      "version": "v4-merge",
+      "commit": "549f5a2+patch",
+      "run": 3,
+      "journalBytes": 67453,
+      "rerun": {
+        "exit": 1,
+        "edits": {
+          "package": "kept"
+        },
+        "journal": false,
+        "packageJson": "no tool changes",
+        "filesChanged": 12,
+        "message": "[Frontron] Recovered an interrupted init transaction. The requested command was not applied. Inspect the restored project and run it again."
+      },
+      "packageAfterRecovery": "{\n  \"name\": \"sample-app\",\n  \"private\": true,\n  \"version\": \"1.0.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"vite build\"\n  },\n  \"dependencies\": {\n    \"left-pad\": \"1.3.0\",\n    \"react\": \"^19.0.0\"\n  },\n  \"devDependencies\": {\n    \"typescript\": \"^5.9.0\",\n    \"vite\": \"^7.0.0\"\n  }\n}\n",
+      "nextRun": {
+        "exit": 0,
+        "edits": {
+          "package": "kept"
+        },
+        "journal": false,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 13,
+        "message": ""
+      }
+    },
+    {
+      "scenario": "tsconfig",
+      "version": "v4-merge",
+      "commit": "549f5a2+patch",
+      "run": 3,
+      "journalBytes": 67498,
+      "rerun": {
+        "exit": 1,
+        "edits": {
+          "tsconfig": "kept"
+        },
+        "journal": false,
+        "packageJson": "no tool changes",
+        "filesChanged": 12,
+        "message": "[Frontron] Recovered an interrupted init transaction. The requested command was not applied. Inspect the restored project and run it again."
+      },
+      "packageAfterRecovery": "{\n  \"name\": \"sample-app\",\n  \"private\": true,\n  \"version\": \"1.0.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"vite build\"\n  },\n  \"dependencies\": {\n    \"react\": \"^19.0.0\"\n  },\n  \"devDependencies\": {\n    \"typescript\": \"^5.9.0\",\n    \"vite\": \"^7.0.0\"\n  }\n}\n",
+      "nextRun": {
+        "exit": 0,
+        "edits": {
+          "tsconfig": "kept"
+        },
+        "journal": false,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 13,
+        "message": ""
+      }
+    },
+    {
+      "scenario": "same-line",
+      "version": "v4-merge",
+      "commit": "549f5a2+patch",
+      "run": 3,
+      "journalBytes": 67543,
+      "rerun": {
+        "exit": 1,
+        "edits": {
+          "same-line": "kept"
+        },
+        "journal": true,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 0,
+        "message": "[Frontron] Recovery conflict: WORK\\same-line-v4-merge-3\\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery."
+      }
+    },
+    {
+      "scenario": "next-line",
+      "version": "v4-merge",
+      "commit": "549f5a2+patch",
+      "run": 3,
+      "journalBytes": 67543,
+      "rerun": {
+        "exit": 1,
+        "edits": {
+          "next-line": "kept"
+        },
+        "journal": true,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 0,
+        "message": "[Frontron] Recovery conflict: WORK\\next-line-v4-merge-3\\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery."
+      }
+    },
+    {
+      "scenario": "sorted",
+      "version": "v4-merge",
+      "commit": "549f5a2+patch",
+      "run": 3,
+      "journalBytes": 67408,
+      "rerun": {
+        "exit": 1,
+        "edits": {
+          "sorted": "kept"
+        },
+        "journal": true,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 0,
+        "message": "[Frontron] Recovery conflict: WORK\\sorted-v4-merge-3\\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery."
+      }
+    },
+    {
+      "scenario": "uses-tool",
+      "version": "v4-merge",
+      "commit": "549f5a2+patch",
+      "run": 3,
+      "journalBytes": 67543,
+      "rerun": {
+        "exit": 1,
+        "edits": {
+          "uses-tool": "kept"
+        },
+        "journal": false,
+        "packageJson": "no tool changes",
+        "filesChanged": 12,
+        "message": "[Frontron] Recovered an interrupted init transaction. The requested command was not applied. Inspect the restored project and run it again."
+      },
+      "packageAfterRecovery": "{\n  \"name\": \"sample-app\",\n  \"private\": true,\n  \"version\": \"1.0.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"release\": \"npm run frontron:build\",\n    \"dev\": \"vite\",\n    \"build\": \"vite build\"\n  },\n  \"dependencies\": {\n    \"react\": \"^19.0.0\"\n  },\n  \"devDependencies\": {\n    \"typescript\": \"^5.9.0\",\n    \"vite\": \"^7.0.0\"\n  }\n}\n",
+      "nextRun": {
+        "exit": 0,
+        "edits": {
+          "uses-tool": "kept"
+        },
+        "journal": false,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 13,
+        "message": ""
+      }
+    },
+    {
+      "scenario": "generated",
+      "version": "v4-merge",
+      "commit": "549f5a2+patch",
+      "run": 3,
+      "journalBytes": 67543,
+      "rerun": {
+        "exit": 1,
+        "edits": {
+          "generated": "kept"
+        },
+        "journal": true,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 0,
+        "message": "[Frontron] Recovery conflict: WORK\\generated-v4-merge-3\\tsconfig.electron.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery."
+      }
+    },
+    {
+      "scenario": "npm-install",
+      "version": "v4-merge",
+      "commit": "549f5a2+patch",
+      "run": 3,
+      "journalBytes": 67633,
+      "rerun": {
+        "exit": 1,
+        "edits": {
+          "npm-install": "kept"
+        },
+        "journal": true,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 0,
+        "message": "[Frontron] Recovery conflict: WORK\\npm-install-v4-merge-3\\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery."
+      },
+      "packageAfterEdit": "{\n  \"name\": \"sample-app\",\n  \"private\": true,\n  \"version\": \"1.0.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"vite build\",\n    \"frontron:dev\": \"tsc -p tsconfig.electron.json && node -e \\\"const fs=require('node:fs');fs.mkdirSync('dist-electron',{recursive:true});fs.writeFileSync('dist-electron/package.json', JSON.stringify({type:'module'}, null, 2) + '\\\\n')\\\" && node --no-deprecation dist-electron/serve.js --dev-app\",\n    \"frontron:build\": \"vite build && tsc -p tsconfig.electron.json && node -e \\\"const fs=require('node:fs');fs.mkdirSync('dist-electron',{recursive:true});fs.writeFileSync('dist-electron/package.json', JSON.stringify({type:'module'}, null, 2) + '\\\\n')\\\" && node --no-deprecation dist-electron/serve.js --prepare-build && electron-builder --publish never\"\n  },\n  \"dependencies\": {\n    \"left-pad\": \"1.3.0\",\n    \"react\": \"^19.0.0\"\n  },\n  \"devDependencies\": {\n    \"@types/node\": \"^25.5.0\",\n    \"electron\": \"^43.4.1\",\n    \"electron-builder\": \"^26.0.12\",\n    \"typescript\": \"^5.9.0\",\n    \"vite\": \"^7.0.0\"\n  },\n  \"build\": {\n    \"appId\": \"com.local.sample-app\",\n    \"productName\": \"Sample App\",\n    \"npmRebuild\": false,\n    \"files\": [\n      \"dist-electron{,/**/*}\",\n      \"dist{,/**/*}\",\n      \"package.json\",\n      \"!node_modules{,/**/*}\",\n      \"public{,/**/*}\"\n    ],\n    \"directories\": {\n      \"output\": \"release\"\n    },\n    \"extraMetadata\": {\n      \"main\": \"dist-electron/main.js\"\n    }\n  }\n}\n"
+    },
+    {
+      "scenario": "npm-install-dev",
+      "version": "v4-merge",
+      "commit": "549f5a2+patch",
+      "run": 3,
+      "journalBytes": 67813,
+      "rerun": {
+        "exit": 1,
+        "edits": {
+          "npm-install-dev": "kept"
+        },
+        "journal": true,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 0,
+        "message": "[Frontron] Recovery conflict: WORK\\npm-install-dev-v4-merge-3\\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery."
+      },
+      "packageAfterEdit": "{\n  \"name\": \"sample-app\",\n  \"private\": true,\n  \"version\": \"1.0.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"vite build\",\n    \"frontron:dev\": \"tsc -p tsconfig.electron.json && node -e \\\"const fs=require('node:fs');fs.mkdirSync('dist-electron',{recursive:true});fs.writeFileSync('dist-electron/package.json', JSON.stringify({type:'module'}, null, 2) + '\\\\n')\\\" && node --no-deprecation dist-electron/serve.js --dev-app\",\n    \"frontron:build\": \"vite build && tsc -p tsconfig.electron.json && node -e \\\"const fs=require('node:fs');fs.mkdirSync('dist-electron',{recursive:true});fs.writeFileSync('dist-electron/package.json', JSON.stringify({type:'module'}, null, 2) + '\\\\n')\\\" && node --no-deprecation dist-electron/serve.js --prepare-build && electron-builder --publish never\"\n  },\n  \"dependencies\": {\n    \"react\": \"^19.0.0\"\n  },\n  \"devDependencies\": {\n    \"@types/node\": \"^25.5.0\",\n    \"electron\": \"^43.4.1\",\n    \"electron-builder\": \"^26.0.12\",\n    \"left-pad\": \"1.3.0\",\n    \"typescript\": \"^5.9.0\",\n    \"vite\": \"^7.0.0\"\n  },\n  \"build\": {\n    \"appId\": \"com.local.sample-app\",\n    \"productName\": \"Sample App\",\n    \"npmRebuild\": false,\n    \"files\": [\n      \"dist-electron{,/**/*}\",\n      \"dist{,/**/*}\",\n      \"package.json\",\n      \"!node_modules{,/**/*}\",\n      \"public{,/**/*}\"\n    ],\n    \"directories\": {\n      \"output\": \"release\"\n    },\n    \"extraMetadata\": {\n      \"main\": \"dist-electron/main.js\"\n    }\n  }\n}\n"
+    },
+    {
+      "scenario": "torn",
+      "version": "v4-merge",
+      "commit": "549f5a2+patch",
+      "run": 3,
+      "journalBytes": 67318,
+      "rerun": {
+        "exit": 1,
+        "edits": {},
+        "journal": false,
+        "packageJson": "no tool changes",
+        "filesChanged": 12,
+        "message": "[Frontron] Recovered an interrupted init transaction. The requested command was not applied. Inspect the restored project and run it again."
+      },
+      "packageAfterRecovery": "{\n  \"name\": \"sample-app\",\n  \"private\": true,\n  \"version\": \"1.0.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"vite build\"\n  },\n  \"dependencies\": {\n    \"react\": \"^19.0.0\"\n  },\n  \"devDependencies\": {\n    \"typescript\": \"^5.9.0\",\n    \"vite\": \"^7.0.0\"\n  }\n}\n",
+      "nextRun": {
+        "exit": 0,
+        "edits": {},
+        "journal": false,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 13,
+        "message": ""
+      }
+    },
+    {
+      "scenario": "torn-no-check",
+      "version": "v4-merge",
+      "commit": "549f5a2+patch",
+      "run": 3,
+      "journalBytes": 67723,
+      "rerun": {
+        "exit": 1,
+        "edits": {},
+        "journal": true,
+        "packageJson": "broken JSON",
+        "filesChanged": 0,
+        "message": "[Frontron] Recovery conflict: WORK\\torn-no-check-v4-merge-3\\package.json changed after Frontron's write. No automatic overwrite or deletion is allowed. Preserve the file and journal for manual recovery."
+      }
+    },
+    {
+      "scenario": "live",
+      "version": "v4-merge",
+      "commit": "549f5a2+patch",
+      "run": 3,
+      "journalBytes": 67318,
+      "rerun": {
+        "exit": 1,
+        "edits": {},
+        "journal": true,
+        "packageJson": "has the tool's changes",
+        "filesChanged": 0,
+        "message": "[Frontron] A init transaction is still active in process 36008."
+      }
+    }
+  ]
+}

@@ -107,7 +107,7 @@ function packageManagerFromUserAgent(userAgent: string | undefined): PackageMana
   return name === 'pnpm' || name === 'yarn' || name === 'bun' ? name : 'npm'
 }
 
-// 템플릿 package.json의 npm override가 electron-builder 하위의 취약한 minimatch·tar와,
+// 템플릿 package.json의 npm override가 electron-builder 하위의 취약한 minimatch·tar·semver와,
 // tar 8과 맞물리는 node-gyp를 교체한다. pnpm·Yarn은 같은 범위를 각자의 문법으로 표현하고,
 // 중첩·범위 override를 지원하지 않는 Bun에는 다른 소비자를 깨뜨리지 않도록 아무 override도 넣지 않는다.
 // frontron/src/init/npm-builder-override.ts의 BUILDER_OVERRIDE_RULES와 같은 값을 유지해야 한다.
@@ -126,6 +126,11 @@ const BUILDER_OVERRIDE_RULES = [
     npmKey: 'node-gyp@12',
     pnpmKeys: ['@electron/rebuild>node-gyp@12'],
     yarnKeys: ['@electron/rebuild/node-gyp'],
+  },
+  {
+    npmKey: 'semver@7',
+    pnpmKeys: ['app-builder-lib>semver@7'],
+    yarnKeys: ['app-builder-lib/semver'],
   },
 ] as const
 

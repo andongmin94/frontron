@@ -155,6 +155,7 @@ test('writes the Yarn linker setting and scoped electron-builder resolutions for
     '@electron/universal/minimatch': '^11.0.8',
     'app-builder-lib/tar': '^8.1.8',
     '@electron/rebuild/node-gyp': '^13.2.0',
+    'app-builder-lib/semver': '^7.8.6',
   })
 })
 
@@ -174,6 +175,7 @@ test('keeps the scoped npm electron-builder overrides only for npm consumers', a
       'minimatch@>=9 <12': '^11.0.8',
       'tar@7': '^8.1.8',
       'node-gyp@12': '^13.2.0',
+      'semver@7': '^7.8.6',
     },
   })
   expect(packageJson.resolutions).toBeUndefined()
@@ -192,7 +194,8 @@ test('writes pnpm Electron build approvals only for pnpm consumers', async () =>
       '  "app-builder-lib>minimatch@>=9 <12": "^11.0.8"\n' +
       '  "@electron/universal>minimatch@>=9 <12": "^11.0.8"\n' +
       '  "app-builder-lib>tar@7": "^8.1.8"\n' +
-      '  "@electron/rebuild>node-gyp@12": "^13.2.0"\n',
+      '  "@electron/rebuild>node-gyp@12": "^13.2.0"\n' +
+      '  "app-builder-lib>semver@7": "^7.8.6"\n',
   )
   expect(existsSync(join(workspace, 'app', '.yarnrc.yml'))).toBe(false)
 

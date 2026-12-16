@@ -18,6 +18,9 @@ version and complete [release preparation](docs/RELEASING.md) before publication
 
 ### Security
 
+- npm, pnpm and Yarn starters and retrofits move `app-builder-lib`'s pinned
+  `semver` 7.7.x to `^7.8.6` (GHSA-rfgr-cjwv-66j6, moderate, published
+  2026-12-15). Both package lockfiles also resolve semver 7.8.6.
 - npm, pnpm and Yarn starters and retrofits now also move electron-builder's
   `tar` 7.x to `^8.1.8` (node-tar advisories of 2026-12, high) and
   `@electron/rebuild`'s `node-gyp` 12.x to `^13.2.0`, whose tar 8 matches. Each

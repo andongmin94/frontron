@@ -99,7 +99,10 @@ describe('frontron clean', () => {
       overrides: { 'electron-builder': { 'minimatch@>=10 <12': '^11.0.7' } },
       skipped: ['minimatch'],
     },
-    { overrides: { 'electron-builder': '^26.0.12' }, skipped: ['minimatch', 'tar', 'node-gyp'] },
+    {
+      overrides: { 'electron-builder': '^26.0.12' },
+      skipped: ['minimatch', 'tar', 'node-gyp', 'semver'],
+    },
     { overrides: { minimatch: '^11.0.7' }, skipped: ['minimatch'] },
     { overrides: { 'minimatch@^10': '^11.0.7' }, skipped: ['minimatch'] },
     { overrides: { tar: '^8.1.8' }, skipped: ['tar'] },
@@ -284,6 +287,7 @@ allowBuilds:
       '**/minimatch': '^11.0.7',
       'app-builder-lib/tar': versions.tar,
       '@electron/rebuild/node-gyp': versions['node-gyp'],
+      'app-builder-lib/semver': versions.semver,
     })
   })
 

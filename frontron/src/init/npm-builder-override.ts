@@ -9,10 +9,12 @@
 //   create·extract를 file 옵션과 promise로만 쓰므로 8.x API와 호환된다.
 // node-gyp: @electron/rebuild 4.2.1이 요청하는 node-gyp 12.x는 tar 7의 스트림 API로 헤더를
 //   푼다. tar만 8로 올리면 네이티브 모듈 재빌드가 깨지므로, tar ^8을 쓰는 node-gyp 13으로 함께 올린다.
+// semver: app-builder-lib 26.18.0은 semver ~7.7.3으로 고정하는데, 7.x는 7.8.6부터 GHSA-rfgr-cjwv-66j6
+//   (moderate, 범위 해석 ReDoS)이 수정됐다. 같은 7.x 안의 교체이며 5.x·6.x 소비자는 그대로 둔다.
 //
 // 키에 '.'이 들어가면 점 표기법 claim 경로가 깨지므로 범위는 점 없이 적는다.
 
-export type BuilderOverridePackage = 'minimatch' | 'tar' | 'node-gyp'
+export type BuilderOverridePackage = 'minimatch' | 'tar' | 'node-gyp' | 'semver'
 
 export type BuilderOverrideRule = {
   packageName: BuilderOverridePackage
@@ -43,6 +45,12 @@ export const BUILDER_OVERRIDE_RULES: readonly BuilderOverrideRule[] = [
     npmKey: 'node-gyp@12',
     pnpmKeys: ['@electron/rebuild>node-gyp@12'],
     yarnKeys: ['@electron/rebuild/node-gyp'],
+  },
+  {
+    packageName: 'semver',
+    npmKey: 'semver@7',
+    pnpmKeys: ['app-builder-lib>semver@7'],
+    yarnKeys: ['app-builder-lib/semver'],
   },
 ]
 

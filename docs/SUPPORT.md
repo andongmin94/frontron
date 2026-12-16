@@ -70,12 +70,13 @@ nothing for a package that the project already overrides in any form.
 | `minimatch` 9.x/10.x via `app-builder-lib`, `@electron/universal` | GHSA-g3hv-75wg-m249 (moderate, `>=7.0.0 <11.0.1`) | glob 7, `@electron/asar`, dir-compare and filelist in the same tree call minimatch 3.x/5.x and break on 11, so only `>=9 <12` moves to `^11.0.8` |
 | `tar` 7.x via `app-builder-lib` | node-tar advisories of 2026-12-01/02, e.g. GHSA-mhqm-9wj8-w7r4 (high, symlink extraction escape); every 7.x is affected | The fix exists only in 8.x. `app-builder-lib` calls `create()`/`extract()` with a `file` option and awaits them, which tar 8 keeps, so `tar@7` moves to `^8.1.8` |
 | `node-gyp` 12.x via `@electron/rebuild` | none itself | node-gyp 12 extracts Node headers through tar 7's stream API, which tar 8 removed; node-gyp 13 depends on tar `^8.0.2`, so `node-gyp@12` moves to `^13.2.0` |
+| `semver` 7.7.x via `app-builder-lib` | GHSA-rfgr-cjwv-66j6 (moderate, published 2026-12-15, fixed in 7.8.6) | `app-builder-lib` pins `~7.7.3`, so a normal update cannot reach the fix. `semver@7` moves to `^7.8.6`; the 5.x and 6.x callers already resolve to fixed 5.7.3 and 6.3.2 |
 
 | Manager | Written setting | Lockfile check |
 | --- | --- | --- |
-| npm 12.2.1 | `package.json` `overrides.electron-builder` keys `"minimatch@>=9 <12"`, `"tar@7"`, `"node-gyp@12"` | audit: tar high gone, minimatch 3.x/5.x kept, only the glob exception below remains |
-| pnpm 12.29.0 | `pnpm-workspace.yaml` `overrides` keys `"app-builder-lib>minimatch@>=9 <12"`, `"@electron/universal>minimatch@>=9 <12"`, `"app-builder-lib>tar@7"`, `"@electron/rebuild>node-gyp@12"` | only tar 8.1.8 and node-gyp 13.2.0 resolve; `pnpm audit` shows only glob |
-| Yarn 4.19.0 | `package.json` `resolutions` keys `app-builder-lib/minimatch`, `@electron/universal/minimatch`, `app-builder-lib/tar`, `@electron/rebuild/node-gyp` | only tar 8.x and node-gyp 13.2.0 resolve; `yarn npm audit` shows only glob and deprecations |
+| npm 12.2.1 | `package.json` `overrides.electron-builder` keys `"minimatch@>=9 <12"`, `"tar@7"`, `"node-gyp@12"`, `"semver@7"` | audit: tar high gone, minimatch 3.x/5.x kept, only the glob exception below remains |
+| pnpm 12.29.0 | `pnpm-workspace.yaml` `overrides` keys `"app-builder-lib>minimatch@>=9 <12"`, `"@electron/universal>minimatch@>=9 <12"`, `"app-builder-lib>tar@7"`, `"@electron/rebuild>node-gyp@12"`, `"app-builder-lib>semver@7"` | only tar 8.1.8 and node-gyp 13.2.0 resolve; `pnpm audit` shows only glob |
+| Yarn 4.19.0 | `package.json` `resolutions` keys `app-builder-lib/minimatch`, `@electron/universal/minimatch`, `app-builder-lib/tar`, `@electron/rebuild/node-gyp`, `app-builder-lib/semver` | only tar 8.x and node-gyp 13.2.0 resolve; `yarn npm audit` shows only glob and deprecations |
 | Bun 1.3.14 | Nothing | Not mitigated: Bun ignores nested and version-scoped overrides, and a top-level `minimatch` or `tar` override would reach unrelated callers. `frontron init`, `frontron doctor` and Bun starters say so |
 
 The npm row was also packaged for real on Windows x64 with Node 26 on
@@ -116,6 +117,9 @@ Frontron's own build toolchain had the css-what advisories of 2026-12-10
 unbuild → mkdist → cssnano → svgo. Both package manifests now override
 `svgo` → `css-select ^7.0.0` and `css-what ^8.1.0`, so no exception is needed;
 svgo 4.1.0 still matched selectors correctly with them.
+The semver advisory GHSA-rfgr-cjwv-66j6 also reached both lockfiles through
+mkdist and make-dir; those ranges accept 7.8.6, so a lockfile update was enough.
+
 ## Evidence
 
 The completed baseline is commit

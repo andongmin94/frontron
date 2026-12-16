@@ -130,6 +130,7 @@ describe('pnpm workspace config', () => {
       minimatch: '^11.0.8',
       tar: '^8.1.8',
       'node-gyp': '^13.2.0',
+      semver: '^7.8.6',
     })!
     const value = parse(plan.nextSource) as { overrides: Record<string, string> }
 
@@ -140,6 +141,7 @@ describe('pnpm workspace config', () => {
       '@electron/universal>minimatch@>=9 <12': '^11.0.8',
       'app-builder-lib>tar@7': '^8.1.8',
       '@electron/rebuild>node-gyp@12': '^13.2.0',
+      'app-builder-lib>semver@7': '^7.8.6',
     })
     expect(plan.ownershipClaims.map((claim) => claim.path)).toEqual(
       expect.arrayContaining([
@@ -147,6 +149,7 @@ describe('pnpm workspace config', () => {
         'overrides.@electron/universal>minimatch@>=9 <12',
         'overrides.app-builder-lib>tar@7',
         'overrides.@electron/rebuild>node-gyp@12',
+        'overrides.app-builder-lib>semver@7',
       ]),
     )
     expect(

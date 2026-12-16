@@ -10,12 +10,12 @@ recorded results stay in this repository.
 
 | Workflow / job | Runs | Success | Failure | Cancelled/other | Success rate | Median minutes (success) |
 | --- | --- | --- | --- | --- | --- | --- |
-| Native consumers / next-standalone | 3 | 2 | 1 | 0 | 67% | 1 |
-| Native consumers / windows-distribution | 3 | 2 | 1 | 0 | 67% | 23.4 |
-| Verify / quality (ubuntu-latest, node 22) | 3 | 1 | 2 | 0 | 33% | 2.9 |
-| Verify / quality (ubuntu-latest, node 26) | 3 | 2 | 1 | 0 | 67% | 2.3 |
-| Verify / quality (windows-latest, node 22) | 3 | 1 | 2 | 0 | 33% | 9 |
-| macOS consumers / apple-silicon | 3 | 1 | 2 | 0 | 33% | 7.2 |
+| Native consumers / next-standalone | 5 | 4 | 1 | 0 | 80% | 1 |
+| Native consumers / windows-distribution | 5 | 4 | 1 | 0 | 80% | 16.4 |
+| Verify / quality (ubuntu-latest, node 22) | 5 | 3 | 2 | 0 | 60% | 2.9 |
+| Verify / quality (ubuntu-latest, node 26) | 5 | 4 | 1 | 0 | 80% | 2.2 |
+| Verify / quality (windows-latest, node 22) | 5 | 3 | 2 | 0 | 60% | 9 |
+| macOS consumers / apple-silicon | 4 | 2 | 2 | 0 | 50% | 7.5 |
 
 ## Jobs
 
@@ -39,3 +39,14 @@ recorded results stay in this repository.
 | 2026-12-15 09:13 | push | `ab00c41` | Native consumers / next-standalone | success | 1 | ubuntu-latest | [log](https://github.com/andongmin94/frontron/actions/runs/49427044925/job/152142020360) |
 | 2026-12-15 09:13 | push | `ab00c41` | Native consumers / windows-distribution | success | 23.4 | windows-latest | [log](https://github.com/andongmin94/frontron/actions/runs/49427044925/job/152142020790) |
 | 2026-12-15 09:13 | push | `ab00c41` | macOS consumers / apple-silicon | success | 7.2 | macos-15 | [log](https://github.com/andongmin94/frontron/actions/runs/49427044864/job/152142019424) |
+| 2026-12-15 09:37 | push | `b342740` | Verify / quality (windows-latest, node 22) | success | 9.1 | windows-latest | [log](https://github.com/andongmin94/frontron/actions/runs/49430773497/job/152155029645) |
+| 2026-12-15 09:37 | push | `b342740` | Verify / quality (ubuntu-latest, node 26) | success | 2 | ubuntu-latest | [log](https://github.com/andongmin94/frontron/actions/runs/49430773497/job/152155030054) |
+| 2026-12-15 09:37 | push | `b342740` | Verify / quality (ubuntu-latest, node 22) | success | 3 | ubuntu-latest | [log](https://github.com/andongmin94/frontron/actions/runs/49430773497/job/152155030091) |
+| 2026-12-15 09:37 | push | `b342740` | Native consumers / next-standalone | success | 1 | ubuntu-latest | [log](https://github.com/andongmin94/frontron/actions/runs/49430773468/job/152155030290) |
+| 2026-12-15 09:37 | push | `b342740` | Native consumers / windows-distribution | success | 16.4 | windows-latest | [log](https://github.com/andongmin94/frontron/actions/runs/49430773468/job/152155030428) |
+| 2026-12-15 09:37 | push | `b342740` | macOS consumers / apple-silicon | success | 7.5 | macos-15 | [log](https://github.com/andongmin94/frontron/actions/runs/49430773672/job/152155030569) |
+| 2026-12-15 22:50 | schedule | `b342740` | Verify / quality (ubuntu-latest, node 22) | success | 2 | ubuntu-latest | [log](https://github.com/andongmin94/frontron/actions/runs/49555488227/job/152580787424) |
+| 2026-12-15 22:50 | schedule | `b342740` | Verify / quality (windows-latest, node 22) | success | 8.5 | windows-latest | [log](https://github.com/andongmin94/frontron/actions/runs/49555488227/job/152580787813) |
+| 2026-12-15 22:50 | schedule | `b342740` | Verify / quality (ubuntu-latest, node 26) | success | 1.9 | ubuntu-latest | [log](https://github.com/andongmin94/frontron/actions/runs/49555488227/job/152580788003) |
+| 2026-12-15 23:15 | schedule | `b342740` | Native consumers / windows-distribution | success | 14.9 | windows-latest | [log](https://github.com/andongmin94/frontron/actions/runs/49560625600/job/152599024430) |
+| 2026-12-15 23:15 | schedule | `b342740` | Native consumers / next-standalone | success | 1.1 | ubuntu-latest | [log](https://github.com/andongmin94/frontron/actions/runs/49560625600/job/152599025229) |

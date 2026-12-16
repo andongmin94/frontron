@@ -21,6 +21,12 @@ The four states are commits of this repository: v1 is `8a35043`, v2 `05c968b`, v
 - `results.json`, `raw-log.txt`: the record
 - `results.md`: a summary of that record
 
+## Reading the npm runs
+
+- npm ran with `--package-lock-only`: it edited `package.json` and wrote `package-lock.json`, and installed nothing.
+- Recovery does not cover `package-lock.json`. After v4-value recovered, that file still listed the packages that Frontron had added (`value-run/lockfile-check.md`). Run npm again after such a recovery.
+- In `results.json`, `packageAfterEdit` was read after the second run. Where recovery succeeded it shows the recovered file, not the file that npm left.
+
 ## Running it again
 
 Make one clone per state, named as the first line of `run.mjs` says, and check out its commit. For a prototype, apply the patch as well. In each clone run `npm ci --prefix frontron`, then `node scripts/tasks.mjs build` inside `frontron`. Then:

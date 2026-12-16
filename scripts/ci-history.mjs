@@ -43,13 +43,15 @@ function toKst(iso) {
   return new Date(new Date(iso).getTime() + 9 * 3_600_000).toISOString().slice(0, 16).replace('T', ' ')
 }
 
+// GitHub의 status=completed 검색은 끝난 실행을 빠뜨린 적이 있어(2026-12-16, run 49731687311),
+// 전체 목록을 받아 여기서 거른다. 실패 기록이 빠지면 성공률이 실제보다 높게 나온다.
 async function collectCompletedRuns(since) {
   const runs = []
   for (let page = 1; page <= 10; page += 1) {
     const result = await github(
-      `/actions/runs?status=completed&per_page=100&page=${page}&created=%3E%3D${since}`,
+      `/actions/runs?per_page=100&page=${page}&created=%3E%3D${since}`,
     )
-    runs.push(...result.workflow_runs)
+    runs.push(...result.workflow_runs.filter((run) => run.status === 'completed'))
     if (result.workflow_runs.length < 100) break
   }
   return runs
